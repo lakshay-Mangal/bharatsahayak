@@ -1,0 +1,240 @@
+.home {
+  overflow-x: hidden;
+}
+
+// ── Hero ──
+.hero {
+  padding: 80px 0 60px;
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+
+  &__content {
+    max-width: 720px;
+    text-align: center;
+    margin: 0 auto;
+  }
+
+  &__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 16px;
+    background: rgba(255, 153, 51, 0.12);
+    border: 1px solid rgba(255, 153, 51, 0.3);
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--saffron-dark);
+    margin-bottom: 24px;
+
+    .material-icons-round { font-size: 16px; }
+  }
+
+  &__title {
+    font-size: 3rem;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--navy-dark);
+    margin-bottom: 20px;
+
+    @media (max-width: 767px) { font-size: 2rem; }
+  }
+
+  &__subtitle {
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    margin-bottom: 36px;
+
+    @media (max-width: 767px) { font-size: 1rem; }
+  }
+
+  &__actions {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+}
+
+// ── Section Title ──
+.section-title {
+  text-align: center;
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--navy-dark);
+  margin-bottom: 48px;
+
+  @media (max-width: 767px) { font-size: 1.5rem; margin-bottom: 32px; }
+}
+
+// ── Features ──
+.features {
+  padding: 80px 0;
+  background: white;
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+
+    @media (max-width: 767px) { grid-template-columns: 1fr; }
+  }
+
+  &__card {
+    text-align: center;
+    padding: 40px 24px;
+
+    h3 {
+      margin: 16px 0 12px;
+      font-size: 1.25rem;
+    }
+
+    p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      margin: 0;
+    }
+  }
+
+  &__icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+
+    .material-icons-round { font-size: 32px; color: white; }
+
+    &--saffron { background: var(--saffron); }
+    &--green { background: var(--green); }
+    &--navy { background: var(--navy-dark); }
+  }
+}
+
+// ── How It Works ──
+.how-it-works {
+  padding: 80px 0;
+  background: var(--bg-light);
+}
+
+.steps {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 16px;
+
+  @media (max-width: 767px) {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  &__item {
+    text-align: center;
+    max-width: 260px;
+    position: relative;
+
+    h4 {
+      margin: 12px 0 8px;
+      font-size: 1.1rem;
+    }
+
+    p {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      margin: 0;
+    }
+  }
+
+  &__number {
+    width: 36px;
+    height: 36px;
+    background: var(--saffron);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1rem;
+    margin: 0 auto 12px;
+  }
+
+  &__icon {
+    width: 56px;
+    height: 56px;
+    background: white;
+    border: 2px solid var(--border-color);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+
+    .material-icons-round { font-size: 28px; color: var(--navy-dark); }
+  }
+
+  &__connector {
+    display: flex;
+    align-items: center;
+    padding-top: 60px;
+    color: var(--text-muted);
+
+    .material-icons-round { font-size: 24px; }
+  }
+}
+
+// ── Stats ──
+.stats {
+  padding: 60px 0;
+  background: var(--navy-dark);
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    text-align: center;
+
+    @media (max-width: 767px) { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  &__item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  &__number {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--saffron);
+  }
+
+  &__label {
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.8);
+  }
+}
+
+// ── Footer ──
+.footer {
+  padding: 40px 0;
+  background: #1a1a2e;
+  text-align: center;
+
+  &__tagline {
+    font-size: 1.1rem;
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 12px;
+  }
+
+  &__disclaimer {
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.5);
+    max-width: 600px;
+    margin: 0 auto;
+  }
+}

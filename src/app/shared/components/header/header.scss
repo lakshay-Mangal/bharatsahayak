@@ -1,0 +1,205 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: var(--saffron);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+
+  &__container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 16px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  &__logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: white;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.25rem;
+
+    &-icon {
+      font-size: 28px;
+    }
+  }
+
+  &__nav {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  &__nav-link {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    color: rgba(255, 255, 255, 0.85);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    border-radius: 8px;
+    transition: all 200ms ease;
+
+    .material-icons-round {
+      font-size: 18px;
+    }
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.15);
+      color: white;
+    }
+
+    &.active {
+      background: rgba(255, 255, 255, 0.25);
+      color: white;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  &__user {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: white;
+    font-size: 0.85rem;
+    font-weight: 500;
+    margin-right: 4px;
+
+    .material-icons-round {
+      font-size: 18px;
+    }
+  }
+
+  &__auth-btn {
+    padding: 6px 12px;
+    background: rgba(0, 0, 128, 0.2);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 20px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 200ms ease;
+    font-family: var(--font-primary);
+
+    &:hover {
+      background: rgba(0, 0, 128, 0.38);
+      color: white;
+    }
+  }
+
+  &__mobile-btn {
+    width: 100%;
+    background: none;
+    border: none;
+    text-align: left;
+    cursor: pointer;
+    font-family: var(--font-primary);
+  }
+
+  &__lang-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    border-radius: 20px;
+    padding: 0 8px 0 10px;
+    transition: background 200ms ease;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.32);
+    }
+  }
+
+  &__lang-icon {
+    font-size: 16px;
+    color: white;
+    pointer-events: none;
+  }
+
+  &__lang-select {
+    appearance: none;
+    background: transparent;
+    color: white;
+    border: none;
+    padding: 6px 20px 6px 6px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+    outline: none;
+    font-family: var(--font-primary);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 12 12'%3E%3Cpath fill='white' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 4px center;
+
+    option {
+      color: var(--text-primary);
+      background: white;
+      font-weight: 500;
+    }
+  }
+
+  &__hamburger {
+    background: none;
+    border: none;
+    color: white;
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 8px;
+
+    .material-icons-round {
+      font-size: 28px;
+    }
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.15);
+    }
+  }
+
+  &__mobile-nav {
+    background: var(--saffron-dark);
+    padding: 8px 16px 16px;
+    animation: slideDown 0.25s ease;
+  }
+
+  &__mobile-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    color: rgba(255, 255, 255, 0.9);
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: 500;
+    border-radius: 10px;
+    transition: all 200ms ease;
+
+    .material-icons-round {
+      font-size: 22px;
+    }
+
+    &:hover, &.active {
+      background: rgba(255, 255, 255, 0.15);
+      color: white;
+    }
+  }
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}

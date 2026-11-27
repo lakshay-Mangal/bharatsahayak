@@ -1,0 +1,130 @@
+<div class="schemes">
+  <div class="container">
+    <!-- Page Header -->
+    <div class="schemes__header animate-fade-in">
+      <h1>{{ lang.translate('Government Schemes', 'सरकारी योजनाएं') }}</h1>
+      <p>{{ lang.translate('Browse Central and Rajasthan state schemes for farmers', 'किसानों के लिए केंद्र और राजस्थान राज्य की योजनाएं ब्राउज़ करें') }}</p>
+    </div>
+
+    <!-- Search Bar -->
+    <div class="schemes__search">
+      <span class="material-icons-round schemes__search-icon">search</span>
+      <input
+        class="schemes__search-input"
+        [placeholder]="lang.translate('Search schemes...', 'योजनाएं खोजें...')"
+        [value]="searchQuery()"
+        (input)="onSearch($event)"
+      />
+    </div>
+
+    <!-- Filter Tabs -->
+    <div class="schemes__filters">
+      <button class="schemes__filter-btn" [class.active]="selectedLevel() === 'all'" (click)="setFilter('all')">
+        {{ lang.translate('All', 'सभी') }} ({{ filteredSchemes().length }})
+      </button>
+      <button class="schemes__filter-btn" [class.active]="selectedLevel() === 'Central'" (click)="setFilter('Central')">
+        🏛️ {{ lang.translate('Central', 'केंद्र') }}
+      </button>
+      <button class="schemes__filter-btn" [class.active]="selectedLevel() === 'State'" (click)="setFilter('State')">
+        🏰 {{ lang.translate('Rajasthan', 'राजस्थान') }}
+      </button>
+    </div>
+
+    <!-- Scheme Cards -->
+    <div class="schemes__grid">
+      @for (scheme of filteredSchemes(); track scheme.id) {
+        <div class="schemes__card card animate-slide-up">
+          <div class="schemes__card-header">
+            <span class="badge" [class.badge-central]="scheme.level === 'Central'" [class.badge-state]="scheme.level === 'State'">
+              {{ scheme.level === 'Central' ? lang.translate('Central', 'केंद्र') : lang.translate('Rajasthan', 'राजस्थान') }}
+            </span>
+          </div>
+          <h3 class="schemes__card-title">
+            {{ lang.schemeName(scheme) }}
+          </h3>
+          <p class="schemes__card-desc">
+            {{ lang.schemeDescription(scheme) }}
+          </p>
+          <div class="schemes__card-benefits">
+            <span class="material-icons-round">payments</span>
+            <span>{{ lang.schemeBenefits(scheme) }}</span>
+          </div>
+
+          <button class="btn btn-sm btn-outline" (click)="toggleExpand(scheme.id)">
+            {{ isExpanded(scheme.id) ? lang.translate('Hide Details', 'विवरण छिपाएं') : lang.translate('View Details', 'विवरण देखें') }}
+            <span class="material-icons-round">{{ isExpanded(scheme.id) ? 'expand_less' : 'expand_more' }}</span>
+          </button>
+
+          @if (isExpanded(scheme.id)) {
+            <div class="schemes__details animate-fade-in">
+              <hr />
+              <!-- Eligibility -->
+              <h4>{{ lang.translate('Eligibility', 'पात्रता') }}</h4>
+              <ul class="schemes__criteria">
+                @if (scheme.eligibility.minAge) {
+                  <li>{{ lang.translate('Minimum Age: ' + scheme.eligibility.minAge, 'न्यूनतम आयु: ' + scheme.eligibility.minAge) }}</li>
+                }
+                @if (scheme.eligibility.maxAge) {
+                  <li>{{ lang.translate('Maximum Age: ' + scheme.eligibility.maxAge, 'अधिकतम आयु: ' + scheme.eligibility.maxAge) }}</li>
+                }
+                @if (scheme.eligibility.maxAnnualIncome) {
+                  <li>{{ lang.translate('Max Annual Income: ₹' + scheme.eligibility.maxAnnualIncome.toLocaleString(), 'अधिकतम वार्षिक आय: ₹' + scheme.eligibility.maxAnnualIncome.toLocaleString()) }}</li>
+                }
+                @if (scheme.eligibility.categories && scheme.eligibility.categories.length) {
+                  <li>{{ lang.translate('Categories: ' + scheme.eligibility.categories.join(', '), 'श्रेणियां: ' + scheme.eligibility.categories.join(', ')) }}</li>
+                }
+              </ul>
+
+              <!-- Documents -->
+              <h4>{{ lang.translate('Required Documents', 'आवश्यक दस्तावेज़') }}</h4>
+              <ul class="schemes__documents">
+                @for (doc of scheme.requiredDocuments; track doc.name) {
+                  <li>
+                    <span class="material-icons-round">description</span>
+                    {{ lang.docName(doc) }}
+                  </li>
+                }
+              </ul>
+
+              <!-- Actions -->
+              <div class="schemes__actions">
+                <a [href]="scheme.applicationUrl" target="_blank" rel="noopener" class="btn btn-primary btn-sm">
+                  <span class="material-icons-round">open_in_new</span>
+                  {{ lang.translate('Apply Online', 'ऑनलाइन आवेदन करें') }}
+                </a>
+                <a [routerLink]="['/roadmap']" [queryParams]="{ scheme: scheme.id }" class="btn btn-outline btn-sm">
+                  <span class="material-icons-round">map</span>
+                  {{ lang.translate('View Roadmap', 'रोडमैप देखें') }}
+                </a>
+                @if (tracker.isTracked(scheme.id)) {
+                  <a routerLink="/tracker" class="btn btn-green btn-sm">
+                    <span class="material-icons-round">task_alt</span>
+                    {{ lang.translate('Tracked ✓', 'ट्रैक में है ✓') }}
+                  </a>
+                } @else {
+                  <button type="button" class="btn btn-secondary btn-sm" (click)="tracker.trackScheme(scheme.id)">
+                    <span class="material-icons-round">bookmark_add</span>
+                    {{ lang.translate('Track', 'ट्रैक करें') }}
+                  </button>
+                }
+                @if (scheme.helplineNumber) {
+                  <a [href]="'tel:' + scheme.helplineNumber" class="schemes__helpline">
+                    <span class="material-icons-round">phone</span>
+                    {{ scheme.helplineNumber }}
+                  </a>
+                }
+              </div>
+            </div>
+          }
+        </div>
+      }
+    </div>
+
+    @if (filteredSchemes().length === 0) {
+      <div class="schemes__empty">
+        <span class="material-icons-round">search_off</span>
+        <p>{{ lang.translate('No schemes found matching your search.', 'आपकी खोज से मेल खाती कोई योजना नहीं मिली।') }}</p>
+      </div>
+    }
+  </div>
+</div>

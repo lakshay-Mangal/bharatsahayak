@@ -1,0 +1,15 @@
+.gcloudignore
+.git
+.gitignore
+node_modules/
+functions/node_modules/
+functions/lib/
+dist/
+.angular/
+.vscode/
+*.log
+.env
+.env.*
+functions/.env
+functions/.env.*
+!functions/.env.example

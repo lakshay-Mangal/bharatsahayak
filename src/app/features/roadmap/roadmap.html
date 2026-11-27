@@ -1,0 +1,254 @@
+<div class="roadmap">
+  <div class="container">
+    <h1 class="roadmap__title animate-fade-in">
+      {{ lang.translate('Application Roadmap', 'आवेदन रोडमैप') }}
+    </h1>
+    <p class="roadmap__subtitle">
+      {{ lang.translate('Step-by-step guide to apply for any scheme', 'किसी भी योजना के लिए आवेदन करने की चरण-दर-चरण मार्गदर्शिका') }}
+    </p>
+
+    <!-- Scheme Selector -->
+    <div class="roadmap__selector no-print">
+      <select class="form-control" [value]="selectedSchemeId()" (change)="onSchemeChange($event)">
+        <option value="">{{ lang.translate('-- Select a Scheme --', '-- योजना चुनें --') }}</option>
+        @for (scheme of schemes(); track scheme.id) {
+          <option [value]="scheme.id">
+            {{ lang.schemeName(scheme) }}
+          </option>
+        }
+      </select>
+    </div>
+
+    @let scheme = selectedScheme();
+    @if (scheme) {
+      <!-- Quick Actions Toolbar (Track, PDF Export, WhatsApp Share) -->
+      <div class="roadmap__toolbar no-print">
+        @if (tracker.isTracked(scheme.id)) {
+          <a routerLink="/tracker" class="btn btn-green btn-sm">
+            <span class="material-icons-round">task_alt</span>
+            {{ lang.translate('Tracked ✓', 'ट्रैक में है ✓') }}
+          </a>
+        } @else {
+          <button type="button" class="btn btn-secondary btn-sm" (click)="trackCurrentScheme(scheme)">
+            <span class="material-icons-round">bookmark_add</span>
+            {{ lang.translate('Track', 'ट्रैक करें') }}
+          </button>
+        }
+        <button type="button" class="btn btn-outline btn-sm" (click)="printPdf()">
+          <span class="material-icons-round">picture_as_pdf</span>
+          {{ lang.translate('Print / Save PDF', 'PDF सेव / प्रिंट करें') }}
+        </button>
+        <a
+          [href]="getWhatsAppShareUrl(scheme)"
+          target="_blank"
+          rel="noopener"
+          class="btn btn-sm roadmap__wa-btn"
+        >
+          <span class="material-icons-round">share</span>
+          {{ lang.translate('Share on WhatsApp', 'WhatsApp पर शेयर करें') }}
+        </a>
+      </div>
+
+      <div class="roadmap__timeline animate-fade-in">
+        <!-- Step 1: Gather & AI-Verify Documents -->
+        <div class="roadmap__step">
+          <div class="roadmap__step-marker">
+            <div class="roadmap__step-number">1</div>
+            <div class="roadmap__step-line"></div>
+          </div>
+          <div class="roadmap__step-content card">
+            <h3>
+              <span class="material-icons-round">folder_open</span>
+              {{ lang.translate('Gather Documents', 'दस्तावेज़ इकट्ठा करें') }}
+            </h3>
+            <p>{{ lang.translate('Collect the following documents before applying:', 'आवेदन करने से पहले निम्नलिखित दस्तावेज़ इकट्ठा करें:') }}</p>
+            <ul class="roadmap__checklist">
+              @for (doc of scheme.requiredDocuments; track doc.name) {
+                <li (click)="toggleDoc(doc.name)" [class.checked]="isDocChecked(doc.name)">
+                  <span class="material-icons-round">
+                    {{ isDocChecked(doc.name) ? 'check_box' : 'check_box_outline_blank' }}
+                  </span>
+                  {{ lang.docName(doc) }}
+                </li>
+              }
+            </ul>
+
+            <!-- AI Document Readiness Scanner -->
+            <div class="roadmap__scanner no-print">
+              <div class="roadmap__scanner-actions">
+                <input
+                  #docScanInput
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp,application/pdf,.txt"
+                  style="display: none"
+                  (change)="onDocumentFileSelected($event, scheme)"
+                />
+                <button
+                  type="button"
+                  class="btn btn-primary btn-sm"
+                  (click)="docScanInput.click()"
+                  [disabled]="isScanning()"
+                >
+                  <span class="material-icons-round">document_scanner</span>
+                  {{ isScanning()
+                    ? lang.translate('Scanning...', 'जांच जारी है...')
+                    : lang.translate('Scan Document with AI', 'AI से दस्तावेज़ जांचें') }}
+                </button>
+                <span class="roadmap__scanner-hint">
+                  {{ lang.translate(
+                    'Upload Aadhaar, Khatauni, Passbook, or Certificate — AI verifies legibility & auto-checks the list.',
+                    'आधार, खतौनी, पासबुक या प्रमाण-पत्र अपलोड करें — AI जांच कर सूची में टिक लगा देगा।'
+                  ) }}
+                </span>
+              </div>
+
+              @if (scanError()) {
+                <div class="roadmap__scan-error">
+                  <span class="material-icons-round">error_outline</span>
+                  <span>{{ scanError() }}</span>
+                </div>
+              }
+
+              @for (res of scanResults(); track res.fileName + $index) {
+                <div
+                  class="roadmap__scan-card"
+                  [class.roadmap__scan-card--valid]="res.status === 'valid'"
+                  [class.roadmap__scan-card--warn]="res.status === 'needs_attention'"
+                  [class.roadmap__scan-card--err]="res.status === 'mismatch'"
+                >
+                  <div class="roadmap__scan-head">
+                    <span class="material-icons-round">
+                      {{ res.status === 'valid' ? 'verified' : res.status === 'mismatch' ? 'cancel' : 'warning' }}
+                    </span>
+                    <strong>{{ res.detectedType }}</strong>
+                    @if (res.matchedDocument) {
+                      <span class="roadmap__scan-match">✓ {{ res.matchedDocument }}</span>
+                    }
+                  </div>
+                  <p>{{ res.summary }}</p>
+                  @if (res.issues.length > 0) {
+                    <ul class="roadmap__scan-issues">
+                      @for (issue of res.issues; track issue) {
+                        <li>{{ issue }}</li>
+                      }
+                    </ul>
+                  }
+                </div>
+              }
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 2: Check Eligibility -->
+        <div class="roadmap__step">
+          <div class="roadmap__step-marker">
+            <div class="roadmap__step-number">2</div>
+            <div class="roadmap__step-line"></div>
+          </div>
+          <div class="roadmap__step-content card">
+            <h3>
+              <span class="material-icons-round">verified</span>
+              {{ lang.translate('Verify Eligibility', 'पात्रता सत्यापित करें') }}
+            </h3>
+            <p>{{ lang.translate('Make sure you meet these criteria:', 'सुनिश्चित करें कि आप इन मानदंडों को पूरा करते हैं:') }}</p>
+            <ul class="roadmap__criteria">
+              @if (scheme.eligibility.minAge) {
+                <li><span class="material-icons-round">check_circle</span> {{ lang.translate('Minimum age: ' + scheme.eligibility.minAge + ' years', 'न्यूनतम आयु: ' + scheme.eligibility.minAge + ' वर्ष') }}</li>
+              }
+              @if (scheme.eligibility.maxAge) {
+                <li><span class="material-icons-round">check_circle</span> {{ lang.translate('Maximum age: ' + scheme.eligibility.maxAge + ' years', 'अधिकतम आयु: ' + scheme.eligibility.maxAge + ' वर्ष') }}</li>
+              }
+              @if (scheme.eligibility.maxAnnualIncome) {
+                <li><span class="material-icons-round">check_circle</span> {{ lang.translate('Max income: ₹' + scheme.eligibility.maxAnnualIncome.toLocaleString(), 'अधिकतम आय: ₹' + scheme.eligibility.maxAnnualIncome.toLocaleString()) }}</li>
+              }
+              @if (scheme.eligibility.occupations) {
+                <li><span class="material-icons-round">check_circle</span> {{ lang.translate('For: ' + getOccupationsText(scheme), 'के लिए: ' + getOccupationsText(scheme)) }}</li>
+              }
+              @if (scheme.eligibility.categories && scheme.eligibility.categories.length) {
+                <li><span class="material-icons-round">check_circle</span> {{ lang.translate('Categories: ' + getCategoriesText(scheme), 'श्रेणियां: ' + getCategoriesText(scheme)) }}</li>
+              }
+            </ul>
+          </div>
+        </div>
+
+        <!-- Step 3: Visit Portal or Nearest e-Mitra -->
+        <div class="roadmap__step">
+          <div class="roadmap__step-marker">
+            <div class="roadmap__step-number">3</div>
+            <div class="roadmap__step-line"></div>
+          </div>
+          <div class="roadmap__step-content card">
+            <h3>
+              <span class="material-icons-round">language</span>
+              {{ lang.translate('Visit Official Portal', 'आधिकारिक पोर्टल पर जाएं') }}
+            </h3>
+            <p>{{ lang.translate('Go to the official website and register/login:', 'आधिकारिक वेबसाइट पर जाएं और पंजीकरण/लॉगिन करें:') }}</p>
+            <div class="roadmap__portal-actions">
+              <a [href]="scheme.applicationUrl" target="_blank" rel="noopener" class="btn btn-primary btn-sm">
+                <span class="material-icons-round">open_in_new</span>
+                {{ scheme.applicationUrl }}
+              </a>
+              <a [href]="emitraMapsUrl()" target="_blank" rel="noopener" class="btn btn-outline btn-sm no-print">
+                <span class="material-icons-round">location_on</span>
+                {{ lang.translate('Find Nearest e-Mitra', 'नज़दीकी ई-मित्र खोजें') }}
+              </a>
+            </div>
+            @if (scheme.helplineNumber) {
+              <p class="roadmap__helpline">
+                <span class="material-icons-round">phone</span>
+                {{ lang.translate('Helpline:', 'हेल्पलाइन:') }}
+                <a [href]="'tel:' + scheme.helplineNumber" class="roadmap__tel-link">
+                  {{ scheme.helplineNumber }}
+                </a>
+              </p>
+            }
+          </div>
+        </div>
+
+        <!-- Step 4: Submit Application -->
+        <div class="roadmap__step">
+          <div class="roadmap__step-marker">
+            <div class="roadmap__step-number">4</div>
+            <div class="roadmap__step-line"></div>
+          </div>
+          <div class="roadmap__step-content card">
+            <h3>
+              <span class="material-icons-round">upload_file</span>
+              {{ lang.translate('Submit Application', 'आवेदन जमा करें') }}
+            </h3>
+            <ul class="roadmap__instructions">
+              <li>{{ lang.translate('Fill in all required fields on the portal', 'पोर्टल पर सभी आवश्यक फ़ील्ड भरें') }}</li>
+              <li>{{ lang.translate('Upload scanned copies of your documents', 'अपने दस्तावेज़ों की स्कैन की गई प्रतियां अपलोड करें') }}</li>
+              <li>{{ lang.translate('Verify your Aadhaar via OTP', 'ओटीपी के माध्यम से अपना आधार सत्यापित करें') }}</li>
+              <li>{{ lang.translate('Submit and note down the application/reference number', 'जमा करें और आवेदन/संदर्भ संख्या नोट करें') }}</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Step 5: Track Status -->
+        <div class="roadmap__step">
+          <div class="roadmap__step-marker">
+            <div class="roadmap__step-number">5</div>
+          </div>
+          <div class="roadmap__step-content card">
+            <h3>
+              <span class="material-icons-round">track_changes</span>
+              {{ lang.translate('Track Application Status', 'आवेदन स्थिति ट्रैक करें') }}
+            </h3>
+            <ul class="roadmap__instructions">
+              <li>{{ lang.translate('Visit the same portal to check status', 'स्थिति जांचने के लिए उसी पोर्टल पर जाएं') }}</li>
+              <li>{{ lang.translate('Use your application/reference number', 'अपने आवेदन/संदर्भ संख्या का उपयोग करें') }}</li>
+              <li>{{ lang.translate('Contact the helpline if status is pending for too long', 'यदि स्थिति लंबे समय तक लंबित है तो हेल्पलाइन पर संपर्क करें') }}</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    } @else {
+      <div class="roadmap__placeholder card animate-fade-in">
+        <span class="material-icons-round">map</span>
+        <h3>{{ lang.translate('Select a Scheme', 'एक योजना चुनें') }}</h3>
+        <p>{{ lang.translate('Choose a scheme above to see its step-by-step application roadmap.', 'ऊपर एक योजना चुनें और उसका चरण-दर-चरण आवेदन रोडमैप देखें।') }}</p>
+      </div>
+    }
+  </div>
+</div>

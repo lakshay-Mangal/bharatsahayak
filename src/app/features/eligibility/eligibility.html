@@ -1,0 +1,220 @@
+<div class="eligibility">
+  <div class="container">
+    <h1 class="eligibility__title animate-fade-in">
+      {{ lang.translate('Check Your Eligibility', 'अपनी पात्रता जांचें') }}
+    </h1>
+    <p class="eligibility__subtitle">
+      {{ lang.translate('Answer a few questions to find schemes you qualify for', 'कुछ सवालों के जवाब दें और पात्र योजनाएं खोजें') }}
+    </p>
+
+    @if (!showResults()) {
+      <!-- Progress Bar -->
+      <div class="eligibility__progress">
+        @for (step of [1, 2, 3, 4]; track step) {
+          <div class="eligibility__step" [class.active]="currentStep() >= step" [class.current]="currentStep() === step">
+            <div class="eligibility__step-dot">{{ step }}</div>
+            <span class="eligibility__step-label hide-mobile">
+              @switch (step) {
+                @case (1) { {{ lang.translate('Personal', 'व्यक्तिगत') }} }
+                @case (2) { {{ lang.translate('Location', 'स्थान') }} }
+                @case (3) { {{ lang.translate('Income', 'आय') }} }
+                @case (4) { {{ lang.translate('Documents', 'दस्तावेज़') }} }
+              }
+            </span>
+          </div>
+          @if (step < 4) {
+            <div class="eligibility__step-line" [class.active]="currentStep() > step"></div>
+          }
+        }
+      </div>
+
+      <!-- Form -->
+      <div class="eligibility__form card animate-fade-in">
+        @switch (currentStep()) {
+          @case (1) {
+            <h3>{{ lang.translate('Personal Information', 'व्यक्तिगत जानकारी') }}</h3>
+            <div class="form-group">
+              <label>{{ lang.translate('Full Name', 'पूरा नाम') }}</label>
+              <input class="form-control" [placeholder]="lang.translate('Enter your name', 'अपना नाम दर्ज करें')" [(ngModel)]="name" />
+            </div>
+            <div class="form-group">
+              <label>{{ lang.translate('Age', 'उम्र') }}</label>
+              <input class="form-control" type="number" [placeholder]="lang.translate('Enter your age', 'अपनी उम्र दर्ज करें')" [(ngModel)]="age" />
+            </div>
+            <div class="form-group">
+              <label>{{ lang.translate('Gender', 'लिंग') }}</label>
+              <select class="form-control" [(ngModel)]="gender">
+                <option value="">{{ lang.translate('Select', 'चुनें') }}</option>
+                <option value="male">{{ lang.translate('Male', 'पुरुष') }}</option>
+                <option value="female">{{ lang.translate('Female', 'महिला') }}</option>
+                <option value="other">{{ lang.translate('Other', 'अन्य') }}</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>{{ lang.translate('Category', 'श्रेणी') }}</label>
+              <select class="form-control" [(ngModel)]="category">
+                <option value="">{{ lang.translate('Select', 'चुनें') }}</option>
+                <option value="General">{{ lang.translate('General', 'सामान्य') }}</option>
+                <option value="OBC">{{ lang.translate('OBC', 'ओबीसी') }}</option>
+                <option value="SC">{{ lang.translate('SC', 'अनुसूचित जाति') }}</option>
+                <option value="ST">{{ lang.translate('ST', 'अनुसूचित जनजाति') }}</option>
+              </select>
+            </div>
+          }
+          @case (2) {
+            <h3>{{ lang.translate('Location Details', 'स्थान विवरण') }}</h3>
+            <div class="form-group">
+              <label>{{ lang.translate('State', 'राज्य') }}</label>
+              <input class="form-control" value="Rajasthan / राजस्थान" disabled />
+            </div>
+            <div class="form-group">
+              <label>{{ lang.translate('District', 'जिला') }}</label>
+              <input class="form-control" [placeholder]="lang.translate('Enter your district', 'अपना जिला दर्ज करें')" [(ngModel)]="district" />
+            </div>
+          }
+          @case (3) {
+            <h3>{{ lang.translate('Occupation & Income', 'व्यवसाय और आय') }}</h3>
+            <div class="form-group">
+              <label>{{ lang.translate('Occupation', 'व्यवसाय') }}</label>
+              <select class="form-control" [(ngModel)]="occupation">
+                <option value="Farmer">{{ lang.translate('Farmer', 'किसान') }}</option>
+                <option value="Agricultural Labourer">{{ lang.translate('Agricultural Labourer', 'कृषि मजदूर') }}</option>
+                <option value="Other">{{ lang.translate('Other', 'अन्य') }}</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>{{ lang.translate('Annual Income (₹)', 'वार्षिक आय (₹)') }}</label>
+              <input class="form-control" type="number" [placeholder]="lang.translate('e.g. 150000', 'जैसे 150000')" [(ngModel)]="annualIncome" />
+            </div>
+            <div class="form-group">
+              <label>{{ lang.translate('Land Holding (Hectares)', 'भूमि (हेक्टेयर)') }}</label>
+              <input class="form-control" type="number" step="0.1" [placeholder]="lang.translate('e.g. 2.5', 'जैसे 2.5')" [(ngModel)]="landHolding" />
+            </div>
+          }
+          @case (4) {
+            <h3>{{ lang.translate('Documents Available', 'उपलब्ध दस्तावेज़') }}</h3>
+            <div class="eligibility__checkbox-group">
+              <label class="eligibility__checkbox">
+                <input type="checkbox" [(ngModel)]="hasAadhaar" />
+                <span>{{ lang.translate('Aadhaar Card', 'आधार कार्ड') }}</span>
+              </label>
+              <label class="eligibility__checkbox">
+                <input type="checkbox" [(ngModel)]="hasBankAccount" />
+                <span>{{ lang.translate('Bank Account', 'बैंक खाता') }}</span>
+              </label>
+              <label class="eligibility__checkbox">
+                <input type="checkbox" [(ngModel)]="hasKisanCard" />
+                <span>{{ lang.translate('Kisan Credit Card', 'किसान क्रेडिट कार्ड') }}</span>
+              </label>
+            </div>
+            <div class="form-group">
+              <label>{{ lang.translate('Crops Grown (comma-separated)', 'उगाई जाने वाली फसलें (अल्पविराम से अलग)') }}</label>
+              <input class="form-control" [placeholder]="lang.translate('e.g. Wheat, Mustard, Bajra', 'जैसे गेहूं, सरसों, बाजरा')" [(ngModel)]="crops" />
+            </div>
+          }
+        }
+
+        <!-- Navigation -->
+        <div class="eligibility__nav">
+          @if (currentStep() > 1) {
+            <button class="btn btn-outline" (click)="prevStep()">
+              <span class="material-icons-round">arrow_back</span>
+              {{ lang.translate('Previous', 'पिछला') }}
+            </button>
+          }
+          @if (currentStep() < 4) {
+            <button class="btn btn-primary" (click)="nextStep()">
+              {{ lang.translate('Next', 'अगला') }}
+              <span class="material-icons-round">arrow_forward</span>
+            </button>
+          }
+          @if (currentStep() === 4) {
+            <button class="btn btn-green" (click)="checkEligibility()">
+              <span class="material-icons-round">verified</span>
+              {{ lang.translate('Check Eligibility', 'पात्रता जांचें') }}
+            </button>
+          }
+        </div>
+      </div>
+    } @else {
+      <!-- Results -->
+      <div class="eligibility__results animate-fade-in">
+        <div class="eligibility__results-summary">
+          <h2>
+            {{ lang.translate('You are eligible for', 'आप पात्र हैं') }}
+            <span class="text-green">{{ eligibleCount() }}</span>
+            {{ lang.translate('out of', 'में से') }}
+            {{ results().length }}
+            {{ lang.translate('schemes', 'योजनाओं') }}
+          </h2>
+          <div class="no-print" style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 14px;">
+            <button type="button" class="btn btn-outline btn-sm" (click)="printReport()">
+              <span class="material-icons-round">picture_as_pdf</span>
+              {{ lang.translate('Print / Save PDF', 'PDF सेव / प्रिंट करें') }}
+            </button>
+            <a [href]="getWhatsAppReportUrl()" target="_blank" rel="noopener" class="btn btn-green btn-sm">
+              <span class="material-icons-round">share</span>
+              {{ lang.translate('Share on WhatsApp', 'WhatsApp पर शेयर करें') }}
+            </a>
+          </div>
+        </div>
+
+        <div class="eligibility__results-grid">
+          @for (result of results(); track result.scheme.id) {
+            <div class="card eligibility__result-card" [class.eligible]="result.eligible" [class.ineligible]="!result.eligible">
+              <div class="eligibility__result-header">
+                <h3>{{ lang.schemeName(result.scheme) }}</h3>
+                <span class="badge" [class.badge-eligible]="result.eligible" [class.badge-ineligible]="!result.eligible">
+                  {{ result.eligible ? lang.translate('Eligible ✓', 'पात्र ✓') : lang.translate('Not Eligible ✗', 'अपात्र ✗') }}
+                </span>
+              </div>
+              <p class="eligibility__result-benefits">
+                {{ lang.schemeBenefits(result.scheme) }}
+              </p>
+              <ul class="eligibility__result-reasons">
+                @for (reason of result.reasons; track reason) {
+                  <li>
+                    <span class="material-icons-round" [style.color]="result.eligible ? 'var(--green)' : '#C62828'">
+                      {{ result.eligible ? 'check_circle' : 'info' }}
+                    </span>
+                    {{ reason }}
+                  </li>
+                }
+              </ul>
+              @if (result.eligible) {
+                <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                  <a [href]="result.scheme.applicationUrl" target="_blank" rel="noopener" class="btn btn-primary btn-sm">
+                    <span class="material-icons-round">open_in_new</span>
+                    {{ lang.translate('Apply Now', 'अभी आवेदन करें') }}
+                  </a>
+                  <a [routerLink]="['/roadmap']" [queryParams]="{ scheme: result.scheme.id }" class="btn btn-outline btn-sm">
+                    <span class="material-icons-round">map</span>
+                    {{ lang.translate('View Roadmap', 'रोडमैप देखें') }}
+                  </a>
+                  @if (tracker.isTracked(result.scheme.id)) {
+                    <a routerLink="/tracker" class="btn btn-green btn-sm">
+                      <span class="material-icons-round">task_alt</span>
+                      {{ lang.translate('Tracked ✓', 'ट्रैक में है ✓') }}
+                    </a>
+                  } @else {
+                    <button type="button" class="btn btn-secondary btn-sm" (click)="tracker.trackScheme(result.scheme.id)">
+                      <span class="material-icons-round">bookmark_add</span>
+                      {{ lang.translate('Track', 'ट्रैक करें') }}
+                    </button>
+                  }
+                </div>
+              }
+            </div>
+          }
+        </div>
+
+        <div class="eligibility__restart">
+          <button class="btn btn-outline" (click)="startOver()">
+            <span class="material-icons-round">refresh</span>
+            {{ lang.translate('Start Over', 'फिर से शुरू करें') }}
+          </button>
+        </div>
+      </div>
+    }
+  </div>
+</div>

@@ -1,0 +1,12 @@
+Rajasthan Revenue Department — Sample Jamabandi / Khatauni Extract (Demo Only)
+==============================================================================
+Farmer Name: Brijesh Sharma
+Father's Name: Ramnarayan Sharma
+District: Bhilwara, Rajasthan
+Tehsil: Mandalgarh
+Social Category: General
+Occupation: Farmer
+Total Agricultural Land Area: 2.0 Acres (0.81 Hectares)
+Primary Crops Grown: Wheat (Rabi), Mustard (Rabi), Bajra (Kharif)
+Irrigation Source: Shared Borewell
+Land Seeding Status: Verified Digital Copy

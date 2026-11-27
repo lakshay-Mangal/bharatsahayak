@@ -1,0 +1,129 @@
+<div class="login">
+  <div class="container">
+    <div class="login__card card animate-fade-in">
+      <div class="login__header">
+        <div class="login__icon">
+          <span class="material-icons-round">account_circle</span>
+        </div>
+        <h1>
+          {{ isSignUp()
+            ? lang.translate('Create Account', 'खाता बनाएं')
+            : lang.translate('Sign In to BharatSahayak', 'भारत सहायक में लॉगिन करें') }}
+        </h1>
+        <p>
+          {{ lang.translate(
+            'Save your farmer profile and access personalized scheme recommendations anywhere.',
+            'अपनी किसान प्रोफ़ाइल सहेजें और कहीं भी व्यक्तिगत योजना सुझाव प्राप्त करें।'
+          ) }}
+        </p>
+      </div>
+
+      @if (!auth.isConfigured()) {
+        <div class="login__notice">
+          <span class="material-icons-round">info</span>
+          <div>
+            <strong>{{ lang.translate('Firebase Setup Needed', 'Firebase सेटअप आवश्यक है') }}</strong>
+            <p>
+              {{ lang.translate(
+                'Add your Firebase project config in src/environments/environment.ts to enable live authentication and cloud profile sync.',
+                'लाइव लॉगिन और क्लाउड प्रोफ़ाइल सिंक चालू करने के लिए src/environments/environment.ts में अपना Firebase कॉन्फ़िग जोड़ें।'
+              ) }}
+            </p>
+          </div>
+        </div>
+      }
+
+      @if (auth.error()) {
+        <div class="login__error">
+          <span class="material-icons-round">error_outline</span>
+          <span>{{ auth.error() }}</span>
+        </div>
+      }
+
+      <form class="login__form" (ngSubmit)="onSubmit()">
+        @if (isSignUp()) {
+          <div class="form-group">
+            <label>{{ lang.translate('Full Name', 'पूरा नाम') }}</label>
+            <input
+              class="form-control"
+              type="text"
+              [(ngModel)]="name"
+              name="name"
+              [placeholder]="lang.translate('Enter your name', 'अपना नाम दर्ज करें')"
+            />
+          </div>
+        }
+
+        <div class="form-group">
+          <label>{{ lang.translate('Email Address', 'ईमेल पता') }}</label>
+          <input
+            class="form-control"
+            type="email"
+            [(ngModel)]="email"
+            name="email"
+            required
+            [placeholder]="lang.translate('farmer@example.com', 'farmer@example.com')"
+          />
+        </div>
+
+        <div class="form-group">
+          <label>{{ lang.translate('Password', 'पासवर्ड') }}</label>
+          <input
+            class="form-control"
+            type="password"
+            [(ngModel)]="password"
+            name="password"
+            required
+            minlength="6"
+            [placeholder]="lang.translate('At least 6 characters', 'कम से कम 6 अक्षर')"
+          />
+        </div>
+
+        <button
+          type="submit"
+          class="btn btn-primary login__submit"
+          [disabled]="auth.isLoading() || !auth.isConfigured()"
+        >
+          <span class="material-icons-round">{{ isSignUp() ? 'person_add' : 'login' }}</span>
+          {{ isSignUp()
+            ? lang.translate('Create Account', 'खाता बनाएं')
+            : lang.translate('Sign In', 'लॉगिन करें') }}
+        </button>
+      </form>
+
+      <div class="login__divider">
+        <span>{{ lang.translate('OR', 'या') }}</span>
+      </div>
+
+      <div class="login__alt-actions">
+        <button
+          type="button"
+          class="btn btn-outline login__alt-btn"
+          (click)="onGoogleSignIn()"
+          [disabled]="auth.isLoading() || !auth.isConfigured()"
+        >
+          <span class="material-icons-round">account_circle</span>
+          {{ lang.translate('Continue with Google', 'Google से जारी रखें') }}
+        </button>
+
+        <button
+          type="button"
+          class="btn btn-secondary login__alt-btn"
+          (click)="onGuestSignIn()"
+          [disabled]="auth.isLoading() || !auth.isConfigured()"
+        >
+          <span class="material-icons-round">person_outline</span>
+          {{ lang.translate('Continue as Guest', 'अतिथि के रूप में जारी रखें') }}
+        </button>
+      </div>
+
+      <div class="login__toggle">
+        <button type="button" class="login__toggle-btn" (click)="toggleMode()">
+          {{ isSignUp()
+            ? lang.translate('Already have an account? Sign In', 'पहले से खाता है? लॉगिन करें')
+            : lang.translate('New here? Create an account', 'नए हैं? नया खाता बनाएं') }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

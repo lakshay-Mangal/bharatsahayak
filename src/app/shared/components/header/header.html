@@ -1,0 +1,113 @@
+<header class="header">
+  <div class="header__container">
+    <!-- Logo -->
+    <a routerLink="/" class="header__logo" (click)="closeMenu()">
+      <span class="material-icons-round header__logo-icon">account_balance</span>
+      <span class="header__logo-text">
+        {{ lang.translate('BharatSahayak', 'भारत सहायक') }}
+      </span>
+    </a>
+
+    <!-- Desktop Nav -->
+    <nav class="header__nav hide-mobile">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" class="header__nav-link">
+        <span class="material-icons-round">home</span>
+        {{ lang.translate('Home', 'होम') }}
+      </a>
+      <a routerLink="/schemes" routerLinkActive="active" class="header__nav-link">
+        <span class="material-icons-round">list_alt</span>
+        {{ lang.translate('Schemes', 'योजनाएं') }}
+      </a>
+      <a routerLink="/eligibility" routerLinkActive="active" class="header__nav-link">
+        <span class="material-icons-round">verified</span>
+        {{ lang.translate('Eligibility', 'पात्रता') }}
+      </a>
+      <a routerLink="/chat" routerLinkActive="active" class="header__nav-link">
+        <span class="material-icons-round">chat</span>
+        {{ lang.translate('Chat', 'चैट') }}
+      </a>
+      <a routerLink="/roadmap" routerLinkActive="active" class="header__nav-link">
+        <span class="material-icons-round">map</span>
+        {{ lang.translate('Roadmap', 'रोडमैप') }}
+      </a>
+      <a routerLink="/tracker" routerLinkActive="active" class="header__nav-link">
+        <span class="material-icons-round">dashboard</span>
+        {{ lang.translate('My Hub', 'मेरा हब') }}
+      </a>
+    </nav>
+
+    <!-- Language Toggle + Auth + Hamburger -->
+    <div class="header__actions">
+      @if (auth.isLoggedIn()) {
+        <span class="header__user hide-mobile">
+          <span class="material-icons-round">account_circle</span>
+          {{ auth.displayName() }}
+        </span>
+        <button class="header__auth-btn hide-mobile" (click)="logout()">
+          {{ lang.translate('Logout', 'लॉगआउट') }}
+        </button>
+      } @else {
+        <a routerLink="/login" class="header__auth-btn hide-mobile" (click)="closeMenu()">
+          {{ lang.translate('Login', 'लॉगिन') }}
+        </a>
+      }
+      <div class="header__lang-wrap">
+        <span class="material-icons-round header__lang-icon" aria-hidden="true">translate</span>
+        <select
+          class="header__lang-select"
+          [value]="lang.currentLanguage()"
+          (change)="onLanguageChange($event)"
+          aria-label="Select Language"
+        >
+          @for (opt of lang.languages; track opt.code) {
+            <option [value]="opt.code">{{ opt.nativeName }}</option>
+          }
+        </select>
+      </div>
+      <button class="header__hamburger hide-desktop" (click)="toggleMenu()" [attr.aria-label]="'Menu'">
+        <span class="material-icons-round">{{ menuOpen() ? 'close' : 'menu' }}</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Nav -->
+  @if (menuOpen()) {
+    <nav class="header__mobile-nav">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" class="header__mobile-link" (click)="closeMenu()">
+        <span class="material-icons-round">home</span>
+        {{ lang.translate('Home', 'होम') }}
+      </a>
+      <a routerLink="/schemes" routerLinkActive="active" class="header__mobile-link" (click)="closeMenu()">
+        <span class="material-icons-round">list_alt</span>
+        {{ lang.translate('Schemes', 'योजनाएं') }}
+      </a>
+      <a routerLink="/eligibility" routerLinkActive="active" class="header__mobile-link" (click)="closeMenu()">
+        <span class="material-icons-round">verified</span>
+        {{ lang.translate('Eligibility', 'पात्रता') }}
+      </a>
+      <a routerLink="/chat" routerLinkActive="active" class="header__mobile-link" (click)="closeMenu()">
+        <span class="material-icons-round">chat</span>
+        {{ lang.translate('Chat', 'चैट') }}
+      </a>
+      <a routerLink="/roadmap" routerLinkActive="active" class="header__mobile-link" (click)="closeMenu()">
+        <span class="material-icons-round">map</span>
+        {{ lang.translate('Roadmap', 'रोडमैप') }}
+      </a>
+      <a routerLink="/tracker" routerLinkActive="active" class="header__mobile-link" (click)="closeMenu()">
+        <span class="material-icons-round">dashboard</span>
+        {{ lang.translate('My Hub', 'मेरा हब') }}
+      </a>
+      @if (auth.isLoggedIn()) {
+        <button class="header__mobile-link header__mobile-btn" (click)="logout()">
+          <span class="material-icons-round">logout</span>
+          {{ lang.translate('Logout', 'लॉगआउट') }} ({{ auth.displayName() }})
+        </button>
+      } @else {
+        <a routerLink="/login" routerLinkActive="active" class="header__mobile-link" (click)="closeMenu()">
+          <span class="material-icons-round">login</span>
+          {{ lang.translate('Login', 'लॉगिन') }}
+        </a>
+      }
+    </nav>
+  }
+</header>
