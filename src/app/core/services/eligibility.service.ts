@@ -45,11 +45,15 @@ export class EligibilityService {
     return missing;
   });
 
+  private loadedUid: string | null = null;
+
   constructor() {
     effect(() => {
       const user = this.auth.currentUser();
-      if (user) {
-        void this.loadFromFirestore(user.uid);
+      const uid = user?.uid ?? null;
+      if (uid && uid !== this.loadedUid) {
+        this.loadedUid = uid;
+        void this.loadFromFirestore(uid);
       }
     });
   }

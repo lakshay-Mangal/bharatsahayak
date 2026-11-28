@@ -1,4 +1,4 @@
-import { Component, inject, signal, computed, effect } from '@angular/core';
+import { Component, inject, signal, computed, effect, untracked } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { LanguageService } from '../../core/services/language.service';
@@ -46,22 +46,24 @@ export class Eligibility {
     effect(() => {
       const p = this.eligibilityService.profile();
       if (!p) return;
-      if (p.name && !this.name()) this.name.set(p.name);
-      if (p.age !== undefined && this.age() === null) this.age.set(p.age);
-      if (p.gender && !this.gender()) this.gender.set(p.gender);
-      if (p.category && !this.category()) this.category.set(p.category);
-      if (p.district && !this.district()) this.district.set(p.district);
-      if (p.occupation) this.occupation.set(p.occupation);
-      if (p.annualIncome !== undefined && this.annualIncome() === null) {
-        this.annualIncome.set(p.annualIncome);
-      }
-      if (p.landHoldingHectares !== undefined && this.landHolding() === null) {
-        this.landHolding.set(p.landHoldingHectares);
-      }
-      if (p.crops?.length && !this.crops()) this.crops.set(p.crops.join(', '));
-      this.hasAadhaar.set(Boolean(p.hasAadhaar));
-      this.hasBankAccount.set(Boolean(p.hasBankAccount));
-      this.hasKisanCard.set(Boolean(p.hasKisanCard));
+      untracked(() => {
+        if (p.name && !this.name()) this.name.set(p.name);
+        if (p.age !== undefined && this.age() === null) this.age.set(p.age);
+        if (p.gender && !this.gender()) this.gender.set(p.gender);
+        if (p.category && !this.category()) this.category.set(p.category);
+        if (p.district && !this.district()) this.district.set(p.district);
+        if (p.occupation && this.occupation() === 'Farmer') this.occupation.set(p.occupation);
+        if (p.annualIncome !== undefined && this.annualIncome() === null) {
+          this.annualIncome.set(p.annualIncome);
+        }
+        if (p.landHoldingHectares !== undefined && this.landHolding() === null) {
+          this.landHolding.set(p.landHoldingHectares);
+        }
+        if (p.crops?.length && !this.crops()) this.crops.set(p.crops.join(', '));
+        if (p.hasAadhaar && !this.hasAadhaar()) this.hasAadhaar.set(true);
+        if (p.hasBankAccount && !this.hasBankAccount()) this.hasBankAccount.set(true);
+        if (p.hasKisanCard && !this.hasKisanCard()) this.hasKisanCard.set(true);
+      });
     });
   }
 

@@ -1,4 +1,4 @@
-import { Component, inject, signal, effect, OnDestroy } from '@angular/core';
+import { Component, inject, signal, effect, untracked, OnDestroy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { LanguageService } from '../../core/services/language.service';
@@ -53,21 +53,30 @@ export class Chat implements OnDestroy {
     effect(() => {
       const user = this.auth.currentUser();
       const uid = user?.uid ?? null;
-      if (uid && uid !== this.loadedUid) {
-        this.loadedUid = uid;
-        void this.loadHistory(uid);
-      } else if (!uid && this.messages().length === 0) {
-        this.addWelcomeMessage(false);
-      }
+      untracked(() => {
+        if (uid && uid !== this.loadedUid) {
+          this.loadedUid = uid;
+          void this.loadHistory(uid);
+        } else if (!uid && this.messages().length === 0) {
+          this.addWelcomeMessage(false);
+        }
+      });
     });
 
-    // Reactively localize the initial welcome bubble if user switches language before chatting
+    // Reactively localize ONLY the initial welcome bubble when language actually changes
     effect(() => {
-      const _lang = this.lang.currentLanguage();
-      const current = this.messages();
-      if (current.length === 1 && current[0].sender === 'bot' && current[0].id === 'welcome') {
-        this.messages.set([this.buildWelcomeMessage()]);
-      }
+      const lang = this.lang.currentLanguage();
+      untracked(() => {
+        const current = this.messages();
+        if (
+          current.length === 1 &&
+          current[0].sender === 'bot' &&
+          current[0].id === 'welcome' &&
+          current[0].language !== lang
+        ) {
+          this.messages.set([this.buildWelcomeMessage()]);
+        }
+      });
     });
   }
 
