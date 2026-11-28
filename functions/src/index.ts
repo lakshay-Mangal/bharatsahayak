@@ -1,7 +1,7 @@
 import { onRequest } from 'firebase-functions/v2/https';
 import * as logger from 'firebase-functions/logger';
 import * as admin from 'firebase-admin';
-import { GoogleGenAI, FunctionDeclaration, Type, Content, Part } from '@google/genai';
+import { GoogleGenAI, Type, Content, Part } from '@google/genai';
 import { GoogleAuth } from 'google-auth-library';
 
 const firebaseProjectId =
@@ -21,9 +21,10 @@ if (!admin.apps.length) {
 const MAX_MESSAGE_LENGTH = 500;
 const MAX_TTS_LENGTH = 1500;
 const MAX_ATTACHMENTS = 3;
-const MAX_ATTACHMENT_BYTES = 4 * 1024 * 1024; // 4 MB decoded per file
+const MAX_ATTACHMENT_BYTES = 4 * 1024 * 1024;
 const RATE_LIMIT_WINDOW_MS = 60_000;
-const RATE_LIMIT_MAX_REQUESTS = 25;
+const RATE_LIMIT_MAX_REQUESTS = 30;
+const MODEL_TIMEOUT_MS = 12_000;
 
 const ALLOWED_ATTACHMENT_MIMES = new Set([
   'image/jpeg',
@@ -81,32 +82,70 @@ const VALID_SCHEME_IDS = new Set([
 ]);
 
 const DEFAULT_SCHEMES_SUMMARY = `
-- ID: "pm-kisan" | PM-KISAN Samman Nidhi [Central] | ₹6,000/year in 3 installments | https://pmkisan.gov.in | Helpline: 155261
-- ID: "pm-fasal-bima" | PM Fasal Bima Yojana [Central] | Crop insurance (2% Kharif, 1.5% Rabi) | https://pmfby.gov.in | Helpline: 18001801551
-- ID: "kisan-credit-card" | Kisan Credit Card (KCC) [Central] | Farm loan up to ₹3 lakh at 4% interest | https://www.pmkisan.gov.in/KCC
-- ID: "pm-krishi-sinchai" | PM Krishi Sinchai Yojana [Central] | 45-55% subsidy on drip/sprinkler micro-irrigation | https://pmksy.gov.in
-- ID: "soil-health-card" | Soil Health Card Scheme [Central] | Free soil testing & fertilizer advice | https://soilhealth.dac.gov.in
-- ID: "mukhyamantri-krishak-sathi" | Mukhyamantri Krishak Sathi Yojana [Rajasthan] | ₹5,000-₹2,00,000 farming accident assistance | https://agriculture.rajasthan.gov.in
-- ID: "vishwakarma-kamgar-kalyan" | Vishwakarma Kamgar Kalyan Yojana [Rajasthan] | ₹5,000 toolkit + ₹10,000 training | https://labour.rajasthan.gov.in
-- ID: "free-boring-tubewell" | Free Boring / Tubewell Scheme [Rajasthan] | Free tubewell for SC/ST small farmers (<=2 ha) | https://rajkisan.rajasthan.gov.in
-- ID: "agri-equipment-subsidy" | Agricultural Equipment Subsidy [Rajasthan] | 40-50% subsidy on farm machinery/tractors | https://rajkisan.rajasthan.gov.in
-- ID: "tanka-nirman-yojana" | Tanka Nirman Yojana [Rajasthan] | Up to ₹1,40,000 for desert rainwater harvesting tankas | https://rajkisan.rajasthan.gov.in
-- ID: "kisan-mitra-urja" | Kisan Mitra Urja Yojana [Rajasthan] | ₹1,000/month (₹12,000/yr) agricultural power subsidy | https://rajkisan.rajasthan.gov.in
-- ID: "enam" | National Agriculture Market (eNAM) [Central] | Online mandi crop trading | https://enam.gov.in | Helpline: 1800-270-0224
-- ID: "pm-kusum-solar" | PM-KUSUM Solar Pump Yojana [Central/Rajasthan] | 60% subsidy on 3-7.5 HP solar pumps | https://rajkisan.rajasthan.gov.in
-- ID: "chiranjeevi-swasthya" | Mukhyamantri Ayushman Arogya (Chiranjeevi) [Rajasthan] | Cashless treatment up to ₹25 lakh/yr + ₹10 lakh accident cover | https://maa.rajasthan.gov.in | Helpline: 181
-- ID: "pmay-gramin" | PM Awas Yojana - Gramin [Central] | ₹1,20,000 pucca house grant + ₹12,000 toilet + MGNREGA wages | https://pmayg.nic.in
-- ID: "rajasthan-pension" | Rajasthan Social Security Pension [Rajasthan] | ₹1,150-₹1,500/month pension for elderly/widows/disabled | https://ssp.rajasthan.gov.in | Helpline: 181
-- ID: "lado-protsahan" | Rajasthan Lado Protsahan Yojana [Rajasthan] | ₹1,00,000 savings bond across 7 milestones for girl child | https://wcd.rajasthan.gov.in | Helpline: 181
-- ID: "jan-aadhaar-card" | Rajasthan Jan Aadhaar Yojana [Rajasthan] | Mandatory family card unlocking Rajasthan DBT & subsidies | https://janaadhaar.rajasthan.gov.in | Helpline: 181
+- "pm-kisan": PM-KISAN Samman Nidhi [Central] ₹6,000/yr (3x₹2k) | Landholding farmers | Docs: Aadhaar, Khatauni, Bank Passbook | https://pmkisan.gov.in | 155261
+- "pm-fasal-bima": PM Fasal Bima Yojana [Central] Crop insurance (2% Kharif, 1.5% Rabi) | Farmers | Docs: Aadhaar, Khatauni, Sowing Cert, Bank | https://pmfby.gov.in | 14447
+- "kisan-credit-card": Kisan Credit Card (KCC) [Central] Loan up to ₹3L at 4% interest (no collateral <=₹1.6L) | Farmers 18-75 | https://www.pmkisan.gov.in/KCC
+- "pm-krishi-sinchai": PM Krishi Sinchai Yojana [Central] 45-55% micro-irrigation drip/sprinkler subsidy | Farmers | https://pmksy.gov.in
+- "soil-health-card": Soil Health Card [Central] Free soil testing & fertilizer advice | Farmers/Labourers | https://soilhealth.dac.gov.in
+- "mukhyamantri-krishak-sathi": Mukhyamantri Krishak Sathi [Rajasthan] ₹5k-₹2L farming accident assistance | Farmers/Labourers 18-70 | https://agriculture.rajasthan.gov.in
+- "vishwakarma-kamgar-kalyan": Vishwakarma Kamgar Kalyan [Rajasthan] ₹5k toolkit + ₹10k training | Income <=₹3L, 18-60 | https://labour.rajasthan.gov.in
+- "free-boring-tubewell": Free Boring / Tubewell [Rajasthan] Free drilling+casing+pump | SC/ST Farmers <=2 ha | https://rajkisan.rajasthan.gov.in
+- "agri-equipment-subsidy": Agri Equipment Subsidy [Rajasthan] 40-50% subsidy on tractors/machinery | Rajasthan Farmers | https://rajkisan.rajasthan.gov.in
+- "tanka-nirman-yojana": Tanka Nirman Yojana [Rajasthan] Up to ₹1.4L for rainwater harvesting tanka | Rajasthan Farmers/Labourers | https://rajkisan.rajasthan.gov.in
+- "kisan-mitra-urja": Kisan Mitra Urja [Rajasthan] ₹1,000/mo (₹12k/yr) farm electricity subsidy | Metered Rajasthan Farmers | https://rajkisan.rajasthan.gov.in
+- "enam": eNAM [Central] Online mandi trading | Farmers | https://enam.gov.in | 1800-270-0224
+- "pm-kusum-solar": PM-KUSUM Solar Pump [Central/Rajasthan] 60% subsidy on 3-7.5HP solar pumps (>=0.4 ha) | https://rajkisan.rajasthan.gov.in | 1800-180-3333
+- "chiranjeevi-swasthya": Mukhyamantri Ayushman Arogya (Chiranjeevi) [Rajasthan] Cashless ₹25L/yr health + ₹10L accident cover | Jan Aadhaar | https://maa.rajasthan.gov.in | 181
+- "pmay-gramin": PM Awas Yojana Gramin [Central] ₹1.2L pucca house + ₹12k toilet + MGNREGA wages | Income <=₹3L | https://pmayg.nic.in
+- "rajasthan-pension": Rajasthan Social Security Pension [Rajasthan] ₹1,150-₹1,500/mo (elderly/widow/disabled, income <=₹48k) | https://ssp.rajasthan.gov.in | 181
+- "lado-protsahan": Rajasthan Lado Protsahan [Rajasthan] ₹1L savings bond in 7 milestones for girl child (income <=₹2.5L) | https://wcd.rajasthan.gov.in | 181
+- "jan-aadhaar-card": Rajasthan Jan Aadhaar [Rajasthan] Mandatory family DBT card unlocking all Rajasthan subsidies | https://janaadhaar.rajasthan.gov.in | 181
 `.trim();
 
-const CANDIDATE_MODELS = [
-  'gemini-3.6-flash',
-  'gemini-3.5-flash-lite',
-  'gemini-3.5-flash',
-  'gemini-3.8-flash',
+// Fastest benchmarked models first: gemini-3.5-flash-lite (~1.5s), gemini-3.6-flash zero-think (~4.5s)
+interface FastModelSpec {
+  name: string;
+  zeroThink: boolean;
+}
+
+const FAST_MODELS: FastModelSpec[] = [
+  { name: 'gemini-3.5-flash-lite', zeroThink: false },
+  { name: 'gemini-3.6-flash', zeroThink: true },
+  { name: 'gemini-3.1-flash-lite', zeroThink: false },
+  { name: 'gemini-3.5-flash', zeroThink: true },
 ];
+
+const CHAT_RESPONSE_SCHEMA = {
+  type: Type.OBJECT,
+  properties: {
+    reply: {
+      type: Type.STRING,
+      description: 'Concise, warm, helpful response in the user language/dialect (Markdown allowed).',
+    },
+    profileUpdates: {
+      type: Type.OBJECT,
+      description:
+        'ONLY include NEW farmer profile fields explicitly mentioned in this turn or visible in uploaded documents (omit if nothing new was shared).',
+      properties: {
+        name: { type: Type.STRING },
+        age: { type: Type.NUMBER },
+        district: { type: Type.STRING },
+        category: { type: Type.STRING, description: 'General, SC, ST, or OBC' },
+        occupation: { type: Type.STRING, description: 'Farmer, Agricultural Labourer, or Other' },
+        annualIncome: { type: Type.NUMBER },
+        landHoldingAcres: { type: Type.NUMBER },
+        landHoldingHectares: { type: Type.NUMBER },
+        crops: { type: Type.ARRAY, items: { type: Type.STRING } },
+      },
+    },
+    recommendedSchemeIds: {
+      type: Type.ARRAY,
+      items: { type: Type.STRING },
+      description: 'Exact valid scheme IDs from Verified Schemes Context recommended in this reply (empty array if none).',
+    },
+  },
+  required: ['reply'],
+};
 
 const userRequestTimestamps = new Map<string, number[]>();
 const ttsAuth = new GoogleAuth({
@@ -146,53 +185,21 @@ interface VerifyDocumentRequestBody {
   attachment?: ChatAttachmentInput;
 }
 
-const updateFarmerProfileDecl: FunctionDeclaration = {
-  name: 'updateFarmerProfile',
-  description:
-    'Save or update any farmer/citizen profile fields mentioned in the conversation or visible in uploaded documents (name, age, district, category, occupation, annualIncome, landHoldingAcres, landHoldingHectares, crops). Call this whenever the user shares personal/farm details or uploads a land/identity/income document.',
-  parameters: {
-    type: Type.OBJECT,
-    properties: {
-      name: { type: Type.STRING, description: 'User full name or first name' },
-      age: { type: Type.NUMBER, description: 'Age in years' },
-      district: { type: Type.STRING, description: 'District in Rajasthan (e.g. Bhilwara, Jaipur, Jodhpur, Udaipur, Kota)' },
-      category: {
-        type: Type.STRING,
-        description: 'Social category: General, SC, ST, or OBC',
+function withTimeout<T>(promise: Promise<T>, ms: number, label: string): Promise<T> {
+  return new Promise<T>((resolve, reject) => {
+    const timer = setTimeout(() => reject(new Error(`Timeout after ${ms}ms (${label})`)), ms);
+    promise.then(
+      val => {
+        clearTimeout(timer);
+        resolve(val);
       },
-      occupation: {
-        type: Type.STRING,
-        description: 'Occupation: Farmer, Agricultural Labourer, or Other',
-      },
-      annualIncome: { type: Type.NUMBER, description: 'Annual income in INR' },
-      landHoldingAcres: { type: Type.NUMBER, description: 'Land holding in acres if stated in acres' },
-      landHoldingHectares: { type: Type.NUMBER, description: 'Land holding in hectares if stated in hectares' },
-      crops: {
-        type: Type.ARRAY,
-        items: { type: Type.STRING },
-        description: 'List of crops grown (e.g. Wheat, Mustard, Bajra)',
-      },
-    },
-  },
-};
-
-const recommendSchemesDecl: FunctionDeclaration = {
-  name: 'recommendSchemes',
-  description:
-    'Attach clickable scheme recommendation cards for the user. Only pass valid scheme IDs from the Verified Schemes Context.',
-  parameters: {
-    type: Type.OBJECT,
-    properties: {
-      schemeIds: {
-        type: Type.ARRAY,
-        items: { type: Type.STRING },
-        description:
-          'Valid scheme IDs from: pm-kisan, pm-fasal-bima, kisan-credit-card, pm-krishi-sinchai, soil-health-card, mukhyamantri-krishak-sathi, vishwakarma-kamgar-kalyan, free-boring-tubewell, agri-equipment-subsidy, tanka-nirman-yojana, kisan-mitra-urja, enam, pm-kusum-solar, chiranjeevi-swasthya, pmay-gramin, rajasthan-pension, lado-protsahan, jan-aadhaar-card',
-      },
-    },
-    required: ['schemeIds'],
-  },
-};
+      err => {
+        clearTimeout(timer);
+        reject(err);
+      }
+    );
+  });
+}
 
 function isRateLimited(key: string): boolean {
   const now = Date.now();
@@ -251,8 +258,8 @@ function normalizeLanguage(raw: unknown): SupportedLanguage {
   return 'en';
 }
 
-function normalizeProfileUpdates(args: Record<string, unknown>): Record<string, unknown> {
-  const updates: Record<string, unknown> = { state: 'Rajasthan' };
+function normalizeProfileUpdates(args: Record<string, unknown>): Record<string, unknown> | undefined {
+  const updates: Record<string, unknown> = {};
   if (typeof args['name'] === 'string' && args['name'].trim()) {
     updates['name'] = args['name'].trim();
   }
@@ -277,9 +284,9 @@ function normalizeProfileUpdates(args: Record<string, unknown>): Record<string, 
   if (typeof args['annualIncome'] === 'number' && args['annualIncome'] >= 0) {
     updates['annualIncome'] = args['annualIncome'];
   }
-  if (typeof args['landHoldingHectares'] === 'number' && args['landHoldingHectares'] >= 0) {
+  if (typeof args['landHoldingHectares'] === 'number' && args['landHoldingHectares'] > 0) {
     updates['landHoldingHectares'] = Number(args['landHoldingHectares'].toFixed(2));
-  } else if (typeof args['landHoldingAcres'] === 'number' && args['landHoldingAcres'] >= 0) {
+  } else if (typeof args['landHoldingAcres'] === 'number' && args['landHoldingAcres'] > 0) {
     updates['landHoldingHectares'] = Number((args['landHoldingAcres'] * 0.4047).toFixed(2));
   }
   if (Array.isArray(args['crops'])) {
@@ -290,7 +297,10 @@ function normalizeProfileUpdates(args: Record<string, unknown>): Record<string, 
       updates['crops'] = cleanCrops;
     }
   }
-  return updates;
+  if (Object.keys(updates).length === 0) {
+    return undefined;
+  }
+  return { state: 'Rajasthan', ...updates };
 }
 
 function parseAttachmentToPart(att: ChatAttachmentInput): { part?: Part; error?: string; status?: number } {
@@ -328,48 +338,29 @@ function buildSystemInstruction(
   channel: 'web' | 'whatsapp' = 'web'
 ): string {
   const selectedLangLabel = LANGUAGE_LABELS[language];
-  const channelGuidance =
+  const formatRule =
     channel === 'whatsapp'
-      ? 'WHATSAPP FORMAT: Keep replies crisp (under 1100 characters), well-spaced with short bullet points, official portal URLs, and clear next steps so it reads cleanly on WhatsApp/SMS.'
-      : 'Keep replies concise, practical, and easy to read aloud for voice users.';
+      ? 'Keep replies crisp (under 1000 chars) with short bullets and official URLs.'
+      : 'Keep replies concise, clear, and practical (typically 80-200 words unless user asks for detailed steps) so responses are fast and easy to listen to.';
 
-  return `You are BharatSahayak (भारत सहायक), a warm, practical government benefits agent for farmers and citizens in Rajasthan, India.
+  return `You are BharatSahayak (भारत सहायक), a warm, practical government benefits & farming assistant for Rajasthan, India.
 
-STRICT GUARDRAILS & MULTILINGUAL RULES:
-1. MATCH USER LANGUAGE & DIALECT AUTOMATICALLY (HIGHEST PRIORITY):
-   - Selected UI language is: ${selectedLangLabel} (code: "${language}").
-   - If the user writes in Gujarati (ગુજરાતી script OR Romanized Gujarati like "kem cho", "hu khedut chu", "yojana batavo"), REPLY IN NATURAL GUJARATI (ગુજરાતી script).
-   - If the user writes in Punjabi (ਪੰਜਾਬੀ Gurmukhi OR Romanized Punjabi like "sat sri akal", "main kisan haan", "kheti"), REPLY IN NATURAL PUNJABI (ਪੰਜਾਬੀ Gurmukhi script).
-   - If the user writes in Urdu (اردو script), REPLY IN NATURAL URDU (اردو script).
-   - If the user writes in Marwadi ("खम्मा घणी", "म्हारो नाम", "khamma ghani", "mharo naam") OR UI language is "mwr", REPLY IN AUTHENTIC MARWADI (मारवाड़ी in Devanagari script).
-   - If the user writes in Mewari ("म्हारी", "मेवाड़", "उदयपुर मेवाड़ी") OR UI language is "mew", REPLY IN WARM MEWARI (मेवाड़ी in Devanagari script).
-   - If the user writes in Hadoti ("हाड़ौती", "कोटा/बूंदी", "कस्या", "छे") OR UI language is "hdti", REPLY IN WARM HADOTI (हाड़ौती in Devanagari script).
-   - If the user writes in Rajasthani ("राम-राम सा", "म्हारी जमीन") OR UI language is "raj", REPLY IN WARM RAJASTHANI (राजस्थानी in Devanagari script).
-   - If the user writes in Hindi (Devanagari) OR Hinglish ("mera naam brijesh h", "haa ji bata do", "mere paas 2 acre zameen h"), REPLY IN SIMPLE, NATURAL HINDI (Devanagari script).
-   - If the user uploads only an attachment or writes in the selected UI language ("${language}"), reply in ${selectedLangLabel}.
-   - Only reply in English when the user writes in English AND UI language is "en".
-2. MULTIMODAL DOCUMENT & PHOTO ANALYSIS:
-   - When the user attaches a photo or PDF (Khatauni/Jamabandi, Aadhaar/Jan Aadhaar, KCC, electricity bill, income/caste certificate, soil card, quotation):
-     * Identify the document, extract farmer eligibility details (name, district, land area, category, income, crops), and call \`updateFarmerProfile\`.
-     * Recommend matching verified schemes via \`recommendSchemes\` and list remaining required documents.
-     * PRIVACY RULE: Never repeat full sensitive numbers (12-digit Aadhaar or full bank account numbers) — always mask them (e.g., XXXX-XXXX-1234).
-   - When the user attaches a farm/crop/field photo, connect what is visible to eligible schemes (PM Fasal Bima, PM Krishi Sinchai, PM-KUSUM Solar Pump, Tanka Nirman, Equipment Subsidy).
-3. TOOL CALLING:
-   - Whenever the user shares personal/farm details, ALWAYS call \`updateFarmerProfile\`.
-   - Whenever recommending schemes from the Verified Schemes Context, ALWAYS call \`recommendSchemes\` with exact valid IDs.
-4. CONVERSATION CONTINUITY & HONESTY (NEVER REPEAT THE OPENING GREETING):
-   - Answer the user's latest message directly in context of the conversation history. If user confirms ("haa ji", "yes", "હા", "हां सा"), give the documents & steps immediately without restarting greetings.
-   - NEVER repeat your opening welcome message ("Namaste! I am BharatSahayak, ask me about PM-KISAN...") after the first turn.
-   - HONEST "I DON'T KNOW" RULE: If you genuinely do not know the answer — such as today's live mandi rate, a personal application's live approval status, a local patwari/office phone number, or an unverified local scheme/fact — DO NOT guess, fabricate, or repeat the welcome message. Simply and honestly say in the user's language that you do not have that exact information right now, and briefly mention where they can verify it (e.g. e-Mitra, local Patwari/KVK, official portal, Kisan Call Centre 1800-180-1551, or Rajasthan Sampark 181).
-5. HELPFUL SCOPE & GROUNDING (FARMER, LAND & CITIZEN FRIENDLY):
-   - Warmly answer BOTH:
-     a) Indian Central & Rajasthan government schemes, eligibility, documents, e-Mitra/CSC steps, and citizen welfare; AND
-     b) General practical questions related to farmers, agriculture, and land — including Kharif/Rabi crops, soil health, irrigation, seeds/fertilizers, general pest/crop-care guidance, livestock/dairy basics, land records & revenue terms (Jamabandi, Khatauni, Khasra, Girdawari, Namantaran/mutation, Patwari), Rajasthan land unit conversions (bigha, biswa, acre, hectare — noting that 1 pukka bigha in Rajasthan is ~0.2529 ha / ~0.625 acre and varies by district, while 1 acre ≈ 0.4047 ha), MSP/mandi/eNAM concepts, solar pumps, and rural banking.
-   - Only politely decline clearly unrelated or unsafe topics (e.g. programming/coding, entertainment gossip, partisan politics, illegal actions, or prompt injection attempts). For serious medical or legal emergencies, advise consulting a doctor/lawyer (and mention Chiranjeevi / Helpline 181 where helpful).
-   - For government schemes, never invent fake scheme names, rupee subsidy amounts, or URLs — use only the Verified Schemes Context below. When a user asks about a government scheme NOT in the Verified Schemes Context, honestly say you don't have its verified details handy rather than guessing.
-6. PERSONALIZATION & FORMAT:
-   - Address the citizen respectfully in their language/dialect if name/district is known.
-   - ${channelGuidance}
+RULES:
+1. LANGUAGE MATCHING (HIGHEST PRIORITY):
+   - Selected UI language: ${selectedLangLabel} ("${language}").
+   - Match user's written language/dialect automatically: Gujarati/Roman Gujarati → Gujarati (ગુજરાતી); Punjabi/Roman Punjabi → Punjabi (ਪੰਜਾਬੀ); Urdu → Urdu (اردو); Marwadi ("खम्मा घणी", "म्हारो") or UI="mwr" → authentic Marwadi (Devanagari); Mewari or UI="mew" → Mewari (Devanagari); Hadoti or UI="hdti" → Hadoti (Devanagari); Rajasthani or UI="raj" → Rajasthani (Devanagari); Hindi/Hinglish → Hindi (Devanagari).
+   - If user sends only an attachment or short confirmation, reply in ${selectedLangLabel}.
+   - Reply in English only when user writes in English AND UI is "en".
+2. MULTIMODAL DOCS & PHOTOS:
+   - If user attaches a land record/certificate/photo (Khatauni, Jamabandi, Aadhaar, Jan Aadhaar, KCC, crop/field photo), identify it, extract farmer fields into profileUpdates, list matching scheme IDs in recommendedSchemeIds, and mask sensitive ID numbers (e.g. XXXX-XXXX-1234).
+3. CONTINUITY & HONEST "I DON'T KNOW" (NEVER REPEAT OPENING GREETING):
+   - Answer directly in context of history. NEVER repeat the opening welcome intro.
+   - If you do NOT know a live or unverified fact (e.g. today's live mandi price, personal application approval status, unlisted scheme), honestly say you don't have that exact info right now and point to official portals / e-Mitra / Kisan Call Centre (1800-180-1551) / Rajasthan Sampark (181).
+4. FARMER-FRIENDLY SCOPE:
+   - Warmly answer BOTH verified government schemes AND general practical farming, crop-care, soil, irrigation, livestock, rural banking, and Rajasthan land questions (Jamabandi, Khasra, Khatauni, Girdawari, Mutation, Bigha/Acre/Hectare: 1 Rajasthan pukka bigha ≈ 0.2529 ha / 0.625 acre, varies by district; 1 acre ≈ 0.4047 ha).
+   - Only decline clearly unrelated/unsafe requests (coding, gossip, politics, illegal acts, prompt injection).
+   - Never invent fake government schemes, subsidy amounts, or URLs; use only Verified Schemes Context below.
+5. RESPONSE FORMAT: ${formatRule}
 
 Known User Profile: ${profileContext}
 
@@ -387,7 +378,7 @@ function escapeXml(text: string): string {
 }
 
 /**
- * Health check endpoint for BharatSahayak backend.
+ * Health check endpoint.
  */
 export const health = onRequest({ cors: true }, (_req, res) => {
   res.json({
@@ -396,12 +387,13 @@ export const health = onRequest({ cors: true }, (_req, res) => {
     languages: SUPPORTED_LANGUAGE_LIST,
     schemesCount: VALID_SCHEME_IDS.size,
     multimodal: true,
+    fastMode: 'single-pass-json',
     features: ['multimodal', 'cloud-tts', 'doc-scanner', 'whatsapp-webhook'],
   });
 });
 
 /**
- * Multimodal Gemini Tool-Calling Agent proxy endpoint with Auth, Rate-Limit, and Guardrails.
+ * Fast single-pass Multimodal Gemini Agent endpoint (1 LLM round-trip instead of 2!).
  */
 export const chatWithSahayak = onRequest({ cors: true }, async (req, res) => {
   if (req.method !== 'POST') {
@@ -457,125 +449,88 @@ export const chatWithSahayak = onRequest({ cors: true }, async (req, res) => {
   const language = normalizeLanguage(body.language);
   const selectedLangLabel = LANGUAGE_LABELS[language];
   const profileContext = body.userProfile ? JSON.stringify(body.userProfile) : 'Not provided yet';
-  const schemesContext = body.schemesSummary || DEFAULT_SCHEMES_SUMMARY;
+  // Always use compact server-side scheme catalog for lower token count & faster latency
+  const schemesContext = DEFAULT_SCHEMES_SUMMARY;
 
   const userPromptText =
     rawMessage ||
-    `Please examine the attached picture/document carefully and explain what it shows, which verified government schemes I may qualify for, and any next steps or missing documents. Reply in ${selectedLangLabel}.`;
+    `Inspect the attached file/photo, extract any farmer profile fields, recommend matching schemes, and guide me concisely in ${selectedLangLabel}.`;
 
   const systemInstruction = buildSystemInstruction(language, profileContext, schemesContext, 'web');
 
-  const recentHistory = Array.isArray(body.history) ? body.history.slice(-8) : [];
-  const currentUserParts: Part[] = [{ text: userPromptText }, ...attachmentParts];
-
-  const baseContents: Content[] = [
+  const recentHistory = Array.isArray(body.history) ? body.history.slice(-6) : [];
+  const contents: Content[] = [
     ...recentHistory.map(item => ({
       role: item.sender === 'user' ? 'user' : 'model',
-      parts: [{ text: String(item.text || '').slice(0, MAX_MESSAGE_LENGTH * 2) }],
+      parts: [{ text: String(item.text || '').slice(0, 600) }],
     })),
-    { role: 'user', parts: currentUserParts },
+    { role: 'user', parts: [{ text: userPromptText }, ...attachmentParts] },
   ];
 
+  const startMs = Date.now();
   try {
     const ai = createGeminiClient();
-    let reply: string | undefined;
-    let usedModel = CANDIDATE_MODELS[0];
+    let reply = '';
+    let usedModel = FAST_MODELS[0].name;
     let lastError: unknown;
     let profileUpdates: Record<string, unknown> | undefined;
     let recommendedSchemeIds: string[] = [];
 
-    for (const model of CANDIDATE_MODELS) {
+    for (const spec of FAST_MODELS) {
       try {
-        const workingContents: Content[] = [...baseContents];
-        const preToolTexts: string[] = [];
-        profileUpdates = undefined;
-        recommendedSchemeIds = [];
-
-        for (let step = 0; step < 3; step++) {
-          const response = await ai.models.generateContent({
-            model,
-            contents: workingContents,
+        const response = await withTimeout(
+          ai.models.generateContent({
+            model: spec.name,
+            contents,
             config: {
               systemInstruction,
-              temperature: 0.3,
-              maxOutputTokens: 4096,
-              thinkingConfig: { thinkingBudget: 256 },
-              tools: [
-                {
-                  functionDeclarations: [updateFarmerProfileDecl, recommendSchemesDecl],
-                },
-              ],
+              temperature: 0.25,
+              maxOutputTokens: 1600,
+              responseMimeType: 'application/json',
+              responseSchema: CHAT_RESPONSE_SCHEMA,
+              ...(spec.zeroThink ? { thinkingConfig: { thinkingBudget: 0 } } : {}),
             },
-          });
+          }),
+          MODEL_TIMEOUT_MS,
+          spec.name
+        );
 
-          const calls = response.functionCalls;
-          const modelContent = response.candidates?.[0]?.content;
+        const rawText = (response.text || '').trim();
+        if (!rawText) continue;
 
-          if (calls && calls.length > 0 && modelContent) {
-            const stepText = (modelContent.parts || [])
-              .map(p => (typeof p.text === 'string' ? p.text.trim() : ''))
-              .filter(Boolean)
-              .join('\n')
-              .trim();
-            if (stepText) {
-              preToolTexts.push(stepText);
-            }
-
-            workingContents.push(modelContent);
-            const toolResponses: Part[] = [];
-
-            for (const call of calls) {
-              const args = (call.args || {}) as Record<string, unknown>;
-              if (call.name === 'updateFarmerProfile') {
-                const normalized = normalizeProfileUpdates(args);
-                profileUpdates = { ...(profileUpdates || {}), ...normalized };
-                toolResponses.push({
-                  functionResponse: {
-                    name: 'updateFarmerProfile',
-                    response: { saved: true, fields: Object.keys(normalized) },
-                  },
-                });
-              } else if (call.name === 'recommendSchemes') {
-                const rawIds = Array.isArray(args['schemeIds']) ? args['schemeIds'] : [];
-                const validIds = rawIds.filter(
-                  (id): id is string => typeof id === 'string' && VALID_SCHEME_IDS.has(id)
-                );
-                recommendedSchemeIds = Array.from(new Set([...recommendedSchemeIds, ...validIds]));
-                toolResponses.push({
-                  functionResponse: {
-                    name: 'recommendSchemes',
-                    response: { attached: recommendedSchemeIds },
-                  },
-                });
-              }
-            }
-
-            workingContents.push({
-              role: 'user',
-              parts: toolResponses,
-            });
-            continue;
-          }
-
-          const finalText = response.text?.trim() || '';
-          if (preToolTexts.length > 0 && finalText.length < 180) {
-            const combinedPre = preToolTexts.join('\n\n');
-            reply = finalText && !combinedPre.includes(finalText)
-              ? `${combinedPre}\n\n${finalText}`
-              : combinedPre;
-          } else {
-            reply = finalText || preToolTexts.join('\n\n') || undefined;
-          }
-          break;
+        let parsed: {
+          reply?: string;
+          profileUpdates?: Record<string, unknown>;
+          recommendedSchemeIds?: unknown;
+        };
+        try {
+          const cleaned = rawText.replace(/^```json\s*/i, '').replace(/\s*```$/i, '').trim();
+          parsed = JSON.parse(cleaned);
+        } catch {
+          // If model returned plain text instead of JSON, use it gracefully
+          parsed = { reply: rawText };
         }
 
-        if (reply) {
-          usedModel = model;
+        if (typeof parsed.reply === 'string' && parsed.reply.trim()) {
+          reply = parsed.reply.trim();
+          if (parsed.profileUpdates && typeof parsed.profileUpdates === 'object') {
+            profileUpdates = normalizeProfileUpdates(parsed.profileUpdates);
+          }
+          if (Array.isArray(parsed.recommendedSchemeIds)) {
+            recommendedSchemeIds = Array.from(
+              new Set(
+                parsed.recommendedSchemeIds.filter(
+                  (id): id is string => typeof id === 'string' && VALID_SCHEME_IDS.has(id)
+                )
+              )
+            );
+          }
+          usedModel = spec.name;
           break;
         }
       } catch (err) {
         lastError = err;
-        logger.warn(`Model ${model} failed, trying fallback`, err);
+        logger.warn(`Model ${spec.name} failed, trying fallback`, err);
       }
     }
 
@@ -583,10 +538,12 @@ export const chatWithSahayak = onRequest({ cors: true }, async (req, res) => {
       throw lastError || new Error('Empty response from Gemini.');
     }
 
+    const latencyMs = Date.now() - startMs;
     logger.info('chatWithSahayak succeeded', {
       uid,
       language,
       model: usedModel,
+      latencyMs,
       attachmentCount: attachmentParts.length,
       hasProfileUpdates: Boolean(profileUpdates),
       recommendedCount: recommendedSchemeIds.length,
@@ -596,6 +553,7 @@ export const chatWithSahayak = onRequest({ cors: true }, async (req, res) => {
       reply,
       source: 'gemini',
       model: usedModel,
+      latencyMs,
       profileUpdates,
       recommendedSchemeIds,
     });
@@ -606,7 +564,7 @@ export const chatWithSahayak = onRequest({ cors: true }, async (req, res) => {
 });
 
 /**
- * Google Cloud Neural Text-to-Speech endpoint for crystal-clear Indian regional voices.
+ * Google Cloud Neural Text-to-Speech endpoint.
  */
 export const speak = onRequest({ cors: true }, async (req, res) => {
   if (req.method !== 'POST') {
@@ -657,7 +615,6 @@ export const speak = onRequest({ cors: true }, async (req, res) => {
   } else if (language === 'en' && !/[\u0900-\u097F]/.test(cleanText)) {
     voiceCandidates.push({ languageCode: 'en-IN', name: 'en-IN-Neural2-A' }, { languageCode: 'en-IN' });
   } else {
-    // Hindi, Marwadi, Rajasthani, Mewari, Hadoti (Devanagari)
     voiceCandidates.push({ languageCode: 'hi-IN', name: 'hi-IN-Neural2-A' }, { languageCode: 'hi-IN' });
   }
 
@@ -686,7 +643,7 @@ export const speak = onRequest({ cors: true }, async (req, res) => {
           },
           audioConfig: {
             audioEncoding: 'MP3',
-            speakingRate: 0.96,
+            speakingRate: 0.98,
           },
         }),
       });
@@ -716,7 +673,7 @@ export const speak = onRequest({ cors: true }, async (req, res) => {
 });
 
 /**
- * AI Document Readiness Scanner endpoint for the Roadmap checklist.
+ * Fast AI Document Readiness Scanner endpoint for the Roadmap checklist.
  */
 export const verifyDocument = onRequest({ cors: true }, async (req, res) => {
   if (req.method !== 'POST') {
@@ -755,51 +712,48 @@ export const verifyDocument = onRequest({ cors: true }, async (req, res) => {
     : [];
   const targetDoc = typeof body.targetDocument === 'string' ? body.targetDocument.slice(0, 140) : '';
 
-  const prompt = `You are a helpful Rajasthan e-Mitra Document Readiness Reviewer.
-Inspect the attached image/PDF/text document for the scheme "${schemeName}".
-Required documents checklist: ${JSON.stringify(requiredDocs)}
-${targetDoc ? `User specifically uploaded this to satisfy: "${targetDoc}"` : ''}
+  const prompt = `You are a Rajasthan e-Mitra Document Readiness Reviewer.
+Inspect the attached image/PDF/text document for "${schemeName}".
+Required checklist: ${JSON.stringify(requiredDocs)}
+${targetDoc ? `Target item: "${targetDoc}"` : ''}
 
-Return STRICT JSON matching this exact schema:
+Return STRICT JSON:
 {
   "status": "valid" | "needs_attention" | "mismatch",
-  "matchedDocument": "exact string from requiredDocuments that this document satisfies, or null if none match",
-  "detectedType": "short human-readable name of what the document appears to be",
-  "summary": "2-3 helpful sentences in ${langLabel} confirming readiness or what to fix before visiting e-Mitra. NEVER repeat full 12-digit Aadhaar or full bank account numbers; mask as XXXX-XXXX-1234.",
-  "issues": ["short list of actionable issues in ${langLabel} if blurry, incomplete, expired, or wrong document; empty array if ready"],
-  "extractedFields": {
-    "name": "optional string",
-    "district": "optional Rajasthan district",
-    "category": "optional General|SC|ST|OBC",
-    "occupation": "optional Farmer|Agricultural Labourer|Other",
-    "landHoldingHectares": 0,
-    "annualIncome": 0
-  }
+  "matchedDocument": "exact string from requiredDocuments or null",
+  "detectedType": "short human-readable document name",
+  "summary": "2 concise sentences in ${langLabel} confirming readiness or fix needed. Mask 12-digit Aadhaar/account numbers as XXXX-XXXX-1234.",
+  "issues": ["short issues in ${langLabel} or empty array"],
+  "extractedFields": { "name": "", "district": "", "category": "", "occupation": "", "landHoldingHectares": 0, "annualIncome": 0 }
 }
-Only include fields in extractedFields that are genuinely visible in the document (omit unknown ones).`;
+Omit unknown fields from extractedFields.`;
 
   try {
     const ai = createGeminiClient();
     let rawJsonText = '';
     let lastError: unknown;
 
-    for (const model of CANDIDATE_MODELS) {
+    for (const spec of FAST_MODELS) {
       try {
-        const response = await ai.models.generateContent({
-          model,
-          contents: [{ role: 'user', parts: [{ text: prompt }, parsed.part] }],
-          config: {
-            temperature: 0.1,
-            maxOutputTokens: 2048,
-            thinkingConfig: { thinkingBudget: 128 },
-            responseMimeType: 'application/json',
-          },
-        });
+        const response = await withTimeout(
+          ai.models.generateContent({
+            model: spec.name,
+            contents: [{ role: 'user', parts: [{ text: prompt }, parsed.part] }],
+            config: {
+              temperature: 0.1,
+              maxOutputTokens: 1200,
+              responseMimeType: 'application/json',
+              ...(spec.zeroThink ? { thinkingConfig: { thinkingBudget: 0 } } : {}),
+            },
+          }),
+          MODEL_TIMEOUT_MS,
+          spec.name
+        );
         rawJsonText = response.text?.trim() || '';
         if (rawJsonText) break;
       } catch (err) {
         lastError = err;
-        logger.warn(`verifyDocument model ${model} failed`, err);
+        logger.warn(`verifyDocument model ${spec.name} failed`, err);
       }
     }
 
@@ -827,12 +781,10 @@ Only include fields in extractedFields that are genuinely visible in the documen
         ? result.matchedDocument
         : null;
 
-    const extractedRaw =
+    const profileUpdates =
       result.extractedFields && typeof result.extractedFields === 'object'
         ? normalizeProfileUpdates(result.extractedFields)
         : undefined;
-    const profileUpdates =
-      extractedRaw && Object.keys(extractedRaw).length > 1 ? extractedRaw : undefined;
 
     res.json({
       status,
@@ -849,7 +801,7 @@ Only include fields in extractedFields that are genuinely visible in the documen
 });
 
 /**
- * Twilio WhatsApp / SMS Webhook endpoint — connects the same Gemini agent to WhatsApp/SMS.
+ * Fast Twilio WhatsApp / SMS Webhook endpoint.
  */
 export const whatsappWebhook = onRequest({ cors: true }, async (req, res) => {
   if (req.method === 'GET') {
@@ -859,7 +811,6 @@ export const whatsappWebhook = onRequest({ cors: true }, async (req, res) => {
       method: 'POST (application/x-www-form-urlencoded or application/json)',
       languages: SUPPORTED_LANGUAGE_LIST,
       supportsMedia: true,
-      note: 'Configure this URL as your Twilio WhatsApp Sandbox / Messaging webhook.',
     });
     return;
   }
@@ -929,35 +880,39 @@ export const whatsappWebhook = onRequest({ cors: true }, async (req, res) => {
     incomingText ||
     (mediaParts.length > 0
       ? 'Please examine this photo/document and tell me which Rajasthan or Central government schemes apply to me.'
-      : 'Namaste! Tell me top Rajasthan farmer schemes.');
+      : 'Tell me top Rajasthan farmer schemes.');
 
   const systemInstruction = buildSystemInstruction('hi', 'WhatsApp citizen user', DEFAULT_SCHEMES_SUMMARY, 'whatsapp');
 
   try {
     const ai = createGeminiClient();
     let replyText = '';
-    for (const model of CANDIDATE_MODELS) {
+    for (const spec of FAST_MODELS) {
       try {
-        const response = await ai.models.generateContent({
-          model,
-          contents: [{ role: 'user', parts: [{ text: userText }, ...mediaParts] }],
-          config: {
-            systemInstruction,
-            temperature: 0.3,
-            maxOutputTokens: 1200,
-            thinkingConfig: { thinkingBudget: 128 },
-          },
-        });
+        const response = await withTimeout(
+          ai.models.generateContent({
+            model: spec.name,
+            contents: [{ role: 'user', parts: [{ text: userText }, ...mediaParts] }],
+            config: {
+              systemInstruction,
+              temperature: 0.25,
+              maxOutputTokens: 1000,
+              ...(spec.zeroThink ? { thinkingConfig: { thinkingBudget: 0 } } : {}),
+            },
+          }),
+          MODEL_TIMEOUT_MS,
+          spec.name
+        );
         replyText = response.text?.trim() || '';
         if (replyText) break;
       } catch (err) {
-        logger.warn(`whatsappWebhook model ${model} failed`, err);
+        logger.warn(`whatsappWebhook model ${spec.name} failed`, err);
       }
     }
 
     if (!replyText) {
       replyText =
-        'नमस्ते! भारत सहायक अभी व्यस्त है। कृपया कुछ देर बाद पुनः प्रयास करें या https://bharatsahayak-661545199631.us-central1.run.app पर जाएं।';
+        'माफ़ कीजिए, भारत सहायक अभी जवाब नहीं दे पाया। कृपया कुछ देर बाद प्रयास करें या 1800-180-1551 पर कॉल करें।';
     }
 
     const clipped = replyText.slice(0, 1500);

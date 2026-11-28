@@ -62,16 +62,16 @@
               <h4>{{ lang.translate('Eligibility', 'पात्रता') }}</h4>
               <ul class="schemes__criteria">
                 @if (scheme.eligibility.minAge) {
-                  <li>{{ lang.translate('Minimum Age: ' + scheme.eligibility.minAge, 'न्यूनतम आयु: ' + scheme.eligibility.minAge) }}</li>
+                  <li>{{ lang.translate('Minimum Age:', 'न्यूनतम आयु:') }} {{ scheme.eligibility.minAge }}</li>
                 }
                 @if (scheme.eligibility.maxAge) {
-                  <li>{{ lang.translate('Maximum Age: ' + scheme.eligibility.maxAge, 'अधिकतम आयु: ' + scheme.eligibility.maxAge) }}</li>
+                  <li>{{ lang.translate('Maximum Age:', 'अधिकतम आयु:') }} {{ scheme.eligibility.maxAge }}</li>
                 }
                 @if (scheme.eligibility.maxAnnualIncome) {
-                  <li>{{ lang.translate('Max Annual Income: ₹' + scheme.eligibility.maxAnnualIncome.toLocaleString(), 'अधिकतम वार्षिक आय: ₹' + scheme.eligibility.maxAnnualIncome.toLocaleString()) }}</li>
+                  <li>{{ lang.translate('Max Annual Income:', 'अधिकतम वार्षिक आय:') }} ₹{{ scheme.eligibility.maxAnnualIncome.toLocaleString() }}</li>
                 }
                 @if (scheme.eligibility.categories && scheme.eligibility.categories.length) {
-                  <li>{{ lang.translate('Categories: ' + scheme.eligibility.categories.join(', '), 'श्रेणियां: ' + scheme.eligibility.categories.join(', ')) }}</li>
+                  <li>{{ lang.translate('Categories:', 'श्रेणियां:') }} {{ scheme.eligibility.categories.join(', ') }}</li>
                 }
               </ul>
 

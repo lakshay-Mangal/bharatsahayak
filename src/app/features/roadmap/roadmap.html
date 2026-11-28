@@ -153,19 +153,19 @@
             <p>{{ lang.translate('Make sure you meet these criteria:', 'सुनिश्चित करें कि आप इन मानदंडों को पूरा करते हैं:') }}</p>
             <ul class="roadmap__criteria">
               @if (scheme.eligibility.minAge) {
-                <li><span class="material-icons-round">check_circle</span> {{ lang.translate('Minimum age: ' + scheme.eligibility.minAge + ' years', 'न्यूनतम आयु: ' + scheme.eligibility.minAge + ' वर्ष') }}</li>
+                <li><span class="material-icons-round">check_circle</span> {{ lang.translate('Minimum Age:', 'न्यूनतम आयु:') }} {{ scheme.eligibility.minAge }} {{ lang.translate('years', 'वर्ष') }}</li>
               }
               @if (scheme.eligibility.maxAge) {
-                <li><span class="material-icons-round">check_circle</span> {{ lang.translate('Maximum age: ' + scheme.eligibility.maxAge + ' years', 'अधिकतम आयु: ' + scheme.eligibility.maxAge + ' वर्ष') }}</li>
+                <li><span class="material-icons-round">check_circle</span> {{ lang.translate('Maximum Age:', 'अधिकतम आयु:') }} {{ scheme.eligibility.maxAge }} {{ lang.translate('years', 'वर्ष') }}</li>
               }
               @if (scheme.eligibility.maxAnnualIncome) {
-                <li><span class="material-icons-round">check_circle</span> {{ lang.translate('Max income: ₹' + scheme.eligibility.maxAnnualIncome.toLocaleString(), 'अधिकतम आय: ₹' + scheme.eligibility.maxAnnualIncome.toLocaleString()) }}</li>
+                <li><span class="material-icons-round">check_circle</span> {{ lang.translate('Max Annual Income:', 'अधिकतम वार्षिक आय:') }} ₹{{ scheme.eligibility.maxAnnualIncome.toLocaleString() }}</li>
               }
               @if (scheme.eligibility.occupations) {
-                <li><span class="material-icons-round">check_circle</span> {{ lang.translate('For: ' + getOccupationsText(scheme), 'के लिए: ' + getOccupationsText(scheme)) }}</li>
+                <li><span class="material-icons-round">check_circle</span> {{ lang.translate('For:', 'के लिए:') }} {{ getOccupationsText(scheme) }}</li>
               }
               @if (scheme.eligibility.categories && scheme.eligibility.categories.length) {
-                <li><span class="material-icons-round">check_circle</span> {{ lang.translate('Categories: ' + getCategoriesText(scheme), 'श्रेणियां: ' + getCategoriesText(scheme)) }}</li>
+                <li><span class="material-icons-round">check_circle</span> {{ lang.translate('Categories:', 'श्रेणियां:') }} {{ getCategoriesText(scheme) }}</li>
               }
             </ul>
           </div>

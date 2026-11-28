@@ -41,7 +41,7 @@ export class VoiceService {
   readonly isSpeechSupported = signal<boolean>(false);
   readonly isListening = signal<boolean>(false);
   readonly isSpeaking = signal<boolean>(false);
-  readonly autoSpeak = signal<boolean>(true);
+  readonly autoSpeak = signal<boolean>(false);
   readonly voiceEngine = signal<'cloud' | 'browser'>('cloud');
   readonly interimTranscript = signal<string>('');
   readonly voiceError = signal<string | null>(null);

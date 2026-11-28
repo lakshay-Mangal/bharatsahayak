@@ -3,7 +3,8 @@ import { RAJASTHAN_SCHEMES } from '../src/app/core/data/rajasthan-schemes.ts';
 import {
   SUPPORTED_LANGUAGES,
   SCHEME_GU_TRANSLATIONS,
-  SCHEME_PA_UR_TITLES,
+  SCHEME_PA_TRANSLATIONS,
+  SCHEME_UR_TRANSLATIONS,
   UI_TRANSLATIONS,
 } from '../src/app/core/data/translations.ts';
 import {
@@ -198,8 +199,10 @@ describe('BharatSahayak Schemes, Eligibility, 9 Languages & Rajasthan Hub', () =
     expect(SUPPORTED_LANGUAGES.find(l => l.code === 'ur')?.dir).toBe('rtl');
     for (const s of RAJASTHAN_SCHEMES) {
       expect(SCHEME_GU_TRANSLATIONS[s.id]?.name).toBeTruthy();
-      expect(SCHEME_PA_UR_TITLES[s.id]?.pa).toBeTruthy();
-      expect(SCHEME_PA_UR_TITLES[s.id]?.ur).toBeTruthy();
+      expect(SCHEME_PA_TRANSLATIONS[s.id]?.name).toBeTruthy();
+      expect(SCHEME_PA_TRANSLATIONS[s.id]?.benefits).toBeTruthy();
+      expect(SCHEME_UR_TRANSLATIONS[s.id]?.name).toBeTruthy();
+      expect(SCHEME_UR_TRANSLATIONS[s.id]?.benefits).toBeTruthy();
     }
     expect(UI_TRANSLATIONS['Home']?.mew).toBeTruthy();
     expect(UI_TRANSLATIONS['Home']?.hdti).toBeTruthy();

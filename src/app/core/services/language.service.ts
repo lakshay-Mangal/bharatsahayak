@@ -4,7 +4,8 @@ import {
   SUPPORTED_LANGUAGES,
   UI_TRANSLATIONS,
   SCHEME_GU_TRANSLATIONS,
-  SCHEME_PA_UR_TITLES,
+  SCHEME_PA_TRANSLATIONS,
+  SCHEME_UR_TRANSLATIONS,
   LanguageOption,
 } from '../data/translations';
 
@@ -82,8 +83,8 @@ export class LanguageService {
     const lang = this.currentLanguage();
     if (lang === 'en') return scheme.name;
     if (lang === 'gu') return SCHEME_GU_TRANSLATIONS[scheme.id]?.name || scheme.name;
-    if (lang === 'pa') return SCHEME_PA_UR_TITLES[scheme.id]?.pa || scheme.name;
-    if (lang === 'ur') return SCHEME_PA_UR_TITLES[scheme.id]?.ur || scheme.name;
+    if (lang === 'pa') return SCHEME_PA_TRANSLATIONS[scheme.id]?.name || scheme.name;
+    if (lang === 'ur') return SCHEME_UR_TRANSLATIONS[scheme.id]?.name || scheme.name;
     return scheme.nameHi;
   }
 
@@ -91,7 +92,8 @@ export class LanguageService {
     const lang = this.currentLanguage();
     if (lang === 'en') return scheme.benefits;
     if (lang === 'gu') return SCHEME_GU_TRANSLATIONS[scheme.id]?.benefits || scheme.benefits;
-    if (lang === 'pa' || lang === 'ur') return scheme.benefits;
+    if (lang === 'pa') return SCHEME_PA_TRANSLATIONS[scheme.id]?.benefits || scheme.benefits;
+    if (lang === 'ur') return SCHEME_UR_TRANSLATIONS[scheme.id]?.benefits || scheme.benefits;
     return scheme.benefitsHi;
   }
 
@@ -99,7 +101,8 @@ export class LanguageService {
     const lang = this.currentLanguage();
     if (lang === 'en') return scheme.description;
     if (lang === 'gu') return SCHEME_GU_TRANSLATIONS[scheme.id]?.description || scheme.description;
-    if (lang === 'pa' || lang === 'ur') return scheme.description;
+    if (lang === 'pa') return SCHEME_PA_TRANSLATIONS[scheme.id]?.description || scheme.description;
+    if (lang === 'ur') return SCHEME_UR_TRANSLATIONS[scheme.id]?.description || scheme.description;
     return scheme.descriptionHi;
   }
 

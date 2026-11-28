@@ -47,6 +47,7 @@ export class Chat implements OnDestroy {
   protected readonly lightboxImage = signal<string | null>(null);
 
   private loadedUid: string | null = null;
+  private readonly localChatPrefix = 'bharatsahayak_chat_v1_';
 
   constructor() {
     effect(() => {
@@ -57,6 +58,15 @@ export class Chat implements OnDestroy {
         void this.loadHistory(uid);
       } else if (!uid && this.messages().length === 0) {
         this.addWelcomeMessage(false);
+      }
+    });
+
+    // Reactively localize the initial welcome bubble if user switches language before chatting
+    effect(() => {
+      const _lang = this.lang.currentLanguage();
+      const current = this.messages();
+      if (current.length === 1 && current[0].sender === 'bot' && current[0].id === 'welcome') {
+        this.messages.set([this.buildWelcomeMessage()]);
       }
     });
   }
@@ -190,7 +200,10 @@ export class Chat implements OnDestroy {
     this.profileBadgeVisible.set(false);
     const uid = this.auth.currentUser()?.uid;
     if (uid) {
-      await this.firestore.clearChatHistory(uid);
+      this.clearLocalHistory(uid);
+      await this.firestore.clearChatHistory(uid).catch(() => {
+        // Local history already cleared
+      });
     }
     this.addWelcomeMessage(false);
   }
@@ -384,22 +397,91 @@ export class Chat implements OnDestroy {
   }
 
   private async loadHistory(uid: string): Promise<void> {
+    // 1. Instantly restore per-user localStorage chat history (works offline & across route changes/reloads)
+    const localSaved = this.readLocalHistory(uid);
+    if (localSaved.length > 0) {
+      this.messages.set(localSaved);
+      this.scrollToBottom();
+    } else if (this.messages().length === 0) {
+      this.addWelcomeMessage(false);
+    }
+
+    // 2. Merge with Cloud Firestore history in the background for cross-device sync
     try {
-      const saved = await this.firestore.getChatHistory(uid);
-      if (saved.length > 0) {
-        this.messages.set(saved);
-        this.scrollToBottom();
-      } else {
-        this.addWelcomeMessage(false);
+      const remoteSaved = await this.firestore.getChatHistory(uid);
+      if (remoteSaved.length > 0) {
+        const mergedMap = new Map<string, ChatMessage>();
+        for (const m of localSaved) {
+          if (m.id !== 'welcome') mergedMap.set(m.id, m);
+        }
+        for (const m of remoteSaved) {
+          if (m.id !== 'welcome') mergedMap.set(m.id, m);
+        }
+        const merged = Array.from(mergedMap.values()).sort(
+          (a, b) => a.timestamp.getTime() - b.timestamp.getTime()
+        );
+        if (merged.length > 0) {
+          this.messages.set(merged);
+          this.saveLocalHistory(uid, merged);
+          this.scrollToBottom();
+        }
       }
     } catch {
-      if (this.messages().length === 0) {
-        this.addWelcomeMessage(false);
-      }
+      // Local history remains preserved if Firestore rules block or offline
     }
   }
 
-  private addWelcomeMessage(persist = false): void {
+  private readLocalHistory(uid: string): ChatMessage[] {
+    if (typeof window === 'undefined') return [];
+    try {
+      const raw = window.localStorage.getItem(`${this.localChatPrefix}${uid}`);
+      if (!raw) return [];
+      const parsed = JSON.parse(raw) as Array<Omit<ChatMessage, 'timestamp'> & { timestamp: number }>;
+      if (!Array.isArray(parsed)) return [];
+      return parsed.map(m => ({
+        ...m,
+        timestamp: new Date(m.timestamp || Date.now()),
+      }));
+    } catch {
+      return [];
+    }
+  }
+
+  private saveLocalHistory(uid: string, msgs: ChatMessage[]): void {
+    if (typeof window === 'undefined') return;
+    try {
+      const serializable = msgs
+        .filter(m => m.id !== 'welcome')
+        .slice(-50)
+        .map(m => ({
+          id: m.id,
+          text: m.text,
+          sender: m.sender,
+          language: m.language,
+          recommendedSchemeIds: m.recommendedSchemeIds,
+          attachments: m.attachments?.map(a => ({
+            name: a.name,
+            mimeType: a.mimeType,
+            size: a.size,
+          })),
+          timestamp: m.timestamp.getTime(),
+        }));
+      window.localStorage.setItem(`${this.localChatPrefix}${uid}`, JSON.stringify(serializable));
+    } catch {
+      // Ignore storage quota errors
+    }
+  }
+
+  private clearLocalHistory(uid: string): void {
+    if (typeof window === 'undefined') return;
+    try {
+      window.localStorage.removeItem(`${this.localChatPrefix}${uid}`);
+    } catch {
+      // Ignore
+    }
+  }
+
+  private buildWelcomeMessage(): ChatMessage {
     const langCode = this.lang.currentLanguage();
     let welcome: string;
     switch (langCode) {
@@ -441,7 +523,18 @@ export class Chat implements OnDestroy {
         break;
     }
 
-    this.addBotMessage(welcome, undefined, persist);
+    return {
+      id: 'welcome',
+      text: welcome,
+      sender: 'bot',
+      timestamp: new Date(),
+      language: langCode,
+    };
+  }
+
+  private addWelcomeMessage(_persist = false): void {
+    this.messages.set([this.buildWelcomeMessage()]);
+    this.scrollToBottom();
   }
 
   private detectSpeechLanguage(text: string): Language {
@@ -489,11 +582,19 @@ export class Chat implements OnDestroy {
       language: this.lang.currentLanguage(),
       attachments: attachments?.length ? attachments : undefined,
     };
-    this.messages.update(msgs => [...msgs, msg]);
+    this.messages.update(msgs => {
+      const cleaned = msgs.filter(m => m.id !== 'welcome');
+      const next = [...cleaned, msg];
+      const uid = this.auth.currentUser()?.uid;
+      if (uid) this.saveLocalHistory(uid, next);
+      return next;
+    });
     this.scrollToBottom();
     const uid = this.auth.currentUser()?.uid;
     if (uid) {
-      void this.firestore.saveChatMessage(uid, msg);
+      void this.firestore.saveChatMessage(uid, msg).catch(() => {
+        // Local persistence already succeeded
+      });
     }
   }
 
@@ -510,11 +611,18 @@ export class Chat implements OnDestroy {
       language: this.detectSpeechLanguage(text),
       recommendedSchemeIds: recommendedSchemeIds?.length ? recommendedSchemeIds : undefined,
     };
-    this.messages.update(msgs => [...msgs, msg]);
+    this.messages.update(msgs => {
+      const next = [...msgs, msg];
+      const uid = this.auth.currentUser()?.uid;
+      if (persist && uid) this.saveLocalHistory(uid, next);
+      return next;
+    });
     this.scrollToBottom();
     const uid = this.auth.currentUser()?.uid;
     if (persist && uid) {
-      void this.firestore.saveChatMessage(uid, msg);
+      void this.firestore.saveChatMessage(uid, msg).catch(() => {
+        // Local persistence already succeeded
+      });
     }
   }
 

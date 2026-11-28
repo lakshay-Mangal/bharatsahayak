@@ -29,25 +29,6 @@ export class ChatService {
   ): Promise<ChatReply> {
     const language = this.lang.currentLanguage();
     const userProfile = this.eligibility.getProfile();
-    const schemesSummary = this.schemeService
-      .getAllSchemes()
-      .map(s => {
-        const docs = s.requiredDocuments.map(d => `${d.name} (${d.nameHi})`).join(', ');
-        const eligParts: string[] = [];
-        if (s.eligibility.minAge) eligParts.push(`minAge ${s.eligibility.minAge}`);
-        if (s.eligibility.maxAge) eligParts.push(`maxAge ${s.eligibility.maxAge}`);
-        if (s.eligibility.maxAnnualIncome) eligParts.push(`maxIncome ₹${s.eligibility.maxAnnualIncome}`);
-        if (s.eligibility.maxLandHectares) eligParts.push(`maxLand ${s.eligibility.maxLandHectares} ha`);
-        if (s.eligibility.categories?.length) eligParts.push(`categories: ${s.eligibility.categories.join('/')}`);
-        if (s.eligibility.occupations?.length) eligParts.push(`occupations: ${s.eligibility.occupations.join('/')}`);
-        if (s.eligibility.states?.length) eligParts.push(`states: ${s.eligibility.states.join('/')}`);
-        return `- ID: "${s.id}" | ${s.name} (${s.nameHi}) [${s.level}]
-  Benefits: ${s.benefits} | Hindi: ${s.benefitsHi}
-  Eligibility: ${eligParts.join(', ') || 'All farmers'}
-  Documents: ${docs}
-  URL: ${s.applicationUrl}${s.helplineNumber ? ` | Helpline: ${s.helplineNumber}` : ''}`;
-      })
-      .join('\n');
 
     try {
       const headers: Record<string, string> = {
@@ -61,7 +42,7 @@ export class ChatService {
       }
 
       const firstUserIdx = history.findIndex(m => m.sender === 'user');
-      const cleanHistory = firstUserIdx >= 0 ? history.slice(firstUserIdx).slice(-8) : [];
+      const cleanHistory = firstUserIdx >= 0 ? history.slice(firstUserIdx).slice(-6) : [];
 
       const payloadAttachments = attachments
         .filter(a => Boolean(a.data))
@@ -80,7 +61,6 @@ export class ChatService {
           language,
           history: cleanHistory.map(m => ({ sender: m.sender, text: m.text })),
           userProfile,
-          schemesSummary,
           attachments: payloadAttachments.length ? payloadAttachments : undefined,
         }),
       });

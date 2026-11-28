@@ -158,15 +158,15 @@
           <div class="card hub__deadline-card">
             <div class="hub__deadline-top">
               <span class="badge" [class.badge-state]="d.season === 'Kharif'" [class.badge-central]="d.season !== 'Kharif'">
-                {{ d.season }}
+                {{ lang.translate(d.season, d.season === 'Kharif' ? 'खरीफ' : d.season === 'Rabi' ? 'रबी' : 'पूरे वर्ष') }}
               </span>
               <span class="hub__deadline-window">
                 <span class="material-icons-round">event</span>
-                {{ lang.isDevanagari() ? d.windowHi : d.window }}
+                {{ lang.translate(d.window, d.windowHi) }}
               </span>
             </div>
-            <h3>{{ lang.isDevanagari() ? d.titleHi : d.title }}</h3>
-            <p>{{ lang.isDevanagari() ? d.actionHi : d.action }}</p>
+            <h3>{{ lang.translate(d.title, d.titleHi) }}</h3>
+            <p>{{ lang.translate(d.action, d.actionHi) }}</p>
             <div class="hub__app-actions">
               <a [routerLink]="['/roadmap']" [queryParams]="{ scheme: d.schemeId }" class="btn btn-primary btn-sm">
                 <span class="material-icons-round">map</span>
@@ -244,7 +244,7 @@
                 class="btn btn-secondary btn-sm"
               >
                 <span class="material-icons-round">open_in_new</span>
-                e-Mitra Portal
+                {{ lang.translate('e-Mitra Portal', 'ई-मित्र पोर्टल') }}
               </a>
             </div>
           </div>
@@ -260,8 +260,8 @@
             @for (h of helplines; track h.number) {
               <div class="hub__helpline-item">
                 <div>
-                  <strong>{{ lang.isDevanagari() ? h.nameHi : h.name }}</strong>
-                  <p>{{ lang.isDevanagari() ? h.descriptionHi : h.description }}</p>
+                  <strong>{{ lang.translate(h.name, h.nameHi) }}</strong>
+                  <p>{{ lang.translate(h.description, h.descriptionHi) }}</p>
                 </div>
                 <a [href]="'tel:' + h.number" class="btn btn-green btn-sm">
                   <span class="material-icons-round">call</span>
@@ -288,7 +288,7 @@
             <code>{{ whatsappWebhookUrl }}</code>
             <button type="button" class="btn btn-outline btn-sm" (click)="copyWebhookUrl()">
               <span class="material-icons-round">{{ webhookCopied() ? 'check' : 'content_copy' }}</span>
-              {{ webhookCopied() ? 'Copied!' : 'Copy URL' }}
+              {{ webhookCopied() ? lang.translate('Copied!', 'कॉपी हो गया!') : lang.translate('Copy URL', 'लिंक कॉपी करें') }}
             </button>
           </div>
         </div>

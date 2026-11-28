@@ -29,7 +29,7 @@ export class Login {
 
   private getReturnUrl(): string {
     const url = this.route.snapshot.queryParamMap.get('returnUrl');
-    return url && url.startsWith('/') ? url : '/eligibility';
+    return url && url.startsWith('/') ? url : '/';
   }
 
   async onSubmit(): Promise<void> {
