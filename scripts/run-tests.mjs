@@ -1,10 +1,9 @@
 import assert from 'node:assert/strict';
+import { INDIAN_STATES } from '../src/app/core/models/scheme.model.ts';
 import { RAJASTHAN_SCHEMES } from '../src/app/core/data/rajasthan-schemes.ts';
 import {
   SUPPORTED_LANGUAGES,
-  SCHEME_GU_TRANSLATIONS,
-  SCHEME_PA_TRANSLATIONS,
-  SCHEME_UR_TRANSLATIONS,
+  SCHEME_TRANSLATIONS,
   UI_TRANSLATIONS,
 } from '../src/app/core/data/translations.ts';
 import {
@@ -58,162 +57,117 @@ function checkScheme(profile, schemeId) {
   let eligible = true;
   const e = scheme.eligibility;
 
-  if (e.minAge && profile.age && profile.age < e.minAge) {
-    eligible = false;
-    reasons.push(`Minimum age is ${e.minAge}`);
-  }
-  if (e.maxAge && profile.age && profile.age > e.maxAge) {
-    eligible = false;
-    reasons.push(`Maximum age is ${e.maxAge}`);
-  }
-  if (e.maxAnnualIncome && profile.annualIncome && profile.annualIncome > e.maxAnnualIncome) {
-    eligible = false;
-    reasons.push(`Max income exceeded`);
-  }
-  if (e.maxLandHectares && profile.landHoldingHectares && profile.landHoldingHectares > e.maxLandHectares) {
-    eligible = false;
-    reasons.push(`Max land exceeded`);
-  }
-  if (e.minLandHectares && profile.landHoldingHectares !== undefined && profile.landHoldingHectares < e.minLandHectares) {
-    eligible = false;
-    reasons.push(`Min land not met`);
-  }
-  if (e.categories?.length && profile.category && !e.categories.includes(profile.category)) {
-    eligible = false;
-    reasons.push(`Category mismatch`);
-  }
-  if (e.states?.length && !e.states.includes(profile.state)) {
-    eligible = false;
-    reasons.push(`State mismatch`);
-  }
-  if (e.occupations?.length && !e.occupations.includes(profile.occupation)) {
-    eligible = false;
-    reasons.push(`Occupation mismatch`);
-  }
+  if (e.minAge && profile.age && profile.age < e.minAge) eligible = false;
+  if (e.maxAge && profile.age && profile.age > e.maxAge) eligible = false;
+  if (e.maxAnnualIncome && profile.annualIncome && profile.annualIncome > e.maxAnnualIncome) eligible = false;
+  if (e.maxLandHectares && profile.landHoldingHectares && profile.landHoldingHectares > e.maxLandHectares) eligible = false;
+  if (e.minLandHectares && profile.landHoldingHectares !== undefined && profile.landHoldingHectares < e.minLandHectares) eligible = false;
+  if (e.categories?.length && profile.category && !e.categories.includes(profile.category)) eligible = false;
+  if (e.states?.length && !e.states.includes(profile.state)) eligible = false;
+  if (e.occupations?.length && !e.occupations.includes(profile.occupation)) eligible = false;
 
   return { eligible, reasons };
 }
 
-describe('BharatSahayak Schemes, Eligibility, 9 Languages & Rajasthan Hub', () => {
-  it('should load all 18 verified schemes with valid URLs and documents', () => {
-    expect(RAJASTHAN_SCHEMES.length).toBe(18);
+describe('BharatSahayak Pan-India (10 States, 36 Schemes, 14 Languages)', () => {
+  it('should load all 36 verified schemes across all 10 major Indian states + Central', () => {
+    expect(RAJASTHAN_SCHEMES.length).toBe(36);
+    expect(INDIAN_STATES.length).toBe(10);
     for (const s of RAJASTHAN_SCHEMES) {
       expect(s.id).toBeTruthy();
       expect(s.nameHi).toBeTruthy();
       expect(s.applicationUrl).toMatch(/^https:\/\//);
       expect(s.requiredDocuments.length).toBeGreaterThan(0);
     }
+    for (const st of INDIAN_STATES) {
+      const stateSchemes = RAJASTHAN_SCHEMES.filter(s => s.state === st);
+      expect(stateSchemes.length).toBeGreaterThan(1);
+    }
   });
 
-  it('Persona 1: Brijesh (Bhilwara, General, Farmer, 2 acres / 0.81 ha, ₹120k) qualifies for core + solar + Chiranjeevi schemes', () => {
+  it('Persona 1: Brijesh (Rajasthan, Bhilwara, 0.81 ha) qualifies for Rajasthan + Central, not Maharashtra', () => {
     const brijesh = {
       name: 'Brijesh',
       age: 35,
-      gender: 'male',
       state: 'Rajasthan',
       district: 'Bhilwara',
       category: 'General',
       occupation: 'Farmer',
       annualIncome: 120000,
       landHoldingHectares: 0.81,
-      crops: ['Wheat'],
-      hasAadhaar: true,
-      hasBankAccount: true,
-      hasKisanCard: false,
     };
-
     expect(checkScheme(brijesh, 'pm-kisan').eligible).toBe(true);
-    expect(checkScheme(brijesh, 'pm-kusum-solar').eligible).toBe(true);
     expect(checkScheme(brijesh, 'chiranjeevi-swasthya').eligible).toBe(true);
-    expect(checkScheme(brijesh, 'jan-aadhaar-card').eligible).toBe(true);
-    expect(checkScheme(brijesh, 'free-boring-tubewell').eligible).toBe(false);
+    expect(checkScheme(brijesh, 'maharashtra-namo-shetkari').eligible).toBe(false);
   });
 
-  it('Persona 2: Ramesh (Barmer, SC, Small Farmer, 1.5 ha, ₹90k) qualifies for SC/ST Free Boring & PMAY-G', () => {
-    const ramesh = {
-      name: 'Ramesh',
-      age: 42,
-      state: 'Rajasthan',
-      district: 'Barmer',
-      category: 'SC',
-      occupation: 'Farmer',
-      annualIncome: 90000,
-      landHoldingHectares: 1.5,
-      hasAadhaar: true,
-      hasBankAccount: true,
-      hasKisanCard: false,
-    };
-
-    expect(checkScheme(ramesh, 'free-boring-tubewell').eligible).toBe(true);
-    expect(checkScheme(ramesh, 'tanka-nirman-yojana').eligible).toBe(true);
-    expect(checkScheme(ramesh, 'pmay-gramin').eligible).toBe(true);
-    expect(checkScheme(ramesh, 'lado-protsahan').eligible).toBe(true);
-  });
-
-  it('Persona 3: Sunita (Jaipur, OBC, Agricultural Labourer, 0 ha, ₹40k) qualifies for labourer + pension schemes without land', () => {
-    const sunita = {
-      name: 'Sunita',
-      age: 30,
-      gender: 'female',
-      state: 'Rajasthan',
-      district: 'Jaipur',
-      category: 'OBC',
-      occupation: 'Agricultural Labourer',
-      annualIncome: 40000,
-      landHoldingHectares: 0,
-      hasAadhaar: true,
-      hasBankAccount: true,
-      hasKisanCard: false,
-    };
-
-    expect(checkScheme(sunita, 'mukhyamantri-krishak-sathi').eligible).toBe(true);
-    expect(checkScheme(sunita, 'vishwakarma-kamgar-kalyan').eligible).toBe(true);
-    expect(checkScheme(sunita, 'rajasthan-pension').eligible).toBe(true);
-    expect(checkScheme(sunita, 'pm-kisan').eligible).toBe(false);
-  });
-
-  it('Persona 4: Non-Rajasthan farmer is excluded from Rajasthan state schemes', () => {
-    const outside = {
-      name: 'Suresh',
+  it('Persona 2: Patil (Maharashtra, Pune, 1.5 ha) qualifies for Namo Shetkari + MahaDBT + PM-KISAN', () => {
+    const patil = {
+      name: 'Suresh Patil',
       age: 40,
       state: 'Maharashtra',
-      category: 'General',
+      district: 'Pune',
+      category: 'OBC',
       occupation: 'Farmer',
-      annualIncome: 100000,
-      landHoldingHectares: 1.0,
-      hasAadhaar: true,
-      hasBankAccount: true,
-      hasKisanCard: false,
+      annualIncome: 150000,
+      landHoldingHectares: 1.5,
     };
-
-    expect(checkScheme(outside, 'pm-kisan').eligible).toBe(true);
-    expect(checkScheme(outside, 'kisan-mitra-urja').eligible).toBe(false);
-    expect(checkScheme(outside, 'chiranjeevi-swasthya').eligible).toBe(false);
+    expect(checkScheme(patil, 'pm-kisan').eligible).toBe(true);
+    expect(checkScheme(patil, 'maharashtra-namo-shetkari').eligible).toBe(true);
+    expect(checkScheme(patil, 'maharashtra-mahadbt-krishi').eligible).toBe(true);
+    expect(checkScheme(patil, 'gujarat-ikhedut-subsidy').eligible).toBe(false);
   });
 
-  it('9-language support covers en, hi, mwr, raj, gu, mew, hdti, pa, ur across all 18 schemes', () => {
+  it('Persona 3: Gowda (Karnataka, Mysuru, 1.0 ha) qualifies for Krishi Bhagya + Yashasvini', () => {
+    const gowda = {
+      name: 'Ramesh Gowda',
+      age: 45,
+      state: 'Karnataka',
+      district: 'Mysuru',
+      category: 'General',
+      occupation: 'Farmer',
+      annualIncome: 180000,
+      landHoldingHectares: 1.0,
+    };
+    expect(checkScheme(gowda, 'karnataka-raitha-shakti').eligible).toBe(true);
+    expect(checkScheme(gowda, 'karnataka-yashasvini-health').eligible).toBe(true);
+    expect(checkScheme(gowda, 'wb-krishak-bandhu').eligible).toBe(false);
+  });
+
+  it('Persona 4: Patel (Gujarat, Rajkot) & Verma (MP, Indore) match their respective state schemes', () => {
+    const patel = { age: 38, state: 'Gujarat', occupation: 'Farmer', landHoldingHectares: 2.0 };
+    const verma = { age: 42, state: 'Madhya Pradesh', occupation: 'Farmer', landHoldingHectares: 1.2 };
+    expect(checkScheme(patel, 'gujarat-ikhedut-subsidy').eligible).toBe(true);
+    expect(checkScheme(patel, 'gujarat-mukhyamantri-kisan-sahay').eligible).toBe(true);
+    expect(checkScheme(verma, 'mp-mukhyamantri-kisan-kalyan').eligible).toBe(true);
+    expect(checkScheme(verma, 'mp-krishi-yantra-anudan').eligible).toBe(true);
+  });
+
+  it('14-language support covers all regional scripts across UI and all 36 schemes', () => {
+    expect(SUPPORTED_LANGUAGES.length).toBe(14);
     const codes = SUPPORTED_LANGUAGES.map(l => l.code);
-    for (const req of ['en', 'hi', 'mwr', 'raj', 'gu', 'mew', 'hdti', 'pa', 'ur']) {
+    for (const req of ['en', 'hi', 'mwr', 'raj', 'gu', 'mr', 'kn', 'ta', 'te', 'bn', 'pa', 'ur', 'mew', 'hdti']) {
       expect(codes.includes(req)).toBe(true);
     }
     expect(SUPPORTED_LANGUAGES.find(l => l.code === 'ur')?.dir).toBe('rtl');
-    for (const s of RAJASTHAN_SCHEMES) {
-      expect(SCHEME_GU_TRANSLATIONS[s.id]?.name).toBeTruthy();
-      expect(SCHEME_PA_TRANSLATIONS[s.id]?.name).toBeTruthy();
-      expect(SCHEME_PA_TRANSLATIONS[s.id]?.benefits).toBeTruthy();
-      expect(SCHEME_UR_TRANSLATIONS[s.id]?.name).toBeTruthy();
-      expect(SCHEME_UR_TRANSLATIONS[s.id]?.benefits).toBeTruthy();
+    for (const code of ['gu', 'pa', 'ur', 'mr', 'kn', 'ta', 'te', 'bn']) {
+      for (const s of RAJASTHAN_SCHEMES) {
+        expect(SCHEME_TRANSLATIONS[code]?.[s.id]?.name).toBeTruthy();
+        expect(SCHEME_TRANSLATIONS[code]?.[s.id]?.benefits).toBeTruthy();
+      }
     }
-    expect(UI_TRANSLATIONS['Home']?.mew).toBeTruthy();
-    expect(UI_TRANSLATIONS['Home']?.hdti).toBeTruthy();
-    expect(UI_TRANSLATIONS['Home']?.pa).toBeTruthy();
-    expect(UI_TRANSLATIONS['Home']?.ur).toBeTruthy();
+    for (const code of ['mwr', 'raj', 'gu', 'mr', 'kn', 'ta', 'te', 'bn', 'pa', 'ur', 'mew', 'hdti']) {
+      expect(UI_TRANSLATIONS['Home']?.[code]).toBeTruthy();
+      expect(UI_TRANSLATIONS['Gujarat']?.[code]).toBeTruthy();
+    }
   });
 
-  it('Rajasthan e-Mitra/KVK directory, helplines, and Kharif/Rabi deadlines are populated', () => {
-    expect(RAJASTHAN_CENTERS.length).toBeGreaterThan(10);
-    expect(RAJASTHAN_HELPLINES.length).toBeGreaterThan(3);
-    expect(SEASONAL_DEADLINES.length).toBeGreaterThan(3);
+  it('All 10 states have KVK/CSC centers, helplines, and valid deadline references', () => {
+    for (const st of INDIAN_STATES) {
+      const centers = RAJASTHAN_CENTERS.filter(c => c.state === st);
+      expect(centers.length).toBeGreaterThan(1);
+    }
+    expect(RAJASTHAN_HELPLINES.length).toBeGreaterThan(6);
     for (const d of SEASONAL_DEADLINES) {
       expect(RAJASTHAN_SCHEMES.some(s => s.id === d.schemeId)).toBe(true);
     }

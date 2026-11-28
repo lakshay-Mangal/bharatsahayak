@@ -3,9 +3,7 @@ import { GovernmentScheme, Language, SchemeDocument } from '../models/scheme.mod
 import {
   SUPPORTED_LANGUAGES,
   UI_TRANSLATIONS,
-  SCHEME_GU_TRANSLATIONS,
-  SCHEME_PA_TRANSLATIONS,
-  SCHEME_UR_TRANSLATIONS,
+  SCHEME_TRANSLATIONS,
   LanguageOption,
 } from '../data/translations';
 
@@ -22,7 +20,7 @@ export class LanguageService {
   readonly isRtl = computed(() => this.currentLanguage() === 'ur');
   readonly isDevanagari = computed(() => {
     const l = this.currentLanguage();
-    return l === 'hi' || l === 'mwr' || l === 'raj' || l === 'mew' || l === 'hdti';
+    return l === 'hi' || l === 'mwr' || l === 'raj' || l === 'mew' || l === 'hdti' || l === 'mr';
   });
 
   readonly currentOption = computed(
@@ -69,46 +67,53 @@ export class LanguageService {
     if (lang === 'hi') return hi;
 
     const entry = UI_TRANSLATIONS[en];
-    if (lang === 'mwr') return entry?.mwr || hi;
-    if (lang === 'raj') return entry?.raj || hi;
-    if (lang === 'mew') return entry?.mew || hi;
-    if (lang === 'hdti') return entry?.hdti || hi;
-    if (lang === 'gu') return entry?.gu || en;
-    if (lang === 'pa') return entry?.pa || en;
-    if (lang === 'ur') return entry?.ur || en;
+    const localized = entry?.[lang];
+    if (localized) return localized;
+
+    if (lang === 'mwr' || lang === 'raj' || lang === 'mew' || lang === 'hdti' || lang === 'mr') {
+      return hi;
+    }
     return en;
   }
 
   schemeName(scheme: GovernmentScheme): string {
     const lang = this.currentLanguage();
     if (lang === 'en') return scheme.name;
-    if (lang === 'gu') return SCHEME_GU_TRANSLATIONS[scheme.id]?.name || scheme.name;
-    if (lang === 'pa') return SCHEME_PA_TRANSLATIONS[scheme.id]?.name || scheme.name;
-    if (lang === 'ur') return SCHEME_UR_TRANSLATIONS[scheme.id]?.name || scheme.name;
-    return scheme.nameHi;
+    const byLang = SCHEME_TRANSLATIONS[lang]?.[scheme.id]?.name;
+    if (byLang) return byLang;
+    if (lang === 'hi' || lang === 'mwr' || lang === 'raj' || lang === 'mew' || lang === 'hdti') {
+      return scheme.nameHi;
+    }
+    return scheme.name;
   }
 
   schemeBenefits(scheme: GovernmentScheme): string {
     const lang = this.currentLanguage();
     if (lang === 'en') return scheme.benefits;
-    if (lang === 'gu') return SCHEME_GU_TRANSLATIONS[scheme.id]?.benefits || scheme.benefits;
-    if (lang === 'pa') return SCHEME_PA_TRANSLATIONS[scheme.id]?.benefits || scheme.benefits;
-    if (lang === 'ur') return SCHEME_UR_TRANSLATIONS[scheme.id]?.benefits || scheme.benefits;
-    return scheme.benefitsHi;
+    const byLang = SCHEME_TRANSLATIONS[lang]?.[scheme.id]?.benefits;
+    if (byLang) return byLang;
+    if (lang === 'hi' || lang === 'mwr' || lang === 'raj' || lang === 'mew' || lang === 'hdti') {
+      return scheme.benefitsHi;
+    }
+    return scheme.benefits;
   }
 
   schemeDescription(scheme: GovernmentScheme): string {
     const lang = this.currentLanguage();
     if (lang === 'en') return scheme.description;
-    if (lang === 'gu') return SCHEME_GU_TRANSLATIONS[scheme.id]?.description || scheme.description;
-    if (lang === 'pa') return SCHEME_PA_TRANSLATIONS[scheme.id]?.description || scheme.description;
-    if (lang === 'ur') return SCHEME_UR_TRANSLATIONS[scheme.id]?.description || scheme.description;
-    return scheme.descriptionHi;
+    const byLang = SCHEME_TRANSLATIONS[lang]?.[scheme.id]?.description;
+    if (byLang) return byLang;
+    if (lang === 'hi' || lang === 'mwr' || lang === 'raj' || lang === 'mew' || lang === 'hdti') {
+      return scheme.descriptionHi;
+    }
+    return scheme.description;
   }
 
   docName(doc: SchemeDocument): string {
     const lang = this.currentLanguage();
-    if (lang === 'en' || lang === 'gu' || lang === 'pa' || lang === 'ur') return doc.name;
-    return doc.nameHi;
+    if (lang === 'hi' || lang === 'mwr' || lang === 'raj' || lang === 'mew' || lang === 'hdti') {
+      return doc.nameHi;
+    }
+    return doc.name;
   }
 }

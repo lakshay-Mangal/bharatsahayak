@@ -2,30 +2,30 @@
 
 **Live Web App (PWA on Google Cloud Run):** https://bharatsahayak-661545199631.us-central1.run.app
 
-BharatSahayak is a **multilingual, voice-first, multimodal AI assistant** built for Rajasthan's farmers and rural citizens. Powered by **Gemini** (Tool Calling + Multimodal Vision/PDF), **Google Cloud Neural Text-to-Speech**, **Google Cloud Run**, **Angular 21 PWA**, and **Firebase**, it bridges the last-mile gap between rural citizens and 18 verified Central & Rajasthan government welfare schemes.
+BharatSahayak is a **pan-India multilingual, voice-first, multimodal AI assistant** supporting farmers across **10 major Indian states** (Rajasthan, Gujarat, Maharashtra, Karnataka, Madhya Pradesh, Uttar Pradesh, Punjab, Tamil Nadu, Andhra Pradesh, and West Bengal). Powered by **Gemini** (Fast Single-Pass Structured Output + Multimodal Vision/PDF), **Google Cloud Neural Text-to-Speech**, **Google Cloud Run**, **Angular 21 PWA**, and **Firebase**, it bridges the last-mile gap between rural citizens and **36 verified Central & State government schemes**.
 
 ---
 
 ## Key Features
 
-- **9 Regional Languages & Dialects (with RTL support):**
-  English, Hindi (`हिन्दी`), Marwadi (`मारवाड़ी`), Rajasthani (`राजस्थानी`), Gujarati (`ગુજરાતી`), Mewari (`मेवाड़ी`), Hadoti (`हाड़ौती`), Punjabi (`ਪੰਜਾਬੀ`), and Urdu (`اردو` with automatic RTL layout). Gemini automatically detects and responds in the citizen's language or dialect—including Romanized Hinglish/Marwadi/Gujarati.
-- **Gemini Multimodal Tool-Calling Agent (`POST /chatWithSahayak`):**
-  - Calls `updateFarmerProfile` to extract name, district, category, land holding (auto-converting acres/bighas to hectares), crops, and income from natural conversation or uploaded documents—automatically prefilling the Eligibility Wizard.
-  - Calls `recommendSchemes` to render clickable **Roadmap** & **Apply** cards directly inside chat.
-  - Broad farmer-friendly guardrails answer practical farming, crop-care, soil, and land-record questions, while honestly saying *"I don't know"* for live/unverified facts (never hallucinating fake schemes or repeating the welcome greeting).
+- **14 Indian Languages & Dialects (with RTL support):**
+  English, Hindi (`हिन्दी`), Marwadi (`मारवाड़ी`), Rajasthani (`राजस्थानी`), Gujarati (`ગુજરાતી`), Marathi (`मराठी`), Kannada (`ಕನ್ನಡ`), Tamil (`தமிழ்`), Telugu (`తెలుగు`), Bengali (`বাংলা`), Punjabi (`ਪੰਜਾਬੀ`), Urdu (`اردو` with automatic RTL layout), Mewari (`मेवाड़ी`), and Hadoti (`हाड़ौती`). Complete UI + scheme translation coverage across all 14 languages.
+- **Fast Single-Pass Multimodal Gemini Agent (`POST /chatWithSahayak`):**
+  - ~2-second replies via single-pass structured JSON (`reply`, `profileUpdates`, `recommendedSchemeIds`) powered by `gemini-3.5-flash-lite` with automatic fallback to `gemini-3.6-flash`.
+  - Auto-extracts name, state, district, category, land holding, crops, and income from conversation or uploaded documents—prefilling the 10-state Eligibility Wizard and attaching clickable **Roadmap** & **Apply** cards.
+  - Broad farmer-friendly guardrails answer practical farming, crop-care, soil, and Indian land-record questions (*Jamabandi, 7/12 Satbara, 8-A, RTC/Pahani, Patta/Chitta, Parcha*), while honestly saying *"I don't know"* for live/unverified facts.
 - **Picture & Document Upload (Camera / Drag-and-Drop / Paste):**
-  Upload up to 3 photos (`JPG`, `PNG`, `WebP`) or files (`PDF`, `TXT`) per message—such as Jamabandi/Khatauni land records, certificates, or crop damage photos—with client-side rural-bandwidth image compression, privacy-preserving PII masking, and metadata-only Firestore persistence (raw document blobs are never saved).
+  Upload up to 3 photos (`JPG`, `PNG`, `WebP`) or files (`PDF`, `TXT`) per message with client-side rural-bandwidth image compression, PII masking, and metadata-only Firestore persistence.
 - **AI Document Readiness Scanner (`POST /verifyDocument`):**
-  Right inside the interactive **Application Roadmap**, citizens upload a photo/PDF of their documents; Gemini verifies legibility & completeness, auto-checks off matching items on the checklist, and flags issues before they travel to an e-Mitra kiosk.
+  Verifies legibility & completeness directly inside the **Application Roadmap** and auto-checks off matching items before citizens travel to a local kiosk.
 - **Google Cloud Neural Voice (`POST /speak`) + Voice Input (STT):**
-  Studio-quality Indian Neural2/Wavenet voices (`hi-IN-Neural2-A`, `gu-IN-Wavenet-A`, `pa-IN-Wavenet-A`, `en-IN-Neural2-A`) via Google Cloud Text-to-Speech with seamless offline browser speech fallback.
-- **18 Verified Central & Rajasthan Schemes:**
-  Includes PM-KISAN, PM Fasal Bima Yojana, Kisan Credit Card, PM Krishi Sinchai, Soil Health Card, PM-KUSUM Solar Pump, Mukhyamantri Ayushman Arogya (Chiranjeevi ₹25L Health), PMAY-Gramin, Mukhyamantri Krishak Sathi, Vishwakarma Kamgar Kalyan, Free Boring/Tubewell, Agricultural Equipment Subsidy, Tanka Nirman, Kisan Mitra Urja, eNAM, Social Security Pension, Lado Protsahan, and Jan Aadhaar.
+  Studio-quality Indian Neural2/Wavenet voices (`hi-IN`, `gu-IN`, `mr-IN`, `kn-IN`, `ta-IN`, `te-IN`, `bn-IN`, `pa-IN`, `en-IN`) via Google Cloud Text-to-Speech with seamless offline browser speech fallback.
+- **36 Verified Central & State Schemes across 10 Major States:**
+  8 All-India Central schemes (PM-KISAN, PMFBY, KCC, PM Krishi Sinchai, Soil Health Card, eNAM, PM-KUSUM Solar Pump, PMAY-G) + 28 state flagship schemes across Rajasthan, Gujarat (iKhedut, Mukhyamantri Kisan Sahay), Maharashtra (Namo Shetkari, MahaDBT), Karnataka (Krishi Bhagya, Yashasvini), Madhya Pradesh (Kisan Kalyan, e-Krishi Yantra), Uttar Pradesh (Krishi Yantra/Solar, Krishak Durghatna Kalyan), Punjab (CRM Machinery, Free Tubewell Power), Tamil Nadu (Free Farm Power/Micro-Irrigation, KAVIADP), Andhra Pradesh (Annadata Sukhibhava, Zero-Interest Loan/Insurance), and West Bengal (Krishak Bandhu, Bangla Shasya Bima).
 - **My Farmer Hub (`/tracker`):**
-  Firestore-synced Application Tracker (*Interested → Documents Ready → Applied → Approved* with e-Mitra receipt numbers), Kharif/Rabi seasonal deadline calendar, 16-district Rajasthan e-Mitra & Krishi Vigyan Kendra (KVK) locator with Google Maps directions, one-tap helpline dialers (`181`, `155261`, `18001801551`, `14447`), **Printable PDF Export**, and **One-Tap WhatsApp Share**.
+  Persistent Application Tracker (localStorage + Firestore), Kharif/Rabi seasonal deadline calendar, 10-state citizen kiosk & KVK locator (*e-Mitra, iKhedut, Aaple Sarkar, Gram One, MP Online, Jan Seva Kendra, Sewa Kendra, e-Sevai, RBK, BSK*) with Google Maps directions, state & national one-tap helplines, **Printable PDF Export**, and **One-Tap WhatsApp Share**.
 - **Twilio WhatsApp & SMS Bot Webhook (`POST /whatsappWebhook`):**
-  Production TwiML webhook connecting the same multimodal Gemini agent to WhatsApp/SMS for citizens on basic smartphones.
+  Production TwiML webhook connecting the same multimodal Gemini agent to WhatsApp/SMS.
 
 ---
 

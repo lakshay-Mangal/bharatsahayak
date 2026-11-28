@@ -51,19 +51,43 @@ export const SUPPORTED_LANGUAGES: LanguageOption[] = [
     "dir": "ltr"
   },
   {
-    "code": "mew",
-    "name": "Mewari",
-    "nativeName": "मेवाड़ी",
-    "shortLabel": "मेव",
-    "speechLocale": "hi-IN",
+    "code": "mr",
+    "name": "Marathi",
+    "nativeName": "मराठी",
+    "shortLabel": "मरा",
+    "speechLocale": "mr-IN",
     "dir": "ltr"
   },
   {
-    "code": "hdti",
-    "name": "Hadoti",
-    "nativeName": "हाड़ौती",
-    "shortLabel": "हाड़",
-    "speechLocale": "hi-IN",
+    "code": "kn",
+    "name": "Kannada",
+    "nativeName": "ಕನ್ನಡ",
+    "shortLabel": "ಕನ್ನ",
+    "speechLocale": "kn-IN",
+    "dir": "ltr"
+  },
+  {
+    "code": "ta",
+    "name": "Tamil",
+    "nativeName": "தமிழ்",
+    "shortLabel": "தமி",
+    "speechLocale": "ta-IN",
+    "dir": "ltr"
+  },
+  {
+    "code": "te",
+    "name": "Telugu",
+    "nativeName": "తెలుగు",
+    "shortLabel": "తెలు",
+    "speechLocale": "te-IN",
+    "dir": "ltr"
+  },
+  {
+    "code": "bn",
+    "name": "Bengali",
+    "nativeName": "বাংলা",
+    "shortLabel": "বাং",
+    "speechLocale": "bn-IN",
     "dir": "ltr"
   },
   {
@@ -81,18 +105,26 @@ export const SUPPORTED_LANGUAGES: LanguageOption[] = [
     "shortLabel": "اردو",
     "speechLocale": "ur-IN",
     "dir": "rtl"
+  },
+  {
+    "code": "mew",
+    "name": "Mewari",
+    "nativeName": "मेवाड़ी",
+    "shortLabel": "मेव",
+    "speechLocale": "hi-IN",
+    "dir": "ltr"
+  },
+  {
+    "code": "hdti",
+    "name": "Hadoti",
+    "nativeName": "हाड़ौती",
+    "shortLabel": "हाड़",
+    "speechLocale": "hi-IN",
+    "dir": "ltr"
   }
 ];
 
-export type RegionalSet = {
-  mwr?: string;
-  raj?: string;
-  gu?: string;
-  mew?: string;
-  hdti?: string;
-  pa?: string;
-  ur?: string;
-};
+export type RegionalSet = Partial<Record<Language, string>>;
 
 export interface LocalizedSchemeText {
   name: string;
@@ -101,7 +133,7 @@ export interface LocalizedSchemeText {
 }
 
 /**
- * Complete UI translations across all 9 supported languages keyed by English source text.
+ * Complete UI translations across all 14 supported languages keyed by English source text.
  */
 export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
   "BharatSahayak": {
@@ -111,7 +143,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "भारत सहायक",
     "hdti": "भारत सहायक",
     "pa": "ਭਾਰਤ ਸਹਾਇਕ",
-    "ur": "بھارت سہائک"
+    "ur": "بھارت سہائک",
+    "mr": "BharatSahayak",
+    "kn": "BharatSahayak",
+    "ta": "BharatSahayak",
+    "te": "BharatSahayak",
+    "bn": "BharatSahayak"
   },
   "Home": {
     "mwr": "घर",
@@ -120,7 +157,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "घर",
     "hdti": "होम",
     "pa": "ਹੋਮ",
-    "ur": "ہوم"
+    "ur": "ہوم",
+    "mr": "होम",
+    "kn": "ಮುಖಪುಟ",
+    "ta": "முகப்பு",
+    "te": "హోమ్",
+    "bn": "হোম"
   },
   "Schemes": {
     "mwr": "योजनावां",
@@ -129,7 +171,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "योजनावां",
     "hdti": "योजनाएं",
     "pa": "ਯੋਜਨਾਵਾਂ",
-    "ur": "اسکیمیں"
+    "ur": "اسکیمیں",
+    "mr": "योजना",
+    "kn": "ಯೋಜನೆಗಳು",
+    "ta": "திட்டங்கள்",
+    "te": "పథకాలు",
+    "bn": "প্রকল্পসমূহ"
   },
   "Eligibility": {
     "mwr": "पात्रता",
@@ -138,7 +185,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "पात्रता",
     "hdti": "पात्रता",
     "pa": "ਯੋਗਤਾ",
-    "ur": "اہلیت"
+    "ur": "اہلیت",
+    "mr": "पात्रता",
+    "kn": "ಅರ್ಹತೆ",
+    "ta": "தகுதி",
+    "te": "అర్హత",
+    "bn": "যোগ্যতা"
   },
   "Chat": {
     "mwr": "बातचीत",
@@ -147,7 +199,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "बातां",
     "hdti": "बातचीत",
     "pa": "ਚੈਟ",
-    "ur": "چیٹ"
+    "ur": "چیٹ",
+    "mr": "चॅट",
+    "kn": "ಚಾಟ್",
+    "ta": "பேச்சு",
+    "te": "చాట్",
+    "bn": "চ্যাট"
   },
   "Roadmap": {
     "mwr": "रोडमैप",
@@ -156,7 +213,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "रोडमैप",
     "hdti": "रोडमैप",
     "pa": "ਰੋਡਮੈਪ",
-    "ur": "روڈ میپ"
+    "ur": "روڈ میپ",
+    "mr": "रोडमॅप",
+    "kn": "ರೋಡ್‌ಮ್ಯಾಪ್",
+    "ta": "வழிவரைபடம்",
+    "te": "రోడ్‌మ్యాప్",
+    "bn": "রোডম্যাপ"
   },
   "My Hub": {
     "mwr": "म्हारो हब",
@@ -165,7 +227,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "म्हारो हब",
     "hdti": "म्हारो हब",
     "pa": "ਮੇਰਾ ਹੱਬ",
-    "ur": "میرا ہب"
+    "ur": "میرا ہب",
+    "mr": "माझे हब",
+    "kn": "ನನ್ನ ಹಬ್",
+    "ta": "எனது மையம்",
+    "te": "నా హబ్",
+    "bn": "আমার হাব"
   },
   "Login": {
     "mwr": "लॉगिन",
@@ -174,7 +241,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "लॉगिन",
     "hdti": "लॉगिन",
     "pa": "ਲੌਗਇਨ",
-    "ur": "لاگ ان"
+    "ur": "لاگ ان",
+    "mr": "लॉगिन",
+    "kn": "ಲಾಗಿನ್",
+    "ta": "உள்நுழை",
+    "te": "లాగిన్",
+    "bn": "লগইন"
   },
   "Logout": {
     "mwr": "बाहर निकळो",
@@ -183,7 +255,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "बाहर आवो",
     "hdti": "लॉगआउट",
     "pa": "ਲੌਗਆਉਟ",
-    "ur": "لاگ آؤٹ"
+    "ur": "لاگ آؤٹ",
+    "mr": "लॉग आउट",
+    "kn": "ಹೊರನಡೆ",
+    "ta": "வெளியேறு",
+    "te": "లాగ్‌అవుట్",
+    "bn": "লগআউট"
   },
   "Government of India": {
     "mwr": "भारत सरकार",
@@ -192,7 +269,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "भारत सरकार",
     "hdti": "भारत सरकार",
     "pa": "ਭਾਰਤ ਸਰਕਾਰ",
-    "ur": "حکومتِ ہند"
+    "ur": "حکومتِ ہند",
+    "mr": "भारत सरकार",
+    "kn": "ಭಾರತ ಸರ್ಕಾರ",
+    "ta": "இந்திய அரசு",
+    "te": "భారత ప్రభుత్వం",
+    "bn": "ভারত সরকার"
   },
   "Your Guide to Government Benefits": {
     "mwr": "सरकारी योजनावां रो आपरो साचो साथी",
@@ -201,7 +283,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "सरकारी योजनावां रो आपरो मार्गदर्शक",
     "hdti": "सरकारी योजनावां को आपरो साथी",
     "pa": "ਸਰਕਾਰੀ ਯੋਜਨਾਵਾਂ ਦਾ ਤੁਹਾਡਾ ਮਾਰਗਦਰਸ਼ਕ",
-    "ur": "سرکاری اسکیموں کا آپ کا رہنما"
+    "ur": "سرکاری اسکیموں کا آپ کا رہنما",
+    "mr": "सरकारी योजनांसाठी तुमचे मार्गदर्शक",
+    "kn": "ಸರ್ಕಾರಿ ಸೌಲಭ್ಯಗಳ ನಿಮ್ಮ ಮಾರ್ಗದರ್ಶಿ",
+    "ta": "அரசு நலத்திட்டங்களுக்கான உங்கள் வழிகாட்டி",
+    "te": "ప్రభుత్వ పథకాలకు మీ మార్గదర్శి",
+    "bn": "সরকারি সুবিধার জন্য আপনার গাইড"
   },
   "AI-powered assistant to help Rajasthan's farmers discover schemes, check eligibility, and prepare applications.": {
     "mwr": "राजस्थान रा किसानां ने सरकारी योजनावां ढूंढण, पात्रता जांचण अर अर्जी तैयार करण में मदद करण वाळो AI साथी।",
@@ -219,7 +306,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "बात शुरू करो",
     "hdti": "चैट शुरू करो",
     "pa": "ਚੈਟ ਸ਼ੁਰੂ ਕਰੋ",
-    "ur": "چیٹ شروع کریں"
+    "ur": "چیٹ شروع کریں",
+    "mr": "चॅट सुरू करा",
+    "kn": "ಚಾಟ್ ಪ್ರಾರಂಭಿಸಿ",
+    "ta": "சாட் தொடங்கவும்",
+    "te": "చాట్ ప్రారంభించండి",
+    "bn": "চ্যাট শুরু করুন"
   },
   "Browse Schemes": {
     "mwr": "योजनावां देखो",
@@ -228,7 +320,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "योजनावां देखो",
     "hdti": "योजनाएं देखो",
     "pa": "ਯੋਜਨਾਵਾਂ ਦੇਖੋ",
-    "ur": "اسکیمیں دیکھیں"
+    "ur": "اسکیمیں دیکھیں",
+    "mr": "योजना ब्राउझ करा",
+    "kn": "ಯೋಜನೆಗಳನ್ನು ವೀಕ್ಷಿಸಿ",
+    "ta": "திட்டங்களைப் பார்க்கவும்",
+    "te": "పథకాలను చూడండి",
+    "bn": "প্রকল্পগুলি দেখুন"
   },
   "What We Help You With": {
     "mwr": "म्हे आपरी कांई मदद करां हां",
@@ -237,7 +334,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "म्हे आपरी अण तरह मदद करां",
     "hdti": "म्हे आपरी कस्या मदद करां",
     "pa": "ਅਸੀਂ ਤੁਹਾਡੀ ਕਿਵੇਂ ਮਦਦ ਕਰਦੇ ਹਾਂ",
-    "ur": "ہم آپ کی کس طرح مدد کرتے ہیں"
+    "ur": "ہم آپ کی کس طرح مدد کرتے ہیں",
+    "mr": "आम्ही कशी मदत करतो",
+    "kn": "ನಾವು ನಿಮಗೆ ಹೇಗೆ ನೆರವಾಗುತ್ತೇವೆ",
+    "ta": "நாங்கள் உங்களுக்கு எவ்வாறு உதவுகிறோம்",
+    "te": "మేము మీకు ఎలా సహాయం చేస్తాము",
+    "bn": "আমরা কীভাবে আপনাকে সাহায্য করি"
   },
   "Discover Schemes": {
     "mwr": "योजनावां ढूंढो",
@@ -246,7 +348,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "योजनावां खोजो",
     "hdti": "योजनाएं खोजो",
     "pa": "ਯੋਜਨਾਵਾਂ ਲੱਭੋ",
-    "ur": "اسکیمیں تلاش کریں"
+    "ur": "اسکیمیں تلاش کریں",
+    "mr": "योजना शोधा",
+    "kn": "ಯೋಜನೆಗಳನ್ನು ಕಂಡುಕೊಳ್ಳಿ",
+    "ta": "திட்டங்களைக் கண்டறியவும்",
+    "te": "పథకాలను కనుగొనండి",
+    "bn": "প্রকল্প খুঁজুন"
   },
   "Find central and Rajasthan state government schemes you're eligible for.": {
     "mwr": "केंद्र अर राजस्थान सरकार री वे योजनावां ढूंढो जिणां रा आप हकदार हो।",
@@ -264,7 +371,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "पात्रता जांचो",
     "hdti": "पात्रता जांचो",
     "pa": "ਯੋਗਤਾ ਜਾਂਚੋ",
-    "ur": "اہلیت جانچیں"
+    "ur": "اہلیت جانچیں",
+    "mr": "पात्रता तपासा",
+    "kn": "ಅರ್ಹತೆಯನ್ನು ಪರಿಶೀಲಿಸಿ",
+    "ta": "தகுதியை சரிபார்க்கவும்",
+    "te": "అర్హతను తనిఖీ చేయండి",
+    "bn": "যোগ্যতা যাচাই করুন"
   },
   "Document Checklist": {
     "mwr": "कागजात री सूची",
@@ -273,7 +385,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "कागजात सूची",
     "hdti": "कागजात सूची",
     "pa": "ਦਸਤਾਵੇਜ਼ ਸੂਚੀ",
-    "ur": "دستاویزات کی فہرست"
+    "ur": "دستاویزات کی فہرست",
+    "mr": "कागदपत्रांची यादी",
+    "kn": "ದಾಖಲೆಗಳ ಪಟ್ಟಿ",
+    "ta": "ஆவணப் பட்டியல்",
+    "te": "పత్రాల జాబితా",
+    "bn": "কাগজপত্রের তালিকা"
   },
   "How It Works": {
     "mwr": "यो कियां काम करे है",
@@ -282,7 +399,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "यो कणी तरह काम करे",
     "hdti": "यो कस्या काम करे छे",
     "pa": "ਇਹ ਕਿਵੇਂ ਕੰਮ ਕਰਦਾ ਹੈ",
-    "ur": "یہ کیسے کام کرتا ہے"
+    "ur": "یہ کیسے کام کرتا ہے",
+    "mr": "हे कसे काम करते",
+    "kn": "ಇದು ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ",
+    "ta": "இது எவ்வாறு இயங்குகிறது",
+    "te": "ఇది ఎలా పనిచేస్తుంది",
+    "bn": "এটি কীভাবে কাজ করে"
   },
   "Central & State": {
     "mwr": "केंद्र अर राज्य",
@@ -309,7 +431,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "100% मुफ्त",
     "hdti": "100% मुफ्त",
     "pa": "100% ਮੁਫ਼ਤ",
-    "ur": "100% مفت"
+    "ur": "100% مفت",
+    "mr": "१००% मोफत",
+    "kn": "100% ಉಚಿತ",
+    "ta": "100% இலவசம்",
+    "te": "100% ఉచితం",
+    "bn": "100% বিনামূল্যে"
   },
   "Built for Rajasthan's Farmers": {
     "mwr": "राजस्थान रा किसानां खातर बणायोड़ो",
@@ -327,7 +454,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "सरकारी योजनावां",
     "hdti": "सरकारी योजनाएं",
     "pa": "ਸਰਕਾਰੀ ਯੋਜਨਾਵਾਂ",
-    "ur": "سرکاری اسکیمیں"
+    "ur": "سرکاری اسکیمیں",
+    "mr": "सरकारी योजना",
+    "kn": "ಸರ್ಕಾರಿ ಯೋಜನೆಗಳು",
+    "ta": "அரசுத் திட்டங்கள்",
+    "te": "ప్రభుత్వ పథకాలు",
+    "bn": "সরকারি প্রকল্পসমূহ"
   },
   "Search schemes...": {
     "mwr": "योजना ढूंढो...",
@@ -336,7 +468,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "योजना खोजो...",
     "hdti": "योजना ढूंढो...",
     "pa": "ਯੋਜਨਾਵਾਂ ਖੋਜੋ...",
-    "ur": "اسکیمیں تلاش کریں..."
+    "ur": "اسکیمیں تلاش کریں...",
+    "mr": "योजना शोधा...",
+    "kn": "ಯೋಜನೆಗಳನ್ನು ಹುಡುಕಿ...",
+    "ta": "திட்டங்களைத் தேடவும்...",
+    "te": "పథకాలను శోధించండి...",
+    "bn": "প্রকল্প খুঁজুন..."
   },
   "All": {
     "mwr": "सगळी",
@@ -345,7 +482,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "सगळी",
     "hdti": "सब",
     "pa": "ਸਭ",
-    "ur": "تمام"
+    "ur": "تمام",
+    "mr": "सर्व",
+    "kn": "ಎಲ್ಲಾ",
+    "ta": "அனைத்தும்",
+    "te": "అన్నీ",
+    "bn": "সব"
   },
   "Central": {
     "mwr": "केंद्र",
@@ -354,7 +496,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "केंद्र",
     "hdti": "केंद्र",
     "pa": "ਕੇਂਦਰ",
-    "ur": "مرکزی"
+    "ur": "مرکزی",
+    "mr": "केंद्र",
+    "kn": "ಕೇಂದ್ರ",
+    "ta": "மத்திய",
+    "te": "కేంద్ర",
+    "bn": "কেন্দ্রীয়"
   },
   "Rajasthan": {
     "mwr": "राजस्थान",
@@ -363,7 +510,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "राजस्थान",
     "hdti": "राजस्थान",
     "pa": "ਰਾਜਸਥਾਨ",
-    "ur": "راجستھان"
+    "ur": "راجستھان",
+    "mr": "राजस्थान",
+    "kn": "ರಾಜಸ್ಥಾನ",
+    "ta": "ராஜஸ்தான்",
+    "te": "రాజస్థాన్",
+    "bn": "রাজস্থান"
   },
   "Hide Details": {
     "mwr": "जाणकारी छुपावो",
@@ -372,7 +524,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "pa": "ਵੇਰਵੇ ਛੁਪਾਓ",
     "ur": "تفصیلات چھپائیں",
     "mew": "विवरण छुपाओ",
-    "hdti": "विवरण छुपाओ"
+    "hdti": "विवरण छुपाओ",
+    "mr": "तपशील लपवा",
+    "kn": "ವಿವರಗಳನ್ನು ಮರೆಮಾಡಿ",
+    "ta": "விவரங்களை மறைக்கவும்",
+    "te": "వివరాలను దాచండి",
+    "bn": "বিস্তারিত লুকান"
   },
   "View Details": {
     "mwr": "पूरी जाणकारी देखो",
@@ -381,7 +538,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "pa": "ਵੇਰਵੇ ਦੇਖੋ",
     "ur": "تفصیلات دیکھیں",
     "mew": "विवरण देखो",
-    "hdti": "विवरण देखो"
+    "hdti": "विवरण देखो",
+    "mr": "तपशील पहा",
+    "kn": "ವಿವರಗಳನ್ನು ವೀಕ್ಷಿಸಿ",
+    "ta": "விவரங்களைக் காண்க",
+    "te": "వివరాలను చూడండి",
+    "bn": "বিস্তারিত দেখুন"
   },
   "Required Documents": {
     "mwr": "जरूरी कागजात",
@@ -390,7 +552,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "pa": "ਲੋੜੀਂਦੇ ਦਸਤਾਵੇਜ਼",
     "ur": "ضروری دستاویزات",
     "mew": "जरूरी कागजात",
-    "hdti": "ज़रूरी कागजात"
+    "hdti": "ज़रूरी कागजात",
+    "mr": "आवश्यक दस्तऐवज",
+    "kn": "ಅಗತ್ಯವಿರುವ ದಾಖಲೆಗಳು",
+    "ta": "தேவையான ஆவணங்கள்",
+    "te": "అవసరమైన పత్రాలు",
+    "bn": "প্রয়োজনীয় ডকুমেন্ট"
   },
   "Apply Online": {
     "mwr": "ऑनलाइन अर्जी करो",
@@ -399,7 +566,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "pa": "ਆਨਲਾਈਨ ਅਰਜ਼ੀ ਦਿਓ",
     "ur": "آن لائن درخواست دیں",
     "mew": "ऑनलाइन आवेदन करो",
-    "hdti": "ऑनलाइन आवेदन करो"
+    "hdti": "ऑनलाइन आवेदन करो",
+    "mr": "ऑनलाइन अर्ज करा",
+    "kn": "ಆನ್‌ಲೈನ್‌ನಲ್ಲಿ ಅರ್ಜಿ ಸಲ್ಲಿಸಿ",
+    "ta": "ஆன்லைனில் விண்ணப்பிக்கவும்",
+    "te": "ఆన్‌లైన్‌లో దరఖాస్తు చేసుకోండి",
+    "bn": "অনলাইনে আবেদন করুন"
   },
   "View Roadmap": {
     "mwr": "रोडमैप देखो",
@@ -408,7 +580,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "pa": "ਰੋਡਮੈਪ ਦੇਖੋ",
     "ur": "روڈ میپ دیکھیں",
     "mew": "रोडमैप देखो",
-    "hdti": "रोडमैप देखें"
+    "hdti": "रोडमैप देखें",
+    "mr": "मार्गदर्शक पहा",
+    "kn": "ಮಾರ್ಗಸೂಚಿ ನೋಡಿ",
+    "ta": "வழிமுறை பார்க்க",
+    "te": "మార్గదర్శిని చూడండి",
+    "bn": "ধাপগুলি দেখুন"
   },
   "Track": {
     "mwr": "ट्रैक करो",
@@ -417,7 +594,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "pa": "ਟ੍ਰੈਕ ਕਰੋ",
     "ur": "ٹریک کریں",
     "mew": "ट्रैक करो",
-    "hdti": "ट्रैक करें"
+    "hdti": "ट्रैक करें",
+    "mr": "ट्रॅक करा",
+    "kn": "ಟ್ರ್ಯಾಕ್ ಮಾಡಿ",
+    "ta": "ட்ராக் செய்",
+    "te": "ట్రాక్ చేయండి",
+    "bn": "ট্র্যাক করুন"
   },
   "Tracked ✓": {
     "mwr": "ट्रैक होग्यो ✓",
@@ -426,7 +608,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "pa": "ਟ੍ਰੈਕ ਕੀਤਾ ✓",
     "ur": "ٹریک شدہ ✓",
     "mew": "ट्रैक में है ✓",
-    "hdti": "ट्रैक में है ✓"
+    "hdti": "ट्रैक में है ✓",
+    "mr": "ट्रॅक केले ✓",
+    "kn": "ಟ್ರ್ಯಾಕ್ ಮಾಡಲಾಗಿದೆ ✓",
+    "ta": "ட்ராக் செய்யப்பட்டது ✓",
+    "te": "ట్రాక్ చేయబడింది ✓",
+    "bn": "ট্র্যাক করা হয়েছে ✓"
   },
   "Print / Save PDF": {
     "mwr": "PDF सेव / प्रिंट करो",
@@ -435,7 +622,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "PDF सेव करो",
     "hdti": "PDF सेव / प्रिंट करो",
     "pa": "PDF ਸੇਵ / ਪ੍ਰਿੰਟ ਕਰੋ",
-    "ur": "PDF محفوظ / پرنٹ کریں"
+    "ur": "PDF محفوظ / پرنٹ کریں",
+    "mr": "PDF प्रिंट / सेव्ह करा",
+    "kn": "PDF ಮುದ್ರಿಸಿ / ಉಳಿಸಿ",
+    "ta": "PDF அச்சிடுக / சேமிக்கவும்",
+    "te": "PDF ప్రింట్ / సేవ్ చేయండి",
+    "bn": "PDF প্রিন্ট / সেভ করুন"
   },
   "Share on WhatsApp": {
     "mwr": "WhatsApp पर भेजो",
@@ -444,7 +636,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "WhatsApp पर भेजो",
     "hdti": "WhatsApp पर भेजो",
     "pa": "WhatsApp ਤੇ ਸ਼ੇਅਰ ਕਰੋ",
-    "ur": "واٹس ایپ پر شیئر کریں"
+    "ur": "واٹس ایپ پر شیئر کریں",
+    "mr": "WhatsApp वर शेअर करा",
+    "kn": "WhatsApp ನಲ್ಲಿ ಹಂಚಿಕೊಳ್ಳಿ",
+    "ta": "WhatsApp-இல் பகிரவும்",
+    "te": "WhatsApp లో షేర్ చేయండి",
+    "bn": "WhatsApp-এ শেয়ার করুন"
   },
   "Scan Document with AI": {
     "mwr": "AI सूं कागज जांचो",
@@ -453,7 +650,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "AI सूं कागज जांचो",
     "hdti": "AI सूं कागज जांचो",
     "pa": "AI ਨਾਲ ਦਸਤਾਵੇਜ਼ ਸਕੈਨ ਕਰੋ",
-    "ur": "AI سے دستاویز اسکین کریں"
+    "ur": "AI سے دستاویز اسکین کریں",
+    "mr": "AI द्वारे दस्तऐवज स्कॅन करा",
+    "kn": "AI ಮೂಲಕ ದಾಖಲೆಯನ್ನು ಸ್ಕ್ಯಾನ್ ಮಾಡಿ",
+    "ta": "AI மூலம் ஆவணத்தைச் ஸ்கேன் செய்யவும்",
+    "te": "AI తో పత్రాన్ని స్కాన్ చేయండి",
+    "bn": "AI দিয়ে ডকুমেন্ট স্ক্যান করুন"
   },
   "Scanning...": {
     "mwr": "जांच हो री है...",
@@ -462,7 +664,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "pa": "ਸਕੈਨ ਹੋ ਰਿਹਾ ਹੈ...",
     "ur": "اسکین ہو رہا ہے...",
     "mew": "जांच हो रही है...",
-    "hdti": "जांच जारी है..."
+    "hdti": "जांच जारी है...",
+    "mr": "स्कॅन करत आहे...",
+    "kn": "ಸ್ಕ್ಯಾನ್ ಮಾಡಲಾಗುತ್ತಿದೆ...",
+    "ta": "ஸ்கேன் செய்யப்படுகிறது...",
+    "te": "స్కాన్ చేస్తోంది...",
+    "bn": "স্ক্যান করা হচ্ছে..."
   },
   "Find Nearest e-Mitra": {
     "mwr": "नजदीकी ई-मित्र ढूंढो",
@@ -471,7 +678,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "pa": "ਨੇੜਲਾ ਈ-ਮਿੱਤਰ ਲੱਭੋ",
     "ur": "قریبی ای-مترا تلاش کریں",
     "mew": "सब्सूं नजदीक ई-मित्र ढूँढो",
-    "hdti": "सब्सूं नज़दीकी ई-मित्र ढूँढो"
+    "hdti": "सब्सूं नज़दीकी ई-मित्र ढूँढो",
+    "mr": "जवळचे ई-मित्र शोधा",
+    "kn": "ಹತ್ತಿರದ ಇ-ಮಿತ್ರವನ್ನು ಹುಡುಕಿ",
+    "ta": "அருகிலுள்ள இ-மித்ராவைக் கண்டறியவும்",
+    "te": "సమీపంలోని ఇ-మిత్రను కనుగొనండి",
+    "bn": "নিকটস্থ ই-মিত্র খুঁজুন"
   },
   "Call Helpline": {
     "mwr": "हेल्पलाइन पर फोन करो",
@@ -487,7 +699,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "pa": "ਭਾਰਤ ਸਹਾਇਕ",
     "ur": "بھارت سہائک اسسٹنٹ",
     "mew": "भारतसहायक सहायक",
-    "hdti": "भारतसहायक सहायक"
+    "hdti": "भारतसहायक सहायक",
+    "mr": "BharatSahayak सहाय्यक",
+    "kn": "BharatSahayak ಸಹಾಯಕ",
+    "ta": "BharatSahayak உதவியாளர்",
+    "te": "BharatSahayak సహాయకుడు",
+    "bn": "BharatSahayak অ্যাসিস্ট্যান্ট"
   },
   "typing...": {
     "mwr": "लिख रियो है...",
@@ -496,7 +713,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "pa": "ਲਿਖ ਰਿਹਾ ਹੈ...",
     "ur": "ٹائپ کر رہا ہے...",
     "mew": "टाइप हो रह्यो है...",
-    "hdti": "टाइप हो रह्यो है..."
+    "hdti": "टाइप हो रह्यो है...",
+    "mr": "टाइप करत आहे...",
+    "kn": "ಟೈಪ್ ಮಾಡಲಾಗುತ್ತಿದೆ...",
+    "ta": "தட்டச்சு செய்கிறது...",
+    "te": "టైప్ చేస్తోంది...",
+    "bn": "টাইপ করা হচ্ছে..."
   },
   "Gemini AI • Online": {
     "mwr": "Gemini AI • चालू",
@@ -505,7 +727,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "pa": "Gemini AI • ਆਨਲਾਈਨ",
     "ur": "Gemini AI • آن لائن",
     "mew": "Gemini AI • ऑनलाइन",
-    "hdti": "Gemini AI • ऑनलाइन"
+    "hdti": "Gemini AI • ऑनलाइन",
+    "mr": "Gemini AI • ऑनलाइन",
+    "kn": "Gemini AI • ಆನ್‌ಲೈನ್",
+    "ta": "Gemini AI • ஆன்லைன்",
+    "te": "Gemini AI • ఆన్‌లైన్",
+    "bn": "Gemini AI • অনলাইন"
   },
   "Assistant • Online": {
     "mwr": "साथी • चालू",
@@ -514,7 +741,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "pa": "ਸਹਾਇਕ • ਆਨਲਾਈਨ",
     "ur": "اسسٹنٹ • آن لائن",
     "mew": "सहायक • ऑनलाइन",
-    "hdti": "सहायक • ऑनलाइन"
+    "hdti": "सहायक • ऑनलाइन",
+    "mr": "सहाय्यक • ऑनलाइन",
+    "kn": "ಸಹಾಯಕ • ಆನ್‌ಲೈನ್",
+    "ta": "உதவியாளர் • ஆன்லைன்",
+    "te": "సహాయకుడు • ఆన్‌లైన్",
+    "bn": "অ্যাসিস্ট্যান্ট • অনলাইন"
   },
   "Profile Synced": {
     "mwr": "प्रोफ़ाइल सेव",
@@ -523,7 +755,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "pa": "ਪ੍ਰੋਫਾਈਲ ਸੇਵ",
     "ur": "پروفائل محفوظ",
     "mew": "प्रोफाइल सेव है",
-    "hdti": "प्रोफाइल सेव है"
+    "hdti": "प्रोफाइल सेव है",
+    "mr": "प्रोफाइल सिंक झाले",
+    "kn": "ಪ್ರೊಫೈಲ್ ಸಿಂಕ್ ಆಗಿದೆ",
+    "ta": "சுயவிவரம் ஒத்திசைக்கப்பட்டது",
+    "te": "ప్రొఫైల్ సింక్ అయింది",
+    "bn": "প্রোফাইল সিঙ্ক হয়েছে"
   },
   "Stop": {
     "mwr": "रोको",
@@ -532,7 +769,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "pa": "ਰੋਕੋ",
     "ur": "روکیں",
     "mew": "रोक",
-    "hdti": "रोक"
+    "hdti": "रोक",
+    "mr": "थांबवा",
+    "kn": "ನಿಲ್ಲಿಸಿ",
+    "ta": "நிறுத்து",
+    "te": "ఆపు",
+    "bn": "থামুন"
   },
   "Voice On": {
     "mwr": "आवाज़ चालू",
@@ -541,7 +783,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "pa": "ਆਵਾਜ਼ ਚਾਲੂ",
     "ur": "آواز آن",
     "mew": "आवाज चालू",
-    "hdti": "आवाज चालू"
+    "hdti": "आवाज चालू",
+    "mr": "व्हॉइस चालू",
+    "kn": "ಧ್ವನಿ ಆನ್",
+    "ta": "குரல் ஆன்",
+    "te": "వాయిస్ ఆన్",
+    "bn": "ভয়েস চালু"
   },
   "Voice Off": {
     "mwr": "आवाज़ बंद",
@@ -550,7 +797,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "pa": "ਆਵਾਜ਼ ਬੰਦ",
     "ur": "آواز آف",
     "mew": "आवाज बंद",
-    "hdti": "आवाज बंद"
+    "hdti": "आवाज बंद",
+    "mr": "व्हॉइस बंद",
+    "kn": "ಧ್ವನಿ ಆಫ್",
+    "ta": "குரல் ஆஃப்",
+    "te": "వాయిస్ ఆఫ్",
+    "bn": "ভয়েস বন্ধ"
   },
   "Clear": {
     "mwr": "नयो चैट",
@@ -559,7 +811,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "pa": "ਸਾਫ਼ ਕਰੋ",
     "ur": "صاف کریں",
     "mew": "नयी चैट",
-    "hdti": "नयी चैट"
+    "hdti": "नयी चैट",
+    "mr": "साफ करा",
+    "kn": "ಅಳಿಸಿ",
+    "ta": "அழி",
+    "te": "క్లియర్",
+    "bn": "মুছে ফেলুন"
   },
   "Apply": {
     "mwr": "अर्जी",
@@ -568,7 +825,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "pa": "ਅਰਜ਼ੀ",
     "ur": "درخواست",
     "mew": "आवेदन",
-    "hdti": "आवेदन"
+    "hdti": "आवेदन",
+    "mr": "अर्ज करा",
+    "kn": "ಅರ್ಜಿ ಸಲ್ಲಿಸಿ",
+    "ta": "விண்ணப்பிக்கவும்",
+    "te": "దరఖాస్తు చేయండి",
+    "bn": "আবেদন করুন"
   },
   "Listen": {
     "mwr": "सुणो",
@@ -577,7 +839,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "pa": "ਸੁਣੋ",
     "ur": "سنیں",
     "mew": "सुणो",
-    "hdti": "सुणो"
+    "hdti": "सुणो",
+    "mr": "ऐका",
+    "kn": "ಕೇಳಿ",
+    "ta": "கேளுங்கள்",
+    "te": "వినండి",
+    "bn": "শুনুন"
   },
   "I am a farmer": {
     "mwr": "म्हूं किसान हूं",
@@ -586,7 +853,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "म्हूं किसान हूं",
     "hdti": "म्हूं किसान छूं",
     "pa": "ਮੈਂ ਇੱਕ ਕਿਸਾਨ ਹਾਂ",
-    "ur": "میں ایک کسان ہوں"
+    "ur": "میں ایک کسان ہوں",
+    "mr": "मी शेतकरी आहे",
+    "kn": "ನಾನು ರೈತ",
+    "ta": "நான் ஒரு விவசாயி",
+    "te": "నేను రైతును",
+    "bn": "আমি একজন কৃষক"
   },
   "Check my eligibility": {
     "mwr": "म्हारी पात्रता जांचो",
@@ -595,7 +867,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "pa": "ਮੇਰੀ ਯੋਗਤਾ ਜਾਂਚੋ",
     "ur": "میری اہلیت جانچیں",
     "mew": "मारी पात्रता जांचो",
-    "hdti": "मारी पात्रता जांचो"
+    "hdti": "मारी पात्रता जांचो",
+    "mr": "माझी पात्रता तपासा",
+    "kn": "ನನ್ನ ಅರ್ಹತೆಯನ್ನು ಪರಿಶೀಲಿಸಿ",
+    "ta": "எனது தகுதியைச் சரிபார்க்கவும்",
+    "te": "నా అర్హతను తనిఖీ చేయండి",
+    "bn": "আমার যোগ্যতা পরীক্ষা করুন"
   },
   "Check eligibility": {
     "mwr": "पात्रता जांचो",
@@ -604,7 +881,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "pa": "ਯੋਗਤਾ ਜਾਂਚੋ",
     "ur": "اہلیت جانچیں",
     "mew": "पात्रता जांचो",
-    "hdti": "पात्रता जांचो"
+    "hdti": "पात्रता जांचो",
+    "mr": "पात्रता तपासा",
+    "kn": "ಅರ್ಹತೆ ಪರಿಶೀಲಿಸಿ",
+    "ta": "தகுதியைச் சரிபார்க்கவும்",
+    "te": "అర్హత తనిఖీ చేయండి",
+    "bn": "যোগ্যতা পরীক্ষা করুন"
   },
   "Upload document or photo": {
     "mwr": "कागज या फोटो भेजो",
@@ -613,7 +895,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "pa": "ਦਸਤਾਵੇਜ਼ ਜਾਂ ਫੋਟੋ ਅਪਲੋਡ ਕਰੋ",
     "ur": "دستاویز یا تصویر اپ لوڈ کریں",
     "mew": "दस्तावेज या फोटो अपलोड करो",
-    "hdti": "दस्तावेज या फोटो अपलोड करो"
+    "hdti": "दस्तावेज या फोटो अपलोड करो",
+    "mr": "कागदपत्र किंवा फोटो अपलोड करा",
+    "kn": "ದಾಖಲೆ ಅಥವಾ ಫೋಟೋ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ",
+    "ta": "ஆவணம் அல்லது புகைப்படத்தைப் பதிவேற்றவும்",
+    "te": "డాక్యుమెంట్ లేదా ఫోటోను అప్‌లోడ్ చేయండి",
+    "bn": "নথি বা ছবি আপলোড করুন"
   },
   "Type, speak, or attach a doc/photo...": {
     "mwr": "लिखो, बोलो, या कागज/फोटो जोड़ो...",
@@ -622,7 +909,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "लिखो, बोलो, या कागज/फोटो भेजो...",
     "hdti": "लिखो, बोलो, या कागज/फोटो जोड़ो...",
     "pa": "ਲਿਖੋ, ਬੋਲੋ ਜਾਂ ਫੋਟੋ/ਦਸਤਾਵੇਜ਼ ਜੋੜੋ...",
-    "ur": "لکھیں، بولیں یا تصویر/دستاویز منسلک کریں..."
+    "ur": "لکھیں، بولیں یا تصویر/دستاویز منسلک کریں...",
+    "mr": "टाइप करा, बोला किंवा फोटो/कागदपत्र जोडा...",
+    "kn": "ಟೈಪ್ ಮಾಡಿ, ಮಾತನಾಡಿ, ಅಥವಾ ದಾಖಲೆ/ಫೋಟೋ ಲಗತ್ತಿಸಿ...",
+    "ta": "தட்டச்சு செய்யவும், பேசவும், அல்லது ஆவணம்/புகைப்படத்தை இணைக்கவும்...",
+    "te": "టైప్ చేయండి, మాట్లాడండి లేదా డాక్యుమెంట్/ఫోటోను జత చేయండి...",
+    "bn": "টাইপ করুন, বলুন বা নথি/ছবি যুক্ত করুন..."
   },
   "Listening... Speak now": {
     "mwr": "सुण रियो हूं... अबे बोलो",
@@ -631,7 +923,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "pa": "ਸੁਣ ਰਿਹਾ ਹਾਂ... ਹੁਣ ਬੋਲੋ",
     "ur": "سن رہا ہے... اب بولیں",
     "mew": "सुण रिया हां... अबे बोलो",
-    "hdti": "सुण रिया हां... अबे बोलो"
+    "hdti": "सुण रिया हां... अबे बोलो",
+    "mr": "ऐकत आहे... आता बोला",
+    "kn": "ಆಲಿಸಲಾಗುತ್ತಿದೆ... ಈಗ ಮಾತನಾಡಿ",
+    "ta": "கேட்கிறது... இப்போது பேசுங்கள்",
+    "te": "వింటోంది... ఇప్పుడు మాట్లాడండి",
+    "bn": "শুনছি... এখন বলুন"
   },
   "Check Your Eligibility": {
     "mwr": "आपरी पात्रता जांचो",
@@ -640,7 +937,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "pa": "ਆਪਣੀ ਯੋਗਤਾ ਜਾਂਚੋ",
     "ur": "اپنی اہلیت جانچیں",
     "mew": "आपरी पात्रता जांचो",
-    "hdti": "अपनी पात्रता जांचें"
+    "hdti": "अपनी पात्रता जांचें",
+    "mr": "तुमची पात्रता तपासा",
+    "kn": "ನಿಮ್ಮ ಅರ್ಹತೆಯನ್ನು ಪರಿಶೀಲಿಸಿ",
+    "ta": "உங்கள் தகுதியைச் சரிபார்க்கவும்",
+    "te": "మీ అర్హతను తనిఖీ చేయండి",
+    "bn": "আপনার যোগ্যতা পরীক্ষা করুন"
   },
   "Application Roadmap": {
     "mwr": "अर्जी रो रोडमैप",
@@ -649,7 +951,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "pa": "ਅਰਜ਼ੀ ਰੋਡਮੈਪ",
     "ur": "درخواست کا روڈ میپ",
     "mew": "आवेदन रो रोडमैप",
-    "hdti": "आवेदन रोडमैप"
+    "hdti": "आवेदन रोडमैप",
+    "mr": "अर्ज रोडमॅप",
+    "kn": "ಅರ್ಜಿ ಮಾರ್ಗಸೂಚಿ",
+    "ta": "விண்ணப்ப வரைபடம்",
+    "te": "దరఖాస్తు రోడ్‌మ్యాప్",
+    "bn": "আবেদন রোডম্যাপ"
   },
   "Sign In": {
     "mwr": "लॉगिन करो",
@@ -658,7 +965,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "pa": "ਲੌਗਇਨ ਕਰੋ",
     "ur": "سائن ان کریں",
     "mew": "लॉगिन करो",
-    "hdti": "लॉगिन करो"
+    "hdti": "लॉगिन करो",
+    "mr": "साइन इन करा",
+    "kn": "ಸೈನ್ ಇನ್ ಮಾಡಿ",
+    "ta": "உள்நுழைக",
+    "te": "సైన్ ఇన్ చేయండి",
+    "bn": "সাইন ইন করুন"
   },
   "Continue as Guest": {
     "mwr": "मेहमान बण’र आगे बढ़ो",
@@ -667,7 +979,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "pa": "ਮਹਿਮਾਨ ਵਜੋਂ ਜਾਰੀ ਰੱਖੋ",
     "ur": "مہمان کے طور پر جاری رکھیں",
     "mew": "अतिथि बनर जारी राखो",
-    "hdti": "अतिथि बनर जारी राखो"
+    "hdti": "अतिथि बनर जारी राखो",
+    "mr": "पाहुणे म्हणून सुरू ठेवा",
+    "kn": "ಅತಿಥಿಯಾಗಿ ಮುಂದುವರಿಯಿರಿ",
+    "ta": "விருந்தினராக தொடரவும்",
+    "te": "గెస్ట్‌గా కొనసాగండి",
+    "bn": "গেস্ট হিসাবে এগিয়ে যান"
   },
   "Continue with Google": {
     "mwr": "Google सूं आगे बढ़ो",
@@ -676,7 +993,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "pa": "Google ਨਾਲ ਜਾਰੀ ਰੱਖੋ",
     "ur": "Google کے ساتھ جاری رکھیں",
     "mew": "Google सू जारी राखो",
-    "hdti": "Google सू जारी राखो"
+    "hdti": "Google सू जारी राखो",
+    "mr": "Google सह सुरू ठेवा",
+    "kn": "Google ಮೂಲಕ ಮುಂದುವರಿಯಿರಿ",
+    "ta": "Google உடன் தொடரவும்",
+    "te": "Google ద్వారా కొనసాగండి",
+    "bn": "Google এর সাথে এগিয়ে যান"
   },
   "Attach photo or document": {
     "mwr": "फोटो या कागजात जोड़ो",
@@ -685,7 +1007,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "फोटो या कागजात जोड़ो",
     "hdti": "फोटो या दस्तावेज जोड़ो",
     "pa": "ਫੋਟੋ ਜਾਂ ਦਸਤਾਵੇਜ਼ ਸ਼ਾਮਲ ਕਰੋ",
-    "ur": "تصویر یا دستاویز شامل کریں"
+    "ur": "تصویر یا دستاویز شامل کریں",
+    "mr": "फोटो किंवा कागदपत्र जोडा",
+    "kn": "ಫೋಟೋ ಅಥವಾ ದಾಖಲೆಯನ್ನು ಲಗತ್ತಿಸಿ",
+    "ta": "புகைப்படம் அல்லது ஆவணத்தை இணைக்கவும்",
+    "te": "ఫోటో లేదా డాక్యుమెంట్‌ను జత చేయండి",
+    "bn": "ছবি বা নথি যুক্ত করুন"
   },
   "Stop listening": {
     "mwr": "सुनणो बंद करो",
@@ -694,7 +1021,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "सुनणो बंद करो",
     "hdti": "सुनना बंद करो",
     "pa": "ਸੁਣਨਾ ਬੰਦ ਕਰੋ",
-    "ur": "سننا بند کریں"
+    "ur": "سننا بند کریں",
+    "mr": "ऐकणे थांबवा",
+    "kn": "ಆಲಿಸುವುದನ್ನು ನಿಲ್ಲಿಸಿ",
+    "ta": "கேட்பதை நிறுத்து",
+    "te": "వినడం ఆపండి",
+    "bn": "শোনা বন্ধ করুন"
   },
   "Speak your question": {
     "mwr": "थारो सवाल बोलो",
@@ -703,7 +1035,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "थारो सवाल बोलो",
     "hdti": "अपना सवाल बोलो",
     "pa": "ਆਪਣਾ ਸਵਾਲ ਬੋਲੋ",
-    "ur": "اپنا سوال بولیں"
+    "ur": "اپنا سوال بولیں",
+    "mr": "तुमचा प्रश्न बोला",
+    "kn": "ನಿಮ್ಮ ಪ್ರಶ್ನೆಯನ್ನು ಹೇಳಿ",
+    "ta": "உங்கள் கேள்வியைப் பேசுங்கள்",
+    "te": "మీ ప్రశ్నను మాట్లాడండి",
+    "bn": "আপনার প্রশ্ন বলুন"
   },
   "Please analyze the attached file(s) and guide me on eligible schemes.": {
     "mwr": "किरपा कर'र जोड़ी गी फाइल/फोटो री जांच करो अर माय री योजना रै बारे म बताओ।",
@@ -712,7 +1049,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "किरपा कर'र जोड़ी गी फाइल री जांच करो अर पात्र योजना रै बारे म बताओ.",
     "hdti": "कृपया जोड़ी गई फाइल/फोटो की जांच करें और पात्र योजनाओं के बारे में बताएं।",
     "pa": "ਕਿਰਪਾ ਕਰਕੇ ਜੁੜੀ ਫ਼ਾਇਲ/ਫ਼ੋਟੋ ਦੀ ਜਾਂਚ ਕਰੋ ਅਤੇ ਯੋਗ ਸਕੀਮਾਂ ਬਾਰੇ ਦੱਸੋ।",
-    "ur": "براہ کرم منسلک فائل/تصویر کی جانچ کریں اور اہل اسکیموں کے بارے میں رہنمائی کریں۔"
+    "ur": "براہ کرم منسلک فائل/تصویر کی جانچ کریں اور اہل اسکیموں کے بارے میں رہنمائی کریں۔",
+    "mr": "कृपया जोडलेल्या फाइल्सचे विश्लेषण करा आणि पात्र योजनांबद्दल मार्गदर्शन करा.",
+    "kn": "ದಯವಿಟ್ಟು ಲಗತ್ತಿಸಲಾದ ಫೈಲ್(ಗಳ) ಅನ್ನು ವಿಶ್ಲೇಷಿಸಿ ಮತ್ತು ಅರ್ಹ ಯೋಜನೆಗಳ ಬಗ್ಗೆ ನನಗೆ ಮಾರ್ಗದರ್ಶನ ನೀಡಿ.",
+    "ta": "இணைக்கப்பட்ட கோப்பை பகுப்பாய்வு செய்து, தகுதியான திட்டங்களைப் பற்றி எனக்கு வழிகாட்டவும்.",
+    "te": "దయచేసి జత చేసిన ఫైల్(ల)ను విశ్లేషించి, అర్హత ఉన్న పథకాలపై నాకు మార్గనిర్దేశం చేయండి.",
+    "bn": "অনুগ্রহ করে যুক্ত করা ফাইল(গুলি) বিশ্লেষণ করুন এবং যোগ্য প্রকল্পগুলি সম্পর্কে আমাকে নির্দেশ দিন।"
   },
   "Unsupported file type. Upload JPG, PNG, WebP images, PDF, or TXT files.": {
     "mwr": "फाइल रो प्रकार समर्थित कोनी। केवल JPG, PNG, WebP फोटो, PDF या TXT फाइल अपलोड करो।",
@@ -721,7 +1063,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "फाइल रो प्रकार समर्थित कोनी। केवल JPG, PNG, WebP फोटो, PDF या TXT फाइल अपलोड करो.",
     "hdti": "फाइल प्रकार समर्थित नहीं है। केवल JPG, PNG, WebP फोटो, PDF या TXT फाइल अपलोड करें।",
     "pa": "ਫ਼ਾਇਲ ਦੀ ਕਿਸਮ ਸਮਰਥਿਤ ਨਹੀਂ ਹੈ। ਸਿਰਫ਼ JPG, PNG, WebP ਫ਼ੋਟੋ, PDF ਜਾਂ TXT ਫ਼ਾਇਲ ਅੱਪਲੋਡ ਕਰੋ।",
-    "ur": "فائل کی قسم معاون نہیں ہے۔ صرف JPG, PNG, WebP تصویر، PDF یا TXT فائل اپ لوڈ کریں۔"
+    "ur": "فائل کی قسم معاون نہیں ہے۔ صرف JPG, PNG, WebP تصویر، PDF یا TXT فائل اپ لوڈ کریں۔",
+    "mr": "असमर्थित फाइल प्रकार. फक्त JPG, PNG, WebP फोटो, PDF किंवा TXT फाइल्स अपलोड करा.",
+    "kn": "ಬೆಂಬಲವಿಲ್ಲದ ಫೈಲ್ ಪ್ರಕಾರ. JPG, PNG, WebP ಚಿತ್ರಗಳು, PDF ಅಥವಾ TXT ಫೈಲ್‌ಗಳನ್ನು ಅಪ್‌ಲೋಡ್ ಮಾಡಿ.",
+    "ta": "ஆதரிக்கப்படாத கோப்பு வகை. JPG, PNG, WebP படங்கள், PDF அல்லது TXT கோப்புகளைப் பதிவேற்றவும்.",
+    "te": "మద్దతు లేని ఫైల్ రకం. JPG, PNG, WebP చిత్రాలు, PDF లేదా TXT ఫైళ్లను అప్‌లోడ్ చేయండి.",
+    "bn": "সমর্থিত নয় এমন ফাইল প্রকার। JPG, PNG, WebP ছবি, PDF বা TXT ফাইল আপলোড করুন।"
   },
   "Answer a few questions to find schemes you qualify for": {
     "mwr": "कौई सवालारा जवाब दो अर पात्र योजना खोजो",
@@ -730,7 +1077,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "कौई सवालारा जवाब दो अर पात्र योजना खोजो",
     "hdti": "कुछ सवालों के जवाब दें और पात्र योजनाएं खोजें",
     "pa": "ਕੁਝ ਸਵਾਲਾਂ ਦੇ ਜਵਾਬ ਦਿਓ ਅਤੇ ਯੋਗ ਸਕੀਮਾਂ ਲੱਭੋ",
-    "ur": "کچھ سوالات کے جواب دیں اور اہل اسکیمیں تلاش کریں"
+    "ur": "کچھ سوالات کے جواب دیں اور اہل اسکیمیں تلاش کریں",
+    "mr": "तुम्ही पात्र असलेल्या योजना शोधण्यासाठी काही प्रश्नांची उत्तरे द्या",
+    "kn": "ನೀವು ಅರ್ಹತೆ ಪಡೆಯುವ ಯೋಜನೆಗಳನ್ನು ಕಂಡುಹಿಡಿಯಲು ಕೆಲವು ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರಿಸಿ",
+    "ta": "நீங்கள் தகுதிபெறும் திட்டங்களைக் கண்டறிய சில கேள்விகளுக்குப் பதிலளிக்கவும்",
+    "te": "మీరు అర్హత పొందే పథకాలను కనుగొనడానికి కొన్ని ప్రశ్నలకు సమాధానమివ్వండి",
+    "bn": "আপনি যোগ্য এমন প্রকল্পগুলি খুঁজে পেতে কয়েকটি প্রশ্নের উত্তর দিন"
   },
   "Personal": {
     "mwr": "व्यक्तिगत",
@@ -739,7 +1091,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "व्यक्तिगत",
     "hdti": "व्यक्तिगत",
     "pa": "ਨਿੱਜੀ",
-    "ur": "ذاتی"
+    "ur": "ذاتی",
+    "mr": "व्यक्तिगत",
+    "kn": "ವೈಯಕ್ತಿಕ",
+    "ta": "தனிப்பட்ட",
+    "te": "వ్యక్తిగత",
+    "bn": "ব্যক্তিগত"
   },
   "Location": {
     "mwr": "जगह",
@@ -748,7 +1105,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "जगह",
     "hdti": "स्थान",
     "pa": "ਸਥਾਨ",
-    "ur": "مقام"
+    "ur": "مقام",
+    "mr": "स्थान",
+    "kn": "ಸ್ಥಳ",
+    "ta": "இருப்பிடம்",
+    "te": "ప్రాంతం",
+    "bn": "অবস্থান"
   },
   "Income": {
     "mwr": "कमाई",
@@ -757,7 +1119,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "कमाई",
     "hdti": "आय",
     "pa": "ਆਮਦਨ",
-    "ur": "آمدنی"
+    "ur": "آمدنی",
+    "mr": "उत्पन्न",
+    "kn": "ಆದಾಯ",
+    "ta": "வருமானம்",
+    "te": "ఆదాయం",
+    "bn": "আয়"
   },
   "Documents": {
     "mwr": "कागजात",
@@ -766,7 +1133,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "कागजात",
     "hdti": "दस्तावेज़",
     "pa": "ਦਸਤਾਵੇਜ਼",
-    "ur": "دستاویزات"
+    "ur": "دستاویزات",
+    "mr": "कागदपत्रे",
+    "kn": "ದಾಖಲೆಗಳು",
+    "ta": "ஆவணங்கள்",
+    "te": "పత్రాలు",
+    "bn": "নথিপত্র"
   },
   "Personal Information": {
     "mwr": "व्यक्तिगत जानकारी",
@@ -775,7 +1147,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "व्यक्तिगत जानकारी",
     "hdti": "व्यक्तिगत जानकारी",
     "pa": "ਨਿੱਜੀ ਜਾਣਕਾਰੀ",
-    "ur": "ذاتی معلومات"
+    "ur": "ذاتی معلومات",
+    "mr": "व्यक्तिगत माहिती",
+    "kn": "ವೈಯಕ್ತಿಕ ಮಾಹಿತಿ",
+    "ta": "தனிப்பட்ட தகவல்",
+    "te": "వ్యక్తిగత సమాచారం",
+    "bn": "ব্যক্তিগত তথ্য"
   },
   "Age": {
     "mwr": "उम्र",
@@ -784,7 +1161,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "उम्र",
     "hdti": "उम्र",
     "pa": "ਉਮਰ",
-    "ur": "عمر"
+    "ur": "عمر",
+    "mr": "वय",
+    "kn": "ವಯಸ್ಸು",
+    "ta": "வயது",
+    "te": "వయస్సు",
+    "bn": "বয়স"
   },
   "Enter your age": {
     "mwr": "आपरी उम्र लिखो",
@@ -793,7 +1175,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "आपरी उम्र लिखो",
     "hdti": "अपनी उम्र दर्ज करें",
     "pa": "ਆਪਣੀ ਉਮਰ ਦਰਜ ਕਰੋ",
-    "ur": "اپنی عمر درج کریں"
+    "ur": "اپنی عمر درج کریں",
+    "mr": "तुमचे वय टाका",
+    "kn": "ನಿಮ್ಮ ವಯಸ್ಸನ್ನು ನಮೂದಿಸಿ",
+    "ta": "உங்கள் வயதை உள்ளிடவும்",
+    "te": "మీ వయస్సును నమోదు చేయండి",
+    "bn": "আপনার বয়স লিখুন"
   },
   "Gender": {
     "mwr": "लिंग",
@@ -802,7 +1189,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "लिंग",
     "hdti": "लिंग",
     "pa": "ਲਿੰਗ",
-    "ur": "جنس"
+    "ur": "جنس",
+    "mr": "लिंग",
+    "kn": "ಲಿಂಗ",
+    "ta": "பாலினம்",
+    "te": "లింగం",
+    "bn": "লিঙ্গ"
   },
   "Select": {
     "mwr": "चुनो",
@@ -811,7 +1203,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "चुनो",
     "hdti": "चुनें",
     "pa": "ਚੁਣੋ",
-    "ur": "منتخب کریں"
+    "ur": "منتخب کریں",
+    "mr": "निवडा",
+    "kn": "ಆಯ್ಕೆಮಾಡಿ",
+    "ta": "தேர்ந்தெடு",
+    "te": "ఎంచుకోండి",
+    "bn": "নির্বাচন করুন"
   },
   "Male": {
     "mwr": "पुरुष",
@@ -820,7 +1217,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "पुरुष",
     "hdti": "पुरुष",
     "pa": "ਪੁਰਸ਼",
-    "ur": "مرد"
+    "ur": "مرد",
+    "mr": "पुरुष",
+    "kn": "ಪುರುಷ",
+    "ta": "ஆண்",
+    "te": "పురుషుడు",
+    "bn": "পুরুষ"
   },
   "Female": {
     "mwr": "महिला",
@@ -829,7 +1231,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "महिला",
     "hdti": "महिला",
     "pa": "ਔਰਤ",
-    "ur": "عورت"
+    "ur": "عورت",
+    "mr": "महिला",
+    "kn": "ಮಹಿಳೆ",
+    "ta": "பெண்",
+    "te": "స్త్రీ",
+    "bn": "মহিলা"
   },
   "Other": {
     "mwr": "दूजो",
@@ -838,7 +1245,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "अन्य",
     "hdti": "अन्य",
     "pa": "ਹੋਰ",
-    "ur": "دیگر"
+    "ur": "دیگر",
+    "mr": "इतर",
+    "kn": "ಇತರೆ",
+    "ta": "இதர",
+    "te": "ఇతర",
+    "bn": "অন্যান্য"
   },
   "Category": {
     "mwr": "श्रेणी",
@@ -847,7 +1259,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "श्रेणी",
     "hdti": "श्रेणी",
     "pa": "ਸ਼੍ਰੇਣੀ",
-    "ur": "زمرہ"
+    "ur": "زمرہ",
+    "mr": "वर्ग",
+    "kn": "ವರ್ಗ",
+    "ta": "பிரிவு",
+    "te": "వర్గం",
+    "bn": "শ্রেণী"
   },
   "General": {
     "mwr": "सामान्य",
@@ -856,7 +1273,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "सामान्य",
     "hdti": "सामान्य",
     "pa": "ਸਧਾਰਨ",
-    "ur": "جنرل"
+    "ur": "جنرل",
+    "mr": "सामान्य",
+    "kn": "ಸಾಮಾನ್ಯ",
+    "ta": "பொது",
+    "te": "సాధారణ",
+    "bn": "সাধারণ"
   },
   "OBC": {
     "mwr": "ओबीसी",
@@ -865,7 +1287,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "ओबीसी",
     "hdti": "ओबीसी",
     "pa": "OBC",
-    "ur": "OBC"
+    "ur": "OBC",
+    "mr": "OBC",
+    "kn": "OBC",
+    "ta": "OBC",
+    "te": "OBC",
+    "bn": "OBC"
   },
   "SC": {
     "mwr": "अनुसूचित जाति",
@@ -874,7 +1301,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "अनुसूचित जाति",
     "hdti": "अनुसूचित जाति",
     "pa": "অনুਸੂਚਿਤ ਜਾਤੀ (SC)",
-    "ur": "درج فہرست ذات (SC)"
+    "ur": "درج فہرست ذات (SC)",
+    "mr": "SC",
+    "kn": "SC",
+    "ta": "SC",
+    "te": "SC",
+    "bn": "SC"
   },
   "ST": {
     "mwr": "अनुसूचित जनजाति",
@@ -883,7 +1315,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "अनुसूचित जनजाति",
     "hdti": "अनुसूचित जनजाति",
     "pa": "অনুਸੂਚਿਤ ਜਨਜਾਤੀ (ST)",
-    "ur": "درج فہرست قبائل (ST)"
+    "ur": "درج فہرست قبائل (ST)",
+    "mr": "ST",
+    "kn": "ST",
+    "ta": "ST",
+    "te": "ST",
+    "bn": "ST"
   },
   "Location Details": {
     "mwr": "जगह री जानकारी",
@@ -892,7 +1329,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "जगह री जानकारी",
     "hdti": "स्थान विवरण",
     "pa": "ਸਥਾਨ ਦਾ ਵੇਰਵਾ",
-    "ur": "مقام کی تفصیلات"
+    "ur": "مقام کی تفصیلات",
+    "mr": "स्थान तपशील",
+    "kn": "ಸ್ಥಳದ ವಿವರಗಳು",
+    "ta": "இருப்பிட விவரங்கள்",
+    "te": "ప్రాంత వివరాలు",
+    "bn": "অবস্থানের বিবরণ"
   },
   "State": {
     "mwr": "राज्य",
@@ -901,7 +1343,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "राज्य",
     "hdti": "राज्य",
     "pa": "ਰਾਜ",
-    "ur": "ریاست"
+    "ur": "ریاست",
+    "mr": "राज्य",
+    "kn": "ರಾಜ್ಯ",
+    "ta": "மாநிலம்",
+    "te": "రాష్ట్రం",
+    "bn": "রাজ্য"
   },
   "District": {
     "mwr": "जिलो",
@@ -910,7 +1357,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "जिलो",
     "hdti": "जिला",
     "pa": "ਜ਼ਿਲ੍ਹਾ",
-    "ur": "ضلع"
+    "ur": "ضلع",
+    "mr": "जिल्हा",
+    "kn": "ಜಿಲ್ಲೆ",
+    "ta": "மாவட்டம்",
+    "te": "జిల్లా",
+    "bn": "জেলা"
   },
   "Enter your district": {
     "mwr": "थारो जिलो लिखो",
@@ -919,7 +1371,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "थारो जिलो लिखो",
     "hdti": "अपना जिला दर्ज करें",
     "pa": "ਆਪਣਾ ਜ਼ਿਲ੍ਹਾ ਦਰਜ ਕਰੋ",
-    "ur": "اپنا ضلع درج کریں"
+    "ur": "اپنا ضلع درج کریں",
+    "mr": "तुमचा जिल्हा प्रविष्ट करा",
+    "kn": "ನಿಮ್ಮ ಜಿಲ್ಲೆಯನ್ನು ನಮೂದಿಸಿ",
+    "ta": "உங்கள் மாவட்டத்தை உள்ளிடவும்",
+    "te": "మీ జిల్లాను నమోదు చేయండి",
+    "bn": "আপনার জেলা লিখুন"
   },
   "Occupation & Income": {
     "mwr": "धंधो अर कमाई",
@@ -928,7 +1385,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "व्यवसाय अर कमाई",
     "hdti": "व्यवसाय और आय",
     "pa": "ਕਿੱਤਾ ਅਤੇ ਆਮਦਨ",
-    "ur": "پیشہ اور آمدنی"
+    "ur": "پیشہ اور آمدنی",
+    "mr": "व्यवसाय आणि उत्पन्न",
+    "kn": "ವೃತ್ತಿ ಮತ್ತು ಆದಾಯ",
+    "ta": "தொழில் மற்றும் வருமானம்",
+    "te": "వృత్తి మరియు ఆదాయం",
+    "bn": "পেশা ও আয়"
   },
   "Occupation": {
     "mwr": "धंधो",
@@ -937,7 +1399,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "व्यवसाय",
     "hdti": "व्यवसाय",
     "pa": "ਕਿੱਤਾ",
-    "ur": "پیشہ"
+    "ur": "پیشہ",
+    "mr": "व्यवसाय",
+    "kn": "ವೃತ್ತಿ",
+    "ta": "தொழில்",
+    "te": "వృత్తి",
+    "bn": "পেশা"
   },
   "Farmer": {
     "mwr": "किसान",
@@ -946,7 +1413,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "किसान",
     "hdti": "किसान",
     "pa": "ਕਿਸਾਨ",
-    "ur": "سانگی/کیسان"
+    "ur": "سانگی/کیسان",
+    "mr": "शेतकरी",
+    "kn": "ರೈತ",
+    "ta": "விவசாயி",
+    "te": "రైతు",
+    "bn": "কৃষক"
   },
   "Agricultural Labourer": {
     "mwr": "खेती कामगार",
@@ -955,7 +1427,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "खेती कामगार",
     "hdti": "कृषि मजदूर",
     "pa": "ਖੇਤੀ ਮਜ਼ਦੂਰ",
-    "ur": "زراعت مزدور"
+    "ur": "زراعت مزدور",
+    "mr": "शेतमजूर",
+    "kn": "ಕೃಷಿ ಕಾರ್ಮಿಕ",
+    "ta": "விவசாய தொழிலாளி",
+    "te": "వ్యవసాయ కార్మికుడు",
+    "bn": "কৃষি মজুর"
   },
   "Annual Income (₹)": {
     "mwr": "साल री कमाई (₹)",
@@ -964,7 +1441,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "साल री कमाई (₹)",
     "hdti": "वार्षिक आय (₹)",
     "pa": "ਸਾਲਾਨਾ ਆਮਦਨ (₹)",
-    "ur": "سالانہ آمدنی (₹)"
+    "ur": "سالانہ آمدنی (₹)",
+    "mr": "वार्षिक उत्पन्न (₹)",
+    "kn": "ವಾರ್ಷಿಕ ಆದಾಯ (₹)",
+    "ta": "ஆண்டு வருமானம் (₹)",
+    "te": "వార్షిక ఆదాయం (₹)",
+    "bn": "বার্ষিক আয় (₹)"
   },
   "e.g. 150000": {
     "mwr": "जीक'र 150000",
@@ -973,7 +1455,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "जिणिया 150000",
     "hdti": "जैसे 150000",
     "pa": "ਜਿਵੇਂ 150000",
-    "ur": "جیسے 150000"
+    "ur": "جیسے 150000",
+    "mr": "उदा. 150000",
+    "kn": "ಉದಾ. 150000",
+    "ta": "எ.கா. 150000",
+    "te": "ఉదా. 150000",
+    "bn": "যেমন 150000"
   },
   "Land Holding (Hectares)": {
     "mwr": "जमीन (हेक्टेयर)",
@@ -982,7 +1469,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "जमीन (हेक्टेयर)",
     "hdti": "भूमि (हेक्टेयर)",
     "pa": "ਜ਼ਮੀਨ (ਹੈਕਟੇਅਰ)",
-    "ur": "زمین (ہیکٹر)"
+    "ur": "زمین (ہیکٹر)",
+    "mr": "जमीन धारण (हेक्टर)",
+    "kn": "ಭೂಮಿ ಹೊಂದಿರುವಿಕೆ (ಹೆಕ್ಟೇರ್)",
+    "ta": "நில அளவீடு (ஹெக்டேர்)",
+    "te": "భూమి విస్తీర్ణం (హెక్టార్లు)",
+    "bn": "জমির পরিমাণ (হেক্টর)"
   },
   "Kisan Call Centre (KCC)": {
     "mwr": "किसान कॉल सेंटर (KCC)",
@@ -1009,7 +1501,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "पीएम फसल बीमा हेल्पलाइन",
     "hdti": "पीएम फसल बीमा हेल्पलाइन",
     "pa": "PM ਫਸਲ ਬੀਮਾ ਹੈਲਪਲਾਈਨ",
-    "ur": "PM فصل بیمہ ہیلپ لائن"
+    "ur": "PM فصل بیمہ ہیلپ لائن",
+    "mr": "PM फसल बीमा योजना (PMFBY)",
+    "kn": "PM ಫಸಲ್ ಬಿಮಾ ಯೋಜನೆ (PMFBY)",
+    "ta": "PM பயிர் காப்பீட்டுத் திட்டம் (PMFBY)",
+    "te": "PM ఫసల్ బీమా యోజన (PMFBY)",
+    "bn": "PM ফসল বিমা যোজনা (PMFBY)"
   },
   "Crop loss intimation within 72 hours & insurance claim status": {
     "mwr": "72 घंटा के भीतर फसल नुकसान सूचना अर बीमा क्लेम स्थिति",
@@ -1018,7 +1515,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "72 घंटे के भीतर फसल नुकसान सूचना और बीमा क्लेम स्थिति",
     "hdti": "72 घंटे के भीतर फसल नुकसान सूचना और बीमा क्लेम स्थिति",
     "pa": "72 ਘੰਟੇ ਦੇ ਅੰਦਰ ਫਸਲ ਦੇ ਨੁਕਸਾਨ ਦੀ ਸੂਚਨਾ ਅਤੇ ਬੀਮਾ ਦਾਅਵੇ ਦੀ ਸਥਿਤੀ",
-    "ur": "72 گھنٹے کے اندر فصل کے نقصان کی اطلاع اور بیمہ دعوے کی حالت"
+    "ur": "72 گھنٹے کے اندر فصل کے نقصان کی اطلاع اور بیمہ دعوے کی حالت",
+    "mr": "७२ तासांच्या आत पीक नुकसान सूचना आणि विमा दावा स्थिती",
+    "kn": "72 ಗಂಟೆಗಳಲ್ಲಿ ಬೆಳೆ ನಷ್ಟ ಮಾಹಿತಿ ಮತ್ತು ವಿಮಾ ಹಕ್ಕು ಸ್ಥಿತಿ",
+    "ta": "72 மணி நேரத்திற்குள் பயிர் இழப்புத் தகவல் மற்றும் காப்பீட்டு கோரிக்கை நிலை",
+    "te": "72 గంటలలోపు పంట నష్టం సమాచారం మరియు బీమా క్లెయిమ్ స్థితి",
+    "bn": "৭২ ঘণ্টার মধ্যে ফসল ক্ষতির তথ্য এবং বিমা দাবির স্থিতি"
   },
   "PM Fasal Bima — Kharif Enrollment": {
     "mwr": "पीएम फसल बीमा — खरीफ नामांकन",
@@ -1027,7 +1529,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "पीएम फसल बीमा — खरीफ नामांकन",
     "hdti": "पीएम फसल बीमा — खरीफ नामांकन",
     "pa": "PM ਫਸਲ ਬੀਮਾ — ਖਰੀਫ ਦਾਖਲਾ",
-    "ur": "PM فصل بیمہ — خریف کا اندراج"
+    "ur": "PM فصل بیمہ — خریف کا اندراج",
+    "mr": "PM फसल बीमा — खरीफ नोंदणी",
+    "kn": "PM ಫಸಲ್ ಬಿಮಾ — ಖರೀಫ್ ನೋಂದಣಿ",
+    "ta": "PM பயிர் காப்பீடு — காரீப் பதிவு",
+    "te": "PM ఫసల్ బీమా — ఖరీఫ్ నమోదు",
+    "bn": "PM ফসল বিমা — খরিফ অন্তর্ভুক্তি"
   },
   "June 15 – July 31": {
     "mwr": "15 जून – 31 जुलाई",
@@ -1036,7 +1543,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "15 जून – 31 जुलाई",
     "hdti": "15 जून – 31 जुलाई",
     "pa": "15 ਜੂਨ – 31 ਜੁਲਾਈ",
-    "ur": "15 جون – 31 جولائی"
+    "ur": "15 جون – 31 جولائی",
+    "mr": "१५ जून – ३१ जुलै",
+    "kn": "ಜೂನ್ 15 – ಜುಲೈ 31",
+    "ta": "ஜூன் 15 – ஜூலை 31",
+    "te": "జూన్ 15 – జూలై 31",
+    "bn": "১৫ জুন – ৩১ জুলাই"
   },
   "Insure Bajra, Cotton, Moong, Groundnut & Soybean crops (2% premium) via bank or e-Mitra.": {
     "mwr": "बाजरा, कपास, मूंग, मूंगफली व सोयाबीन को बीमा (2% प्रीमियम) बैंक या ई-मित्र सो कराओ।",
@@ -1054,7 +1566,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "पीएम फसल बीमा — रबी नामांकन",
     "hdti": "पीएम फसल बीमा — रबी नामांकन",
     "pa": "PM ਫਸਲ ਬੀਮਾ — ਰବੀ ਦਾਖਲਾ",
-    "ur": "PM فصل بیمہ — ربیع کا اندراج"
+    "ur": "PM فصل بیمہ — ربیع کا اندراج",
+    "mr": "PM फसल बीमा — रबी नोंदणी",
+    "kn": "PM ಫಸಲ್ ಬಿಮಾ — ರಬಿ ನೋಂದಣಿ",
+    "ta": "PM பயிர் காப்பீடு — ரபி பதிவு",
+    "te": "PM ఫసల్ బీమా — రబీ నమోదు",
+    "bn": "PM ফসল বিমা — রবি অন্তর্ভুক্তি"
   },
   "November 1 – December 31": {
     "mwr": "1 नवंबर – 31 दिसंबर",
@@ -1063,7 +1580,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "1 नवंबर – 31 दिसंबर",
     "hdti": "1 नवंबर – 31 दिसंबर",
     "pa": "1 ਨਵੰਬਰ – 31 ਦਸੰਬਰ",
-    "ur": "1 نومبر – 31 دسمبر"
+    "ur": "1 نومبر – 31 دسمبر",
+    "mr": "१ नोव्हेंबर – ३१ डिसेंबर",
+    "kn": "ನವೆಂಬರ್ 1 – ಡಿಸೆಂಬರ್ 31",
+    "ta": "நவம்பர் 1 – டிசம்பர் 31",
+    "te": "నవంబర్ 1 – డిసెంబర్ 31",
+    "bn": "১ নভেম্বর – ৩১ ডিসেম্বর"
   },
   "Insure Wheat, Mustard, Gram & Barley crops (1.5% premium) before Dec 31 cut-off.": {
     "mwr": "गेहूं, सरसों, चना व जौ को बीमा (1.5% प्रीमियम) 31 दिसंबर सू पैली कराओ।",
@@ -1072,7 +1594,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "गेहूं, सरसों, चना व जौ का बीमा (1.5% प्रीमियम) 31 दिसंबर से पहले करवाएं।",
     "hdti": "गेहूं, सरसों, चना व जौ का बीमा (1.5% प्रीमियम) 31 दिसंबर से पहले करवाएं।",
     "pa": "ਕਣਕ, ਸਰ੍ਹੋਂ, ਛੋਲੇ ਅਤੇ ਜੌਂ ਦਾ ਬੀਮਾ (1.5% ਪ੍ਰੀਮੀਅਮ) 31 ਦਸੰਬਰ ਤੋਂ ਪਹਿਲਾਂ ਕਰਵਾਓ।",
-    "ur": "گندم، سرسوں، چنا اور جو کا بیمہ (1.5% پریمیم) 31 دسمبر سے پہلے کروائیں۔"
+    "ur": "گندم، سرسوں، چنا اور جو کا بیمہ (1.5% پریمیم) 31 دسمبر سے پہلے کروائیں۔",
+    "mr": "३१ डिसेंबरच्या अंतिम मुदतीपूर्वी गहू, मोहरी, हरभरा व बार्ली पिकाचा विमा (१.५% प्रीमियम) काढा.",
+    "kn": "ಡಿಸೆಂಬರ್ 31 ರ ಗಡುವಿನ ಮೊದಲು ಗೋಧಿ, ಸಾಸಿವೆ, ಕಡಲೆ ಮತ್ತು ಬಾರ್ಲಿ ಬೆಳೆಗಳನ್ನು ವಿಮೆ ಮಾಡಿ (1.5% ಪ್ರೀಮಿಯಂ).",
+    "ta": "டிசம்பர் 31 கெடுவுக்கு முன் கோதுமை, கடுகு, கடலை மற்றும் பார்லி பயிர்களுக்கு காப்பீடு செய்யுங்கள் (1.5% பிரீமியம்).",
+    "te": "డిసెంబర్ 31 గడువులోపు గోధుమ, ఆవాలు, శనగలు & బార్లీ పంటలకు బీమా చేయండి (1.5% ప్రీమియం).",
+    "bn": "৩১ ডিসেম্বরের শেষ সীমার আগে গম, সর্ষে, ছোলা এবং যব ফসলের বিমা করুন (১.৫% প্রিমিয়াম)।"
   },
   "PM-KISAN Installment & e-KYC Check": {
     "mwr": "PM-KISAN किस्त अर e-KYC जांच",
@@ -1090,7 +1617,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "अप्रैल–जुलाई / अगस्त–नवंबर / दिसंबर–मार्च",
     "hdti": "अप्रैल–जुलाई / अगस्त–नवंबर / दिसंबर–मार्च",
     "pa": "ਅਪ੍ਰੈਲ–ਜੁਲਾਈ / ਅਗਸਤ–ਨਵੰਬਰ / ਦਸੰਬਰ–ਮਾਰਚ",
-    "ur": "اپریل–جولائی / اگست–نومبر / دسمبر–مارچ"
+    "ur": "اپریل–جولائی / اگست–نومبر / دسمبر–مارچ",
+    "mr": "एप्रिल–जुलै / ऑगस्ट–नोव्हेंबर / डिसेंबर–मार्च",
+    "kn": "ಏಪ್ರಿಲ್–ಜುಲೈ / ಆಗಸ್ಟ್–ನವೆಂಬರ್ / ಡಿಸೆಂಬರ್–ಮಾರ್ಚ್",
+    "ta": "ஏப்ரல்–ஜூலை / ஆகஸ்ட்–நவம்பர் / டிசம்பர்–மார்ச்",
+    "te": "ఏప్రిల్–జూలై / ఆగస్టు–నవంబర్ / డిసెంబర్–మార్చ్",
+    "bn": "এপ্রিল–জুলাই / আগস্ট–নভেম্বর / ডিসেম্বর–মার্চ"
   },
   "Ensure Aadhaar-seeded DBT bank account & land seeding show \"Yes\" before each ₹2,000 release.": {
     "mwr": "हर एक ₹2,000 किस्त सू पैली आधार बैंक सीडिंग अर e-KYC \"हां\" सुनिश्चित करो।",
@@ -1108,7 +1640,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "PM-KUSUM सोलर पंप सब्सिडी आवेदन",
     "hdti": "PM-KUSUM सोलर पंप सब्सिडी आवेदन",
     "pa": "PM-KUSUM ਸੋਲਰ ਪੰਪ ਸਬਸਿਡੀ ਅਰਜ਼ੀ",
-    "ur": "PM-KUSUM سولر پمپ سبسڈی درخواست"
+    "ur": "PM-KUSUM سولر پمپ سبسڈی درخواست",
+    "mr": "PM-KUSUM सोलर पंप सबसिडी विंडो",
+    "kn": "PM-KUSUM ಸೋಲಾರ್ ಪಂಪ್ ಸಬ್ಸಿಡಿ ವಿಂಡೋ",
+    "ta": "PM-KUSUM சோலார் பம்ப் மானியச் சாளரம்",
+    "te": "PM-KUSUM సోలార్ పంప్ సబ్సిడీ విండో",
+    "bn": "PM-KUSUM সোলার পাম্প সাবসিডি উইন্ডো"
   },
   "Open on RajKisan Sathi Portal": {
     "mwr": "राजकिसान साथी पोर्टल पर खुल्यो",
@@ -1135,7 +1672,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "KCC समय पर भुगतान (4% ब्याज लाभ)",
     "hdti": "KCC समय पर भुगतान (4% ब्याज लाभ)",
     "pa": "KCC ਸਮੇਂ ਸਿਰ ਭੁਗਤਾਨ (4% ਵਿਆਜ ਲਾਭ)",
-    "ur": "KCC بروقت ادائیگی (4% سود کا فائدہ)"
+    "ur": "KCC بروقت ادائیگی (4% سود کا فائدہ)",
+    "mr": "KCC वेळेवर परतफेड (४% व्याज बोनस)",
+    "kn": "KCC ಸಮಯೋಚಿತ ಮರುಪಾವತಿ (4% ಬಡ್ಡಿ ಬೋನಸ್)",
+    "ta": "KCC சரியான நேரத்தில் திருப்பிச் செலுத்துதல் (4% வட்டி போனஸ்)",
+    "te": "KCC సమయానికి తిరిగి చెల్లించడం (4% వడ్డీ బోనస్)",
+    "bn": "KCC সময়মতো পরিশোধ (৪% সুদ বোনাস)"
   },
   "Before March 31 / Due Date": {
     "mwr": "31 मार्च / नियत तिथि सू पैली",
@@ -1144,7 +1686,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "31 मार्च / नियत तिथि से पहले",
     "hdti": "31 मार्च / नियत तिथि से पहले",
     "pa": "31 ਮਾਰਚ / ਨਿਯਤ ਮਿਤੀ ਤੋਂ ਪਹਿਲਾਂ",
-    "ur": "31 مارچ / مقررہ تاریخ سے پہلے"
+    "ur": "31 مارچ / مقررہ تاریخ سے پہلے",
+    "mr": "३१ मार्च / देय तारखेपूर्वी",
+    "kn": "ಮಾರ್ಚ್ 31 / ಗಡುವು ದಿನಾಂಕದ ಮೊದಲು",
+    "ta": "மார்ச் 31 / கெடு தேதிக்கு முன்",
+    "te": "మార్చ్ 31 / గడువు తేదీకి ముందు",
+    "bn": "৩১ মার্চ / নির্দিষ্ট তারিখের আগে"
   },
   "Repay short-term crop loan on time to receive the 3% Prompt Repayment Incentive (effective 4% rate).": {
     "mwr": "समय पर फसल ऋण चुकाकर 3% अतिरिक्त ब्याज छूट (प्रभावी 4% ब्याज) को लाभ लो।",
@@ -1153,7 +1700,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "समय पर फसल ऋण चुकाकर 3% अतिरिक्त ब्याज छूट (प्रभावी 4% ब्याज) का लाभ लें।",
     "hdti": "समय पर फसल ऋण चुकाकर 3% अतिरिक्त ब्याज छूट (प्रभावी 4% ब्याज) का लाभ लें।",
     "pa": "ਸਮੇਂ ਸਿਰ ਫਸਲ ਕਰਜ਼ਾ ਮੋੜ ਕੇ 3% ਵਾਧੂ ਵਿਆਜ ਛੋਟ (ਪ੍ਰਭਾਵੀ 4% ਵਿਆਜ) ਦਾ ਲਾਭ ਲਓ.",
-    "ur": "وقت پر فصل کا قرض چکا کر 3% اضافی سود کی چھوٹ (مؤثر 4% سود) کا فائدہ اٹھائیں۔"
+    "ur": "وقت پر فصل کا قرض چکا کر 3% اضافی سود کی چھوٹ (مؤثر 4% سود) کا فائدہ اٹھائیں۔",
+    "mr": "३% त्वरित परतफेड प्रोत्साहन (प्रभावी ४% दर) मिळवण्यासाठी अल्पमुदतीचे पीक कर्ज वेळेवर फेडा.",
+    "kn": "3% ತ್ವರಿತ ಮರುಪಾವತಿ ಪ್ರೋತ್ಸಾಹಕವನ್ನು (ಪರಿಣಾಮಕಾರಿ 4% ದರ) ಪಡೆಯಲು ಅಲ್ಪಾವಧಿಯ ಬೆಳೆ ಸಾಲವನ್ನು ಸಮಯಕ್ಕೆ ಸರಿಯಾಗಿ ಮರುಪಾವತಿಸಿ.",
+    "ta": "3% உடனடி திருப்பிச் செலுத்தும் ஊக்கத்தொகையைப் (செயல்முறை 4% விகிதம்) பெற குறுகிய கால பயிர்க் கடனைச் சரியாகத் திருப்பிச் செலுத்துங்கள்.",
+    "te": "3% త్వరిత తిరిగి చెల్లింపు ప్రోత్సాహకాన్ని (ప్రభావవంతమైన 4% రేటు) అందుకోవడానికి స్వల్పకాలిక పంట రుణాన్ని సకాలంలో తిరిగి చెల్లించండి.",
+    "bn": "৩% তাৎক্ষণিক পরিশোধের উৎসাহ (কার্যকরী ৪% হার) পেতে স্বল্পমেয়াদী ফসলের ঋণ সময়মতো পরিশোধ করুন।"
   },
   "Create Account": {
     "mwr": "खातो बनाओ",
@@ -1162,7 +1714,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "खातो बनाओ",
     "hdti": "खातो बनाओ",
     "pa": "ਖਾਤਾ ਬਣਾਓ",
-    "ur": "اکاؤنٹ بنائیں"
+    "ur": "اکاؤنٹ بنائیں",
+    "mr": "खाते तयार करा",
+    "kn": "ಖಾತೆ ರಚಿಸಿ",
+    "ta": "கணக்கை உருவாக்கவும்",
+    "te": "ఖాతాను సృష్టించండి",
+    "bn": "অ্যাকাউন্ট তৈরি করুন"
   },
   "Sign In to BharatSahayak": {
     "mwr": "भारतसहायक में लॉगिन करो",
@@ -1171,7 +1728,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "भारतसहायक में लॉगिन करो",
     "hdti": "भारतसहायक में लॉगिन करो",
     "pa": "BharatSahayak ਵਿੱਚ ਲॉग ਇਨ ਕਰੋ",
-    "ur": "BharatSahayak میں لاگ ان کریں"
+    "ur": "BharatSahayak میں لاگ ان کریں",
+    "mr": "BharatSahayak मध्ये साइन इन करा",
+    "kn": "BharatSahayak ಗೆ ಸೈನ್ ಇನ್ ಮಾಡಿ",
+    "ta": "BharatSahayak-இல் உள்நுழையவும்",
+    "te": "BharatSahayak లో సైన్ ఇన్ చేయండి",
+    "bn": "BharatSahayak-এ সাইন ইন করুন"
   },
   "Save your farmer profile and access personalized scheme recommendations anywhere.": {
     "mwr": "आपकी किसान प्रोफाइल सेव करो अर कठेई पाछा व्यक्तिगत योजना सिफारिसा पावो।",
@@ -1180,7 +1742,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "आपकी किसान प्रोफाइल सेव करो अर कठेई भी व्यक्तिगत योजना सुझावा पावो।",
     "hdti": "थारी किसान प्रोफाइल सेव करो अर कठेई भी व्यक्तिगत योजना सुभाव पावो।",
     "pa": "ਆਪਣੀ ਕਿਸਾਨ ਪ੍ਰੋਫਾਈਲ ਸੇਵ ਕਰੋ ਅਤੇ ਕਿਤੇ ਵੀ ਨਿੱਜੀ ਯੋਜਨਾ ਸਿਫਾਰਸ਼ਾਂ ਪ੍ਰਾਪਤ ਕਰੋ।",
-    "ur": "اپنی کسان پروفائل محفوظ کریں اور کہیں بھی ذاتی نوعیت کی اسکیم کی سفارشات حاصل کریں۔"
+    "ur": "اپنی کسان پروفائل محفوظ کریں اور کہیں بھی ذاتی نوعیت کی اسکیم کی سفارشات حاصل کریں۔",
+    "mr": "तुमचे शेतकरी प्रोफाइल सेव्ह करा आणि कुठेही वैयक्तिकृत योजना शिफारसी मिळवा.",
+    "kn": "ನಿಮ್ಮ ರೈತ ಪ್ರೊಫೈಲ್ ಉಳಿಸಿ ಮತ್ತು ಎಲ್ಲಿಯಾದರೂ ವೈಯಕ್ತಿಕಗೊಳಿಸಿದ ಯೋಜನೆಗಳ ಶಿಫಾರಸುಗಳನ್ನು ಪಡೆಯಿರಿ.",
+    "ta": "உங்கள் விவசாயி சுயவிவரத்தை சேமித்து, எங்கு வேண்டுமானாலும் உங்களுக்கான திட்டப் பரிந்துரைகளைப் பெறுங்கள்.",
+    "te": "మీ రైతు ప్రొఫైల్‌ను సేవ్ చేయండి మరియు ఎక్కడైనా వ్యక్తిగతీకరించిన పథకం సిఫార్సులను పొందండి.",
+    "bn": "আপনার কৃষক প্রোফাইল সংরক্ষণ করুন এবং যে কোনো জায়গায় ব্যক্তিগতকৃত প্রকল্পের সুপারিশ পান।"
   },
   "Firebase Setup Needed": {
     "mwr": "Firebase सेटअप जरूरी है",
@@ -1189,7 +1756,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "Firebase सेटअप जरूरी है",
     "hdti": "Firebase सेटअप जरूरी है",
     "pa": "Firebase ਸੈੱਟਅੱਪ ਜ਼ਰੂਰੀ ਹੈ",
-    "ur": "Firebase سیٹ اپ درکار ہے"
+    "ur": "Firebase سیٹ اپ درکار ہے",
+    "mr": "Firebase सेटअप आवश्यक आहे",
+    "kn": "Firebase ಸೆಟಪ್ လ ಅಗತ್ಯವಿದೆ",
+    "ta": "Firebase அமைப்பு தேவை",
+    "te": "Firebase సెటప్ అవసరం",
+    "bn": "Firebase সেটআপ প্রয়োজন"
   },
   "Add your Firebase project config in src/environments/environment.ts to enable live authentication and cloud profile sync.": {
     "mwr": "लाइव लॉगिन अर क्लाउड प्रोफाइल सिंक चालू करर वास्ते src/environments/environment.ts में आपरो Firebase कॉन्फिग जोड़ो।",
@@ -1198,7 +1770,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "लाइव लॉगिन अर क्लाउड प्रोफाइल सिंक चालू करबा वास्ते src/environments/environment.ts में आपरो Firebase कॉन्फिग जोड़ो।",
     "hdti": "लाइव लॉगिन अर क्लाउड प्रोफाइल सिंक चालू करबा वास्ते src/environments/environment.ts में आपरो Firebase कॉन्फिग जोड़ो।",
     "pa": "ਲਾਈਵ ਲੌਗਇਨ ਅਤੇ ਕਲਾਉਡ ਪ੍ਰੋਫਾਈਲ ਸਿੰਕ ਨੂੰ ਸਮਰੱਥ ਕਰਨ ਲਈ src/environments/environment.ts ਵਿੱਚ ਆਪਣਾ Firebase ਕੌਂਫਿਗ ਜੋੜੋ।",
-    "ur": "لائیو لاگ ان اور کلاؤڈ پروفাইল سنک کو فعال کرنے کے لیے src/environments/environment.ts میں اپنا Firebase کنفگ شامل کریں۔"
+    "ur": "لائیو لاگ ان اور کلاؤڈ پروفাইল سنک کو فعال کرنے کے لیے src/environments/environment.ts میں اپنا Firebase کنفگ شامل کریں۔",
+    "mr": "लाइव्ह ऑथेंटिकेशन आणि क्लाउड प्रोफाइल सिंक सक्षम करण्यासाठी src/environments/environment.ts मध्ये तुमचे Firebase प्रोजेक्ट कॉन्फिग जोडा.",
+    "kn": "ಲೈವ್ ದೃಢೀಕರಣ ಮತ್ತು ಕ್ಲೌಡ್ ಪ್ರೊಫೈಲ್ ಸಿಂಕ್ ಸಕ್ರಿಯಗೊಳಿಸಲು src/environments/environment.ts ನಲ್ಲಿ ನಿಮ್ಮ Firebase ಪ್ರಾಜೆಕ್ಟ್ కాన్ఫిగ్ ಸೇರಿಸಿ.",
+    "ta": "நேரலை அங்கீகாரம் மற்றும் மேகக்கணி சுயவிவர ஒத்திசைவை இயக்க src/environments/environment.ts இல் உங்கள் Firebase திட்டமைவைச் சேர்க்கவும்.",
+    "te": "లైవ్ ప్రమాణీకరణ మరియు క్లౌడ్ ప్రొఫైల్ సింక్‌ను ప్రారంభించడానికి src/environments/environment.tsలో మీ Firebase ప్రాజెక్ట్ కాన్ఫిగర్‌ను జోడించండి.",
+    "bn": "লাইভ প্রমাণীকরণ এবং ক্লাউড প্রোফাইল সিঙ্ক সক্ষম করতে src/environments/environment.ts-এ আপনার Firebase প্রজেক্ট কনফিগ যোগ করুন।"
   },
   "Full Name": {
     "mwr": "पूरो नाम",
@@ -1207,7 +1784,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "पूरो नाम",
     "hdti": "पूरो नाम",
     "pa": "पूरा ਨਾਮ",
-    "ur": "पूरा नाम"
+    "ur": "पूरा नाम",
+    "mr": "पूर्ण नाव",
+    "kn": "ಪೂರ್ಣ ಹೆಸರು",
+    "ta": "முழு பெயர்",
+    "te": "పూర్తి పేరు",
+    "bn": "সম্পূর্ণ নাম"
   },
   "Enter your name": {
     "mwr": "आपरो नाम लिखो",
@@ -1216,7 +1798,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "आपरो नाम लिखो",
     "hdti": "थारो नाम लिखो",
     "pa": "ਆਪਣਾ ਨਾਮ ਦਰਜ ਕਰੋ",
-    "ur": "अपना नाम दर्ज करें"
+    "ur": "अपना नाम दर्ज करें",
+    "mr": "तुमचे नाव टाका",
+    "kn": "ನಿಮ್ಮ ಹೆಸರನ್ನು ನಮೂದಿಸಿ",
+    "ta": "உங்கள் பெயரை உள்ளிடவும்",
+    "te": "మీ పేరును నమోదు చేయండి",
+    "bn": "আপনার নাম লিখুন"
   },
   "Email Address": {
     "mwr": "ईमेल पतो",
@@ -1225,7 +1812,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "ईमेल पतो",
     "hdti": "ईमेल पतो",
     "pa": "ਈਮੇਲ ਪਤਾ",
-    "ur": "ای میل ایڈریس"
+    "ur": "ای میل ایڈریس",
+    "mr": "ईमेल पत्ता",
+    "kn": "ಇಮೇಲ್ ವಿಳಾಸ",
+    "ta": "மின்னஞ்சல் முகவரி",
+    "te": "ఈమెయిల్ చిరునామా",
+    "bn": "ইমেল ঠিকানা"
   },
   "farmer@example.com": {
     "mwr": "farmer@example.com",
@@ -1234,7 +1826,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "farmer@example.com",
     "hdti": "farmer@example.com",
     "pa": "farmer@example.com",
-    "ur": "farmer@example.com"
+    "ur": "farmer@example.com",
+    "mr": "farmer@example.com",
+    "kn": "farmer@example.com",
+    "ta": "farmer@example.com",
+    "te": "farmer@example.com",
+    "bn": "farmer@example.com"
   },
   "Password": {
     "mwr": "पासवर्ड",
@@ -1243,7 +1840,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "पासवर्ड",
     "hdti": "पासवर्ड",
     "pa": "ਪਾਸਵਰਡ",
-    "ur": "पासवर्ड"
+    "ur": "पासवर्ड",
+    "mr": "पासवर्ड",
+    "kn": "ಪಾಸ್‌ವರ್ಡ್",
+    "ta": "கடவுச்சொல்",
+    "te": "పాస్‌వర్డ్",
+    "bn": "পাসওয়ার্ড"
   },
   "At least 6 characters": {
     "mwr": "कम से कम 6 अक्षर",
@@ -1252,7 +1854,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "कम से कम 6 अक्षर",
     "hdti": "कम से कम 6 अक्षर",
     "pa": "ਘੱਟੋ-ਘੱਟ 6 ਅੱਖਰ",
-    "ur": "कम से कम 6 अक्षर"
+    "ur": "कम से कम 6 अक्षर",
+    "mr": "कमीत कमी 6 अक्षरे",
+    "kn": "ಕನಿಷ್ಠ 6 ಅಕ್ಷರಗಳು",
+    "ta": "குறைந்தது 6 எழுத்துகள்",
+    "te": "కనీసం 6 అక్షరాలు",
+    "bn": "কমপক্ষে 6 টি অক্ষর"
   },
   "OR": {
     "mwr": "या",
@@ -1261,7 +1868,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "या",
     "hdti": "या",
     "pa": "ਜਾਂ",
-    "ur": "या"
+    "ur": "या",
+    "mr": "किंवा",
+    "kn": "ಅಥವಾ",
+    "ta": "அல்லது",
+    "te": "లేదా",
+    "bn": "অথবা"
   },
   "Already have an account? Sign In": {
     "mwr": "पेलू सू खातो है? लॉगिन करो",
@@ -1270,7 +1882,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "पेलू सू खातो है? लॉगिन करो",
     "hdti": "पेलू सू खातो है? लॉगिन करो",
     "pa": "ਪਹਿਲਾਂ ਹੀ ਖਾਤਾ ਹੈ? ਲੌਗ ਇਨ ਕਰੋ",
-    "ur": "पेलू सू खातो है? लॉगिन करें"
+    "ur": "पेलू सू खातो है? लॉगिन करें",
+    "mr": "आधीच खाते आहे? साइन इन करा",
+    "kn": "ಈಗಾಗಲೇ ಖಾತೆ ಇದೆಯೇ? ಸೈನ್ ಇನ್ ಮಾಡಿ",
+    "ta": "ஏற்கனவே கணக்கு உள்ளதா? உள்நுழையவும்",
+    "te": "ఇప్పటికే ఖాతా ఉందా? సైన్ ఇన్ చేయండి",
+    "bn": "ইতিমধ্যে একটি অ্যাকাউন্ট আছে? সাইন ইন করুন"
   },
   "New here? Create an account": {
     "mwr": "नया हो? खातो बनाओ",
@@ -1279,7 +1896,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "नया हो? खातो बनाओ",
     "hdti": "नया हो? खातो बनाओ",
     "pa": "ਨਵੇਂ ਹੋ? ਖਾਤਾ ਬਣਾਓ",
-    "ur": "नया हो? नया खाता बनाएं"
+    "ur": "नया हो? नया खाता बनाएं",
+    "mr": "नवीन आहात? खाते तयार करा",
+    "kn": "ಹೊಸಬರೇ? ಖಾತೆಯನ್ನು ರಚಿಸಿ",
+    "ta": "புதியவரா? கணக்கை உருவாக்கவும்",
+    "te": "కొత్తవారా? ఖాతాను సృష్టించండి",
+    "bn": "নতুন ব্যবহারকারী? অ্যাকাউন্ট তৈরি করুন"
   },
   "Stop speaking": {
     "mwr": "बोलणो बंद करो",
@@ -1288,7 +1910,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "बोलणो बंद करो",
     "hdti": "बोलणो बंद करो",
     "pa": "ਬੋਲਣਾ ਬੰਦ ਕਰੋ",
-    "ur": "बोलना बंद करें"
+    "ur": "बोलना बंद करें",
+    "mr": "बोलणे थांबवा",
+    "kn": "ಮಾತನಾಡುವುದನ್ನು ನಿಲ್ಲಿಸಿ",
+    "ta": "பேசுவதை நிறுத்து",
+    "te": "మాట్లాడటం ఆపండి",
+    "bn": "কথা বলা বন্ধ করুন"
   },
   "Toggle voice replies": {
     "mwr": "आवाज जवाब चालू/बंद करो",
@@ -1297,7 +1924,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "आवाज जवाब चालू/बंद करो",
     "hdti": "आवाज जवाब चालू/बंद करो",
     "pa": "ਆਵਾਜ਼ ਵਿੱਚ ਜਵਾਬ ਚਾਲੂ/ਬੰਦ ਕਰੋ",
-    "ur": "आवाज़ में जवाब चालू/बंद करें"
+    "ur": "आवाज़ में जवाब चालू/बंद करें",
+    "mr": "व्हॉइस उत्तरे सुरु/बंद करा",
+    "kn": "ಧ್ವನಿ ಉತ್ತರಗಳನ್ನು ಟಾಗಲ್ ಮಾಡಿ",
+    "ta": "குரல் பதில்களை மாற்றவும்",
+    "te": "వాయిస్ ప్రత్యుత్తరాలను మార్చండి",
+    "bn": "ভয়েস উত্তর চালু/বন্ধ করুন"
   },
   "Clear chat": {
     "mwr": "चैट साफ करो",
@@ -1306,7 +1938,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "चैट साफ करो",
     "hdti": "चैट साफ करो",
     "pa": "ਚੈਟ ਸਾਫ਼ ਕਰੋ",
-    "ur": "चैट साफ़ करें"
+    "ur": "चैट साफ़ करें",
+    "mr": "चॅट साफ करा",
+    "kn": "ಚಾಟ್ ಅಳಿಸಿ",
+    "ta": "உரையாடலை அளிக்கவும்",
+    "te": "చాట్ క్లియర్ చేయండి",
+    "bn": "চ্যাট মুছে ফেলুন"
   },
   "Application Stage": {
     "mwr": "अर्ज रो टेम",
@@ -1315,7 +1952,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "अर्ज रो टेम",
     "hdti": "आवेदन की स्थिति",
     "pa": "ਅਰਜ਼ੀ ਦੀ ਸਥਿਤੀ",
-    "ur": "درخواست کی حالت"
+    "ur": "درخواست کی حالت",
+    "mr": "अर्ज टप्पा",
+    "kn": "ಅರ್ಜಿ ಹಂತ",
+    "ta": "விண்ணப்ப நிலை",
+    "te": "దరఖాస్తు దశ",
+    "bn": "আবেদনের পর্যায়"
   },
   "Reference / e-Mitra Receipt No.": {
     "mwr": "संदर्भ / ई-मित्र रसीद नंबर",
@@ -1324,7 +1966,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "संदर्भ / ई-मित्र रसीद नंबर",
     "hdti": "संदर्भ / ई-मित्र रसीद नंबर",
     "pa": "ਹਵਾਲਾ / e-Mitra ਰਸੀਦ ਨੰਬਰ",
-    "ur": "حوالہ / e-Mitra رسید نمبر"
+    "ur": "حوالہ / e-Mitra رسید نمبر",
+    "mr": "संदर्भ / e-Mitra पावती क्र.",
+    "kn": "ಉಲ್ಲೇಖ / e-Mitra ರಶೀದಿ ಸಂಖ್ಯೆ",
+    "ta": "குறிப்பு / e-Mitra ரசீது எண்",
+    "te": "ఫెరెన్స్ / e-Mitra రసీదు నెం.",
+    "bn": "রেফারেন্স / e-Mitra রসিদ নং"
   },
   "e.g. RJ-2026-10492": {
     "mwr": "जैसी RJ-2026-10492",
@@ -1333,7 +1980,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "जैसे RJ-2026-10492",
     "hdti": "जैसे RJ-2026-10492",
     "pa": "ਜਿਵੇਂ RJ-2026-10492",
-    "ur": "جیسے RJ-2026-10492"
+    "ur": "جیسے RJ-2026-10492",
+    "mr": "उदा. RJ-2026-10492",
+    "kn": "ಉದಾ. RJ-2026-10492",
+    "ta": "எ.கா. RJ-2026-10492",
+    "te": "ఉదా. RJ-2026-10492",
+    "bn": "যেমন RJ-2026-10492"
   },
   "Notes": {
     "mwr": "नोट्स",
@@ -1342,7 +1994,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "नोट्स",
     "hdti": "नोट्स",
     "pa": "ਨੋਟਸ",
-    "ur": "نوٹس"
+    "ur": "نوٹس",
+    "mr": "टीчы",
+    "kn": "ಟಿಪ್ಪಣಿಗಳು",
+    "ta": "குறிப்புகள்",
+    "te": "గమనికలు",
+    "bn": "নোট"
   },
   "e.g. Submitted at Bhilwara e-Mitra": {
     "mwr": "जैसी भीलवाड़ा ई-मित्र मा जमा कर",
@@ -1351,7 +2008,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "जैसे भीलवाड़ा ई-मित्र पर जमा किया",
     "hdti": "जैसे भीलवाड़ा ई-मित्र पर जमा किया",
     "pa": "ਜਿਵੇਂ ਭੀਲਵਾੜਾ e-Mitra ਉੱਤੇ ਜਮ੍ਹਾਂ ਕੀਤਾ",
-    "ur": "جیسے بھیلواڑہ e-Mitra پر جمع کیا"
+    "ur": "جیسے بھیلواڑہ e-Mitra پر جمع کیا",
+    "mr": "उदा. भीलवाडा e-Mitra वर जमा केले",
+    "kn": "ಉದಾ. ಭಿಲ್ವಾರಾ e-Mitra ನಲ್ಲಿ ಸಲ್ಲಿಸಲಾಗಿದೆ",
+    "ta": "எ.கா. பில்வாரா e-Mitra-ல் சமர்ப்பிக்கப்பட்டது",
+    "te": "ఉదా. భిల్వారా e-Mitra లో సమర్పించబడింది",
+    "bn": "যেমন ভিলওয়ারা e-Mitra-এ জমা দেওয়া হয়েছে"
   },
   "Official Portal": {
     "mwr": "आधिकारिक पोर्टल",
@@ -1360,7 +2022,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "आधिकारिक पोर्टल",
     "hdti": "आधिकारिक पोर्टल",
     "pa": "ਅਧਿਕਾਰਤ ਪੋਰਟਲ",
-    "ur": "سرکاری پورٹل"
+    "ur": "سرکاری پورٹل",
+    "mr": "अधिकृत पोर्टल",
+    "kn": "ಅಧಿಕೃತ ಪೋರ್ಟಲ್",
+    "ta": "அதிகாரப்பூர்வ தளம்",
+    "te": "అధికారిక పోర్టల్",
+    "bn": "অফিসিয়াল পোর্টাল"
   },
   "Rajasthan e-Mitra & Krishi Vigyan Kendra Locator": {
     "mwr": "राजस्थान ई-मित्र और कृषि विज्ञान केंद्र",
@@ -1378,7 +2045,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "आपणो जिलों चुणो",
     "hdti": "अपना जिला चुनें",
     "pa": "ਆਪਣਾ ਜ਼ਿਲ੍ਹਾ ਚੁਣੋ",
-    "ur": "اپنا ضلع منتخب کریں"
+    "ur": "اپنا ضلع منتخب کریں",
+    "mr": "तुमचा जिल्हा निवडा",
+    "kn": "ನಿಮ್ಮ ಜಿಲ್ಲೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ",
+    "ta": "உங்கள் மாவட்டத்தைத் தேர்ந்தெடுக்கவும்",
+    "te": "మీ జిల్లాను ఎంచుకోండి",
+    "bn": "আপনার জেলা নির্বাচন করুন"
   },
   "District Agriculture Office": {
     "mwr": "जिलों कृषि कार्यालय",
@@ -1387,7 +2059,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "जिलों कृषि कार्यालय",
     "hdti": "जिला कृषि कार्यालय",
     "pa": "ਜ਼ਿਲ੍ਹਾ ਖੇਤੀਬਾੜੀ ਦਫ਼ਤਰ",
-    "ur": "ضلعی زراعت کا دفتر"
+    "ur": "ضلعی زراعت کا دفتر",
+    "mr": "जिल्हा कृषी कार्यालय",
+    "kn": "ಜಿಲ್ಲಾ ಕೃಷಿ ಕಚೇರಿ",
+    "ta": "மாவட்ட வேளாண் அலுவலகம்",
+    "te": "జిల్లా వ్యవసాయ కార్యాలయం",
+    "bn": "জেলা কৃষি অফিস"
   },
   "KVK Directions": {
     "mwr": "कृषि केंद्र लोकेशन",
@@ -1396,7 +2073,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "कृषि केंद्र लोकेशन",
     "hdti": "कृषि केंद्र लोकेशन",
     "pa": "ਕ੍ਰਿਸ਼ੀ ਕੇਂਦਰ ਲੋਕੇਸ਼ਨ",
-    "ur": "کرشی کیندر لوکیشن"
+    "ur": "کرشی کیندر لوکیشن",
+    "mr": "KVK दिशा",
+    "kn": "KVK ಮಾರ್ಗಸೂಚಿಗಳು",
+    "ta": "KVK திசைகள்",
+    "te": "KVK మార్గాలు",
+    "bn": "KVK দিকনির্দেশ"
   },
   "One-Tap Farmer Helplines": {
     "mwr": "सीधो किसान हेल्पलाइन कॉल",
@@ -1405,7 +2087,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "सीधो किसान हेल्पलाइन कॉल",
     "hdti": "सीधा किसान हेल्पलाइन कॉल",
     "pa": "ਸਿੱਧੀ ਕਿਸਾਨ ਹੈਲਪਲਾਈਨ ਕਾਲ",
-    "ur": "براہ راست کسان ہیلپ لائن کال"
+    "ur": "براہ راست کسان ہیلپ لائن کال",
+    "mr": "एक-टॅप शेतकरी हेल्पलाईन",
+    "kn": "ಒನ್-ಟ್ಯಾಪ್ ರೈತ ಸಹಾಯವಾಣಿಗಳು",
+    "ta": "ஒன்-டேப் விவசாயி உதவி எண்கள்",
+    "te": "వన్-టాప్ రైతు హెల్ప్‌లైన్‌లు",
+    "bn": "ওয়ান-ট্যাপ কৃষক হেল্পলাইন"
   },
   "WhatsApp & SMS Bot Integration": {
     "mwr": "WhatsApp और SMS बॉट कनेक्शन",
@@ -1414,7 +2101,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "WhatsApp और SMS बॉट कनेक्शन",
     "hdti": "व्हाट्सएप और एसएमएस बॉट कनेक्शन",
     "pa": "WhatsApp ਅਤੇ SMS ਬੌਟ ਕਨੈਕਸ਼ਨ",
-    "ur": "WhatsApp اور SMS باٹ کنکشن"
+    "ur": "WhatsApp اور SMS باٹ کنکشن",
+    "mr": "WhatsApp आणि SMS बॉट समाकलन",
+    "kn": "WhatsApp ಮತ್ತು SMS ಬಾಟ್ ಏಕೀಕರಣ",
+    "ta": "WhatsApp மற்றும் SMS பாட் ஒருங்கிணைப்பு",
+    "te": "WhatsApp మరియు SMS బాట్ ఇంటిగ్రేషన్",
+    "bn": "WhatsApp এবং SMS বট ইন্টিগ্রেশন"
   },
   "Connect Twilio WhatsApp Sandbox or SMS directly to BharatSahayak so farmers on basic phones can ask questions and send Khatauni photos from WhatsApp.": {
     "mwr": "ट्विलियो WhatsApp सैंडबॉक्स ने भारत सहायक सू जोड़ो ताकी किसान सीधो WhatsApp सू सवाल पूछ सकें अर खतौनी री फोटो भेज सकें।",
@@ -1423,7 +2115,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "ट्विलियो WhatsApp सैंडबॉक्स ने भारत सहायक सू जोड़ो ताकी किसान सीधो WhatsApp सू सवाल पूछ सकें अर खतौनी री फोटो भेज सकें।",
     "hdti": "ट्विलियो WhatsApp सैंडबॉक्स को भारत सहायक से जोड़ें ताकि किसान सीधे WhatsApp से सवाल पूछ सकें और खतौनी की फोटो भेज सकें।",
     "pa": "Twilio WhatsApp ਸੈਂڊਬਾਕਸ ਨੂੰ BharatSahayak ਨਾਲ ਜੋੜੋ ਤਾਂ ਜੋ ਕਿਸਾਨ ਸਿੱधे WhatsApp ਤੋਂ ਸਵਾਲ ਪੁੱਛ ਸਕਣ ਅਤੇ ਖਤੌਨੀ ਦੀ ਫੋਟੋ ਭੇਜ ਸਕਣ।",
-    "ur": "Twilio WhatsApp سینڈ باکس کو BharatSahayak سے جوڑیں تاکہ کسان براہ راست WhatsApp سے سوال پوچھ سکیں اور کھتونی کی تصویر بھیج سکیں۔"
+    "ur": "Twilio WhatsApp سینڈ باکس کو BharatSahayak سے جوڑیں تاکہ کسان براہ راست WhatsApp سے سوال پوچھ سکیں اور کھتونی کی تصویر بھیج سکیں۔",
+    "mr": "साध्या फोनवरील शेतकरी WhatsApp वरून प्रश्न विचारू शकतील आणि खतौनीचे फोटो पाठवू शकतील यासाठी Twilio WhatsApp सँडबॉक्स किंवा SMS थेट BharatSahayak शी कनेक्ट करा.",
+    "kn": "ಮೂಲಭೂತ ಫೋನ್‌ಗಳನ್ನು ಹೊಂದಿರುವ ರೈತರು WhatsApp ನಿಂದ ಪ್ರಶ್ನೆಗಳನ್ನು ಕೇಳಲು ಮತ್ತು ಖತೌನಿ ಫೋಟೋಗಳನ್ನು ಕಳುಹಿಸಲು Twilio WhatsApp ಸ್ಯಾಂಡ್‌ಬಾಕ್ಸ್ ಅಥವಾ SMS ಅನ್ನು ನೇರವಾಗಿ BharatSahayak ಗೆ ಸಂಪರ್ಕಿಸಿ.",
+    "ta": "எளிய தொலைபேசிகளைப் பயன்படுத்தும் விவசாயிகள் WhatsApp மூலம் கேள்விகளைக் கேட்கவும், க்தௌனி புகைப்படங்களை அனுப்பவும் Twilio WhatsApp சாண்ட்பாக்ஸ் அல்லது SMS-ஐ நேரிடையாக BharatSahayak உடன் இணைக்கவும்.",
+    "te": "సాధారణ ఫోన్‌లు ఉన్న రైతులు WhatsApp నుండి ప్రశ్నలు అడగడానికి మరియు ఖతౌని ఫోటోలను పంపడానికి Twilio WhatsApp శాండ్‌బాక్స్ లేదా SMS ని నేరుగా BharatSahayak కి కనెక్ట్ చేయండి.",
+    "bn": "বেসিক ফোনের কৃষকরা যাতে WhatsApp থেকে প্রশ্ন করতে এবং খতাুনির ছবি পাঠাতে পারেন তার জন্য Twilio WhatsApp স্যান্ডবক্স বা SMS সরাসরি BharatSahayak-এর সাথে যুক্ত করুন।"
   },
   "Interested": {
     "mwr": "रुचि है",
@@ -1432,7 +2129,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "रुचि है",
     "hdti": "रुचि है",
     "pa": "ਰੁਚੀ ਹੈ",
-    "ur": "دلچسپی ہے"
+    "ur": "دلچسپی ہے",
+    "mr": "वारसा / रुची आहे",
+    "kn": "ಆಸಕ್ತಿ ಇದೆ",
+    "ta": "ஆர்வம் உள்ளது",
+    "te": "ఆసక్తి ఉంది",
+    "bn": "আগ্রহী"
   },
   "Documents Ready": {
     "mwr": "दस्तावेज़ तैयार",
@@ -1441,7 +2143,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "दस्तावेज़ तैयार",
     "hdti": "दस्तावेज़ तैयार",
     "pa": "ਦਸਤਾਵੇਜ਼ ਤਿਆਰ",
-    "ur": "دستاویزات تیار"
+    "ur": "دستاویزات تیار",
+    "mr": "दस्तऐवज तयार",
+    "kn": "ದಾಖಲೆಗಳು ಸಿದ್ಧ",
+    "ta": "ஆவணங்கள் தயார்",
+    "te": "పత్రాలు సిద్ధంగా ఉన్నాయి",
+    "bn": "নথিপত্র প্রস্তুত"
   },
   "Applied": {
     "mwr": "अर्ज करी",
@@ -1450,7 +2157,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "अर्ज करी",
     "hdti": "आवेदन किया",
     "pa": "ਅਰਜ਼ੀ ਦਿੱਤੀ",
-    "ur": "درخواست دی"
+    "ur": "درخواست دی",
+    "mr": "अर्ज केला",
+    "kn": "ಅರ್ಜಿ ಸಲ್ಲಿಸಲಾಗಿದೆ",
+    "ta": "விண்ணப்பிக்கப்பட்டது",
+    "te": "దరఖాస్తు చేయబడింది",
+    "bn": "আবেদন করা হয়েছে"
   },
   "Approved / Receiving Benefit": {
     "mwr": "स्वीकृत / लाभ मिल रह्यो है",
@@ -1459,7 +2171,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "स्वीकृत / लाभ मिल रह्यो है",
     "hdti": "स्वीकृत / लाभ मिल रहा",
     "pa": "ਮਨਜ਼ੂਰ / ਲਾਭ ਮਿਲ ਰਿਹਾ ਹੈ",
-    "ur": "منظور شدہ / فائدہ مل رہا ہے"
+    "ur": "منظور شدہ / فائدہ مل رہا ہے",
+    "mr": "मान्य / लाभ मिळत आहे",
+    "kn": "ಅನುಮೋದಿಸಲಾಗಿದೆ / ಲಾಭ ಪಡೆಯಲಾಗುತ್ತಿದೆ",
+    "ta": "அனுமதிக்கப்பட்டது / பயன் பெறுகிறது",
+    "te": "ఆమోదించబడింది / లబ్ధి పొందుతున్నారు",
+    "bn": "অনুমোদিত / সুবিধা প্রাপ্ত হচ্ছে"
   },
   "e-Mitra Portal": {
     "mwr": "ई-मित्र पोर्टल",
@@ -1477,7 +2194,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "कॉपी होगी!",
     "hdti": "कॉपी हो गया!",
     "pa": "ਕਾਪੀ ਹੋ ਗਿਆ!",
-    "ur": "کاپی ہو گیا!"
+    "ur": "کاپی ہو گیا!",
+    "mr": "कॉपी केले!",
+    "kn": "ಕಾಪಿ ಮಾಡಲಾಗಿದೆ!",
+    "ta": "நகலெடுக்கப்பட்டது!",
+    "te": "కాపీ చేయబడింది!",
+    "bn": "কপি করা হয়েছে!"
   },
   "Copy URL": {
     "mwr": "लिंक कॉपी करो",
@@ -1486,7 +2208,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "लिंक कॉपी करो",
     "hdti": "लिंक कॉपी करें",
     "pa": "ਲਿੰਕ ਕਾਪੀ ਕਰੋ",
-    "ur": "لنک کاپی کریں"
+    "ur": "لنک کاپی کریں",
+    "mr": "URL कॉपी करा",
+    "kn": "URL ಕಾಪಿ ಮಾಡಿ",
+    "ta": "URL-ஐ நகலெடு",
+    "te": "URL కాపీ చేయి",
+    "bn": "URL কপি করুন"
   },
   "Kharif": {
     "mwr": "खरीफ",
@@ -1495,7 +2222,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "खरीफ",
     "hdti": "खरीफ",
     "pa": "ਸਾਉਣੀ",
-    "ur": "خریف"
+    "ur": "خریف",
+    "mr": "खरीफ",
+    "kn": "ಖರೀಫ್",
+    "ta": "காரீப்",
+    "te": "ఖరీఫ్",
+    "bn": "খরিফ"
   },
   "Rabi": {
     "mwr": "रबी",
@@ -1504,7 +2236,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "रबी",
     "hdti": "रबी",
     "pa": "ਹਾੜੀ",
-    "ur": "ربیع"
+    "ur": "ربیع",
+    "mr": "रबी",
+    "kn": "ರಬಿ",
+    "ta": "ரபி",
+    "te": "రబీ",
+    "bn": "রবি"
   },
   "Year-Round": {
     "mwr": "पूरा साल",
@@ -1513,7 +2250,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "पूरा साल",
     "hdti": "पूरे वर्ष",
     "pa": "ਸਾਲ ਭਰ",
-    "ur": "پورا سال"
+    "ur": "پورا سال",
+    "mr": "वर्षभर",
+    "kn": "ಪೂರ್ತಿ ವರ್ಷ",
+    "ta": "ஆண்டு முழுவதும்",
+    "te": "సంవత్సర పొడవునా",
+    "bn": "সারs বছর"
   },
   "Rajasthan / राजस्थान": {
     "mwr": "राजस्थान / राजस्थान",
@@ -1531,7 +2273,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "कम सूं कम उम्र:",
     "hdti": "न्यूनतम आयु:",
     "pa": "ਘੱਟੋ-ਘੱਟ ਉਮਰ:",
-    "ur": "کم از کم عمر:"
+    "ur": "کم از کم عمر:",
+    "mr": "किमान वय:",
+    "kn": "ಕನಿಷ್ಠ ವಯಸ್ಸು:",
+    "ta": "குறைந்தபட்ச வயது:",
+    "te": "కనీస వయస్సు:",
+    "bn": "সর্বনিম্ন বয়স:"
   },
   "Maximum Age:": {
     "mwr": "ज्यादा सूं ज्यादा उम्र:",
@@ -1540,7 +2287,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "ज्यादा सूं ज्यादा उम्र:",
     "hdti": "अधिकतम आयु:",
     "pa": "ਵੱਧ ਤੋਂ ਵੱਧ ਉਮਰ:",
-    "ur": "زیادہ سے زیادہ عمر:"
+    "ur": "زیادہ سے زیادہ عمر:",
+    "mr": "कमाल वय:",
+    "kn": "ಗರಿಷ್ಠ ವಯಸ್ಸು:",
+    "ta": "அதிகபட்ச வயது:",
+    "te": "గరిష్ట వయస్సు:",
+    "bn": "সর্বোচ্চ বয়স:"
   },
   "Max Annual Income:": {
     "mwr": "ज्यादा सूं ज्यादा साल भर की आय:",
@@ -1549,7 +2301,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "ज्यादा सूं ज्यादा साल भर की आय:",
     "hdti": "अधिकतम वार्षिक आय:",
     "pa": "ਵੱਧ ਤੋਂ ਵੱਧ ਸਾਲਾਨਾ ਆਮਦਨ:",
-    "ur": "زیادہ سے زیادہ سالانہ آمدنی:"
+    "ur": "زیادہ سے زیادہ سالانہ آمدنی:",
+    "mr": "कमाल वार्षिक उत्पन्न:",
+    "kn": "ಗರಿಷ್ಠ ವಾರ್ಷಿಕ ಆದಾಯ:",
+    "ta": "அதிகபட்ச ஆண்டு வருமானம்:",
+    "te": "గరిష్ట వార్షిక ఆదాయం:",
+    "bn": "সর্বোচ্চ বার্ষিক আয়:"
   },
   "Categories:": {
     "mwr": "श्रेणियां:",
@@ -1558,7 +2315,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "श्रेणियां:",
     "hdti": "श्रेणियां:",
     "pa": "ਸ਼੍ਰੇਣੀਆਂ:",
-    "ur": "زمرہ جات:"
+    "ur": "زمرہ جات:",
+    "mr": "श्रेणी:",
+    "kn": "ವರ್ಗಗಳು:",
+    "ta": "வகைகள்:",
+    "te": "వర్గాలు:",
+    "bn": "বিভাগসমূহ:"
   },
   "For:": {
     "mwr": "वास्ते:",
@@ -1567,7 +2329,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "वास्ते:",
     "hdti": "के लिए:",
     "pa": "ਲਈ:",
-    "ur": "کے لیے:"
+    "ur": "کے لیے:",
+    "mr": "साठी:",
+    "kn": "ಇದಕ್ಕಾಗಿ:",
+    "ta": "இதற்காக:",
+    "te": "దీని కోసం:",
+    "bn": "এর জন্য:"
   },
   "years": {
     "mwr": "साल",
@@ -1576,7 +2343,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "साल",
     "hdti": "वर्ष",
     "pa": "ਸਾਲ",
-    "ur": "سال"
+    "ur": "سال",
+    "mr": "वर्ष",
+    "kn": "ವರ್ಷಗಳು",
+    "ta": "ஆண்டுகள்",
+    "te": "సంవత్సరాలు",
+    "bn": "বছর"
   },
   "You meet all eligibility criteria!": {
     "mwr": "आप सारा पात्रता मानदंड पूरा करो हो!",
@@ -1621,7 +2393,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "किस्त री स्थिति, ई-केवाईसी, जमीन सत्यापन अर बैंक लिंकिंग मदद",
     "hdti": "किस्त स्थिति, ई-केवाईसी, भूमि सत्यापन और बैंक लिंकिंग सहायता",
     "pa": "ਕਿસ્ત ਸਥਿਤੀ, e-KYC, ਜ਼ਮੀਨ ਤਸਦੀਕ ਅਤੇ ਬੈਂਕ ਲਿੰਕਿੰਗ ਸਹਾਇਤਾ",
-    "ur": "قسط کی حالت, e-KYC, زمین کی تصدیق اور بینک لنک کرنے میں مدد"
+    "ur": "قسط کی حالت, e-KYC, زمین کی تصدیق اور بینک لنک کرنے میں مدد",
+    "mr": "हप्ता स्थिती, e-KYC, जमीन सीडिंग आणि आधार बँक लिंकिंग समर्थन",
+    "kn": "ಕಂತು ಸ್ಥಿತಿ, e-KYC, ಭೂಮಿ ಸೀಡಿಂಗ್ ಮತ್ತು ಆಧಾರ್ ಬ್ಯಾಂಕ್ ಲಿಂಕ್ ಬೆಂಬಲ",
+    "ta": "தவணை நிலை, e-KYC, நில விதைப்பு மற்றும் ஆதார் வங்கி இணைப்பு ஆதரவு",
+    "te": "వవణస్థితి, e-KYC, భూమి సీడింగ్ మరియు ఆధార్ బ్యాంక్ లింకింగ్ మద్దతు",
+    "bn": "কিস্তির স্থিতি, e-KYC, জমি সিডিং এবং আধার ব্যাঙ্ক লিঙ্ক সহায়তা"
   },
   "e.g. 2.5": {
     "mwr": "जैसी 2.5",
@@ -1630,7 +2407,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "जैसी 2.5",
     "hdti": "जैसी 2.5",
     "pa": "ਜਿਵੇਂ 2.5",
-    "ur": "مثلاً 2.5"
+    "ur": "مثلاً 2.5",
+    "mr": "उदा. 2.5",
+    "kn": "ಉದಾ. 2.5",
+    "ta": "எ.கா. 2.5",
+    "te": "ఉదా. 2.5",
+    "bn": "যেমন 2.5"
   },
   "Documents Available": {
     "mwr": "उपलब्ध कागजात",
@@ -1639,7 +2421,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "उपलब्ध दस्तावेज",
     "hdti": "उपलब्ध दस्तावेज",
     "pa": "ਉਪਲਬਧ ਦਸਤਾਵੇਜ਼",
-    "ur": "دستیاب دستاویزات"
+    "ur": "دستیاب دستاویزات",
+    "mr": "उपलब्ध कागदपत्रे",
+    "kn": "ಲಭ್ಯವಿರುವ ದಾಖಲೆಗಳು",
+    "ta": "கைவசம் உள்ள ஆவணங்கள்",
+    "te": "అందుబాటులో ఉన్న పత్రాలు",
+    "bn": "উপলব্ধ কাগজপত্র"
   },
   "Aadhaar Card": {
     "mwr": "आधार कार्ड",
@@ -1648,7 +2435,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "आधार कार्ड",
     "hdti": "आधार कार्ड",
     "pa": "ਆਧਾਰ ਕਾਰਡ",
-    "ur": "آدھار کارڈ"
+    "ur": "آدھار کارڈ",
+    "mr": "आधार कार्ड",
+    "kn": "ಆಧಾರ್ ಕಾರ್ಡ್",
+    "ta": "ஆதார் கார்டு",
+    "te": "ఆధార్ కార్డ్",
+    "bn": "আধার কার্ড"
   },
   "Bank Account": {
     "mwr": "बैंक खातो",
@@ -1657,7 +2449,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "बैंक खातो",
     "hdti": "बैंक खाता",
     "pa": "ਬੈਂਕ ਖਾਤਾ",
-    "ur": "بینک اکاؤنٹ"
+    "ur": "بینک اکاؤنٹ",
+    "mr": "बँक खाते",
+    "kn": "ಬ್ಯಾಂಕ್ ಖಾತೆ",
+    "ta": "வங்கி கணக்கு",
+    "te": "బ్యాంక్ ఖాతా",
+    "bn": "ব্যাংক অ্যাকাউন্ট"
   },
   "Kisan Credit Card": {
     "mwr": "किसान क्रेडिट कार्ड",
@@ -1666,7 +2463,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "किसान क्रेडिट कार्ड",
     "hdti": "किसान क्रेडिट कार्ड",
     "pa": "ਕਿਸਾਨ ਕ੍ਰੈਡਿਟ ਕਾਰਡ",
-    "ur": "کسان کریڈٹ کارڈ"
+    "ur": "کسان کریڈٹ کارڈ",
+    "mr": "KCC (किसान क्रेडिट कार्ड)",
+    "kn": "KCC (ಕಿಸಾನ್ ಕ್ರೆಡಿಟ್ ಕಾರ್ಡ್)",
+    "ta": "KCC (கிசான் கிரெடிட் கார்டு)",
+    "te": "KCC (కిసాన్ క్రెడిట్ కార్డ్)",
+    "bn": "KCC (কিসান ক্রেডিট কার্ড)"
   },
   "Crops Grown (comma-separated)": {
     "mwr": "उगाई जाने वाली फसलें (कॉमा सू अलग)",
@@ -1675,7 +2477,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "उगाई जाने वाली फसलां (कोमा सू अलग)",
     "hdti": "उगाई जाने वाली फसलें (कोमा से अलग)",
     "pa": "ਉਗਾਈਆਂ ਜਾਣ ਵਾਲੀਆਂ ਫ਼ਸਲਾਂ (ਕੌਮੇ ਨਾਲ ਵੱਖ ਕੀਤੀਆਂ)",
-    "ur": "فصلیں جو اگائی جاتی ہیں (کوما سے الگ)"
+    "ur": "فصلیں جو اگائی جاتی ہیں (کوما سے الگ)",
+    "mr": "पिकवली जाणारी पिके (स्वल्पविरामाने वेगळी करा)",
+    "kn": "ಬೆಳೆಯುವ ಬೆಳೆಗಳು (ಕಾಮಾದಿಂದ ಬೇರ್ಪಡಿಸಿ)",
+    "ta": "வளர்க்கப்படும் பயிர்கள் (காற்புள்ளியால் பிரிக்கவும்)",
+    "te": "పండించే పంటలు (కామాతో వేరు చేయండి)",
+    "bn": "উৎপাদিত ফসল (কমা দিয়ে আলাদা করুন)"
   },
   "e.g. Wheat, Mustard, Bajra": {
     "mwr": "जैसी गेहूं, सरसों, बाजरा",
@@ -1684,7 +2491,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "जैसी गेहूं, राई, बाजरो",
     "hdti": "जैसे गेहूं, सरसों, बाजरा",
     "pa": "ਜਿਵੇਂ ਕਣਕ, ਸਰ੍ਹੋਂ, ਬਾਜਰਾ",
-    "ur": "مثلاً گندم، سرسوں، باجرا"
+    "ur": "مثلاً گندم، سرسوں، باجرا",
+    "mr": "उदा. गहू, मोहरी, बाजरी",
+    "kn": "ಉದಾ. ಗೋಧಿ, ಸಾಸಿವೆ, ಸಜ್ಜೆ",
+    "ta": "எ.கா. கோதுமை, கடுகு, கம்பு",
+    "te": "ఉదా. గోధుమలు, ఆవాలు, సజ్జలు",
+    "bn": "যেমন গম, সরিষা, বাজরা"
   },
   "Previous": {
     "mwr": "पिछलो",
@@ -1693,7 +2505,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "पिछलो",
     "hdti": "पिछला",
     "pa": "ਪਿਛਲਾ",
-    "ur": "پچھلا"
+    "ur": "پچھلا",
+    "mr": "मागे",
+    "kn": "ಹಿಂದಿನ",
+    "ta": "முந்தைய",
+    "te": "మునుపటి",
+    "bn": "আগের"
   },
   "Next": {
     "mwr": "اگलो",
@@ -1702,7 +2519,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "अगलो",
     "hdti": "अगला",
     "pa": "ਅਗਲਾ",
-    "ur": "اگلا"
+    "ur": "اگلا",
+    "mr": "पुढे",
+    "kn": "ಮುಂದಿನ",
+    "ta": "அடுத்த",
+    "te": "తరువాత",
+    "bn": "পরবর্তী"
   },
   "You are eligible for": {
     "mwr": "आप पात्र हो",
@@ -1711,7 +2533,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "आप पात्र हो",
     "hdti": "आप पात्र हैं",
     "pa": "ਤੁਸੀਂ ਯੋਗ ਹੋ",
-    "ur": "آپ اہل ہیں"
+    "ur": "آپ اہل ہیں",
+    "mr": "तुम्ही पात्र आहात",
+    "kn": "ನೀವು ಅರ್ಹರಾಗಿದ್ದೀರಿ",
+    "ta": "நீங்கள் தகுதியானவர்",
+    "te": "మీరు అర్హులు",
+    "bn": "আপনি যোগ্য"
   },
   "out of": {
     "mwr": "में सू",
@@ -1720,7 +2547,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "में सू",
     "hdti": "में से",
     "pa": "ਵਿੱਚੋਂ",
-    "ur": "میں سے"
+    "ur": "میں سے",
+    "mr": "पैकी",
+    "kn": "ಪೈಕಿ",
+    "ta": "இல்",
+    "te": "లో",
+    "bn": "এর মধ্যে"
   },
   "schemes": {
     "mwr": "योजनाएं",
@@ -1729,7 +2561,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "योजनावां",
     "hdti": "योजनाओं",
     "pa": "ਸਕੀਮਾਂ",
-    "ur": "سکیمیں"
+    "ur": "سکیمیں",
+    "mr": "योजना",
+    "kn": "ಯೋಜನೆಗಳು",
+    "ta": "திட்டங்கள்",
+    "te": "పథకాలు",
+    "bn": "প্রকল্প"
   },
   "Eligible ✓": {
     "mwr": "पात्र ✓",
@@ -1738,7 +2575,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "पात्र ✓",
     "hdti": "पात्र ✓",
     "pa": "ਯੋਗ ✓",
-    "ur": "اہل ✓"
+    "ur": "اہل ✓",
+    "mr": "पात्र ✓",
+    "kn": "ಅರ್ಹరు ✓",
+    "ta": "தகுதியுடையவர் ✓",
+    "te": "అర్హత ఉంది ✓",
+    "bn": "যোগ্য ✓"
   },
   "Not Eligible ✗": {
     "mwr": "अपात्र ✗",
@@ -1747,7 +2589,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "अपात्र ✗",
     "hdti": "अपात्र ✗",
     "pa": "ਯੋਗ ਨਹੀਂ ✗",
-    "ur": "نااہل ✗"
+    "ur": "نااہل ✗",
+    "mr": "अपात्र ✗",
+    "kn": "ಅರ್ಹರಲ್ಲ ✗",
+    "ta": "தகுதியற்றவர் ✗",
+    "te": "అర్హత లేదు ✗",
+    "bn": "যোগ্য নন ✗"
   },
   "Apply Now": {
     "mwr": "अब आवेदन करो",
@@ -1756,7 +2603,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "अब आवेदन करो",
     "hdti": "अभी आवेदन करें",
     "pa": "ਹੁਣੇ ਅਪলাই ਕਰੋ",
-    "ur": "ابھی درخواست دیں"
+    "ur": "ابھی درخواست دیں",
+    "mr": "आत्ताच अर्ज करा",
+    "kn": "ಈಗಲೇ ಅರ್ಜಿ ಸಲ್ಲಿಸಿ",
+    "ta": "இப்போதே விண்ணப்பியுங்கள்",
+    "te": "ఇప్పుడే దరఖాస్తు చేయండి",
+    "bn": "এখনই আবেদন করুন"
   },
   "Start Over": {
     "mwr": "फ्यूं सु शुरू करो",
@@ -1765,7 +2617,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "फ्यूं सु शुरू करो",
     "hdti": "फिर से शुरू करें",
     "pa": "ਦੁਬਾਰਾ ਸ਼ुरू करो",
-    "ur": "دوبارہ شروع کریں"
+    "ur": "دوبارہ شروع کریں",
+    "mr": "पुन्हा सुरू करा",
+    "kn": "ಮತ್ತೆ ಪ್ರಾರಂಭಿಸಿ",
+    "ta": "மீண்டும் தொடங்கு",
+    "te": "మళ్లీ ప్రారంభించండి",
+    "bn": "পুনরায় শুরু করুন"
   },
   "Instantly check if you qualify for each scheme based on your profile.": {
     "mwr": "अपनी प्रोफाइल रा आधार पर तुरंत जांच करो के आप हर योजना खातिर पात्र हो या कोनी।",
@@ -1774,7 +2631,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "अपनी प्रोफाइल रा आधार पर तुरंत जांच करो के आप हर योजना खातिर पात्र हो या कोनी।",
     "hdti": "अपनी प्रोफाइल के आधार पर तुरंत जांच करें कि आप प्रत्येक योजना के लिए पात्र हैं या नहीं।",
     "pa": "ਆਪਣੀ ਪ੍ਰੋਫਾਈਲ ਦੇ ਆਧਾਰ 'ਤੇ ਤੁਰੰਤ ਜਾਂਚ ਕਰੋ ਕਿ ਤੁਸੀਂ ਹਰ ਸਕੀਮ ਲਈ ਯੋਗ ਹੋ ਜਾਂ ਨਹੀਂ।",
-    "ur": "اپنی پروفائل کی بنیاد پر فوری طور پر چیک کریں کہ آپ ہر اسکیم کے لیے اہل ہیں یا نہیں۔"
+    "ur": "اپنی پروفائل کی بنیاد پر فوری طور پر چیک کریں کہ آپ ہر اسکیم کے لیے اہل ہیں یا نہیں۔",
+    "mr": "तुमच्या प्रोफाईलनुसार प्रत्येक योजनेसाठी तुम्ही पात्र आहात की नाही ते त्वरित तपासा.",
+    "kn": "ನಿಮ್ಮ ಪ್ರೊಫೈಲ್ ಆಧರಿಸಿ ನೀವು ಪ್ರತಿ ಯೋಜನೆಗೆ ಅರ್ಹರೇ ಎಂದು ತಕ್ಷಣ ಪರಿಶೀಲಿಸಿ.",
+    "ta": "உங்கள் சுயவிவரத்தின் அடிப்படையில் ஒவ்வொரு திட்டத்திற்கும் நீங்கள் தகுதியானவரா என உடனடியாக சரிபார்க்கவும்.",
+    "te": "మీ ప్రొఫైల్ ఆధారంగా ప్రతి పథకానికి మీకు అర్హత ఉందో లేదో వెంటనే తనిఖీ చేయండి.",
+    "bn": "আপনার প্রোফাইলের উপর ভিত্তি করে প্রতিটি প্রকল্পের যোগ্য কিনা তা তাৎক্ষণিকভাবে যাচাই করুন।"
   },
   "Know exactly what documents you need before visiting any office.": {
     "mwr": "कोई दफ्तर जावा सू पैली जाण लो के म्हाने काई कागजात चाइजे।",
@@ -1783,7 +2645,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "कोई दफ्तर जावा सू पैली जाण लो के म्हाने काई दस्तावेज चाइजे।",
     "hdti": "किसी भी कार्यालय जाने से पहले जान लें कि आपको कौन से दस्तावेजों की आवश्यकता है।",
     "pa": "ਕਿਸੇ ਵੀ ਦਫ਼ਤਰ ਜਾਣ ਤੋਂ ਪਹਿਲਾਂ ਜਾਣ ਲਓ ਕਿ ਤੁਹਾਨੂੰ ਕਿਹੜੇ ਦਸਤਾਵੇਜ਼ ਚਾਹੀਦੇ ਹਨ।",
-    "ur": "کسی بھی دفتر جانے سے پہلے جان لیں کہ آپ کو کن دستاویزات کی ضرورت ہے۔"
+    "ur": "کسی بھی دفتر جانے سے پہلے جان لیں کہ آپ کو کن دستاویزات کی ضرورت ہے۔",
+    "mr": "कोणत्याही कार्यालयाला भेट देण्यापूर्वी कोणती कागदपत्रे हवी आहेत ते नक्की जाणून घ्या.",
+    "kn": "ಯಾವುದೇ ಕಚೇರಿಗೆ ಭೇಟಿ ನೀಡುವ ಮೊದಲು ಯಾವ ದಾಖಲೆಗಳು ಬೇಕು ಎಂದು ನಿಖರವಾಗಿ ತಿಳಿದುಕೊಳ್ಳಿ.",
+    "ta": "எந்த அலுவலகத்திற்கும் செல்லும் முன் தேவையான ஆவணங்களை தெளிவாகத் தெரிந்து கொள்ளுங்கள்.",
+    "te": "ఏ ప్రభుత్వ కార్యాలయానికి వెళ్లేముందైనా మీకు ఏ పత్రాలు కావాలో ఖచ్చితంగా తెలుసుకోండి.",
+    "bn": "যেকোনো অফিসে যাওয়ার আগে আপনার কী কী কাগজপত্র প্রয়োজন তা ঠিকভাবে জেনে নিন।"
   },
   "Tell Us About Yourself": {
     "mwr": "आपां रा बारे में बताओ",
@@ -1792,7 +2659,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "आपां रा बारे में बताओ",
     "hdti": "अपने बारे में बताएं",
     "pa": "ਆਪਣੀ ਜਾਣਕਾਰੀ ਦਿਓ",
-    "ur": "اپنے بارے میں بتائیں"
+    "ur": "اپنے بارے میں بتائیں",
+    "mr": "तुमच्याबद्दल माहिती द्या",
+    "kn": "ನಿಮ್ಮ ಬಗ್ಗೆ ನಮಗೆ ತಿಳಿಸಿ",
+    "ta": "உங்களைப் பற்றி சொல்லுங்கள்",
+    "te": "మీ గురించి చెప్పండి",
+    "bn": "আপনার সম্পর্কে বলুন"
   },
   "Share basic details like age, occupation, and land holding.": {
     "mwr": "उम्र, धंधो और जमीन री बुनियादी जानकारी शेयर करो।",
@@ -1801,7 +2673,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "उम्र, धंधो और जमीन री बुनियादी जानकारी शेयर करो।",
     "hdti": "आयु, व्यवसाय और भूमि जैसी बुनियादी जानकारी साझा करें।",
     "pa": "ਉਮਰ, ਕਿੱਤੇ ਅਤੇ ਜ਼ਮੀਨ ਵਰਗੀ ਮੁਢਲੀ ਜਾਣਕਾਰੀ ਸਾਂਝੀ ਕਰੋ।",
-    "ur": "عمر، پیشہ اور زمین جیسی بنیادی معلومات فراہم کریں۔"
+    "ur": "عمر، پیشہ اور زمین جیسی بنیادی معلومات فراہم کریں۔",
+    "mr": "वय, व्यवसाय आणि जमीन यासारखी मूलभूत माहिती द्या.",
+    "kn": "ವಯಸ್ಸು, ವೃತ್ತಿ ಮತ್ತು ಭೂಮಿ ಹೊಂದಿರುವಿಕೆಯಂತಹ ಮೂಲಭೂತ ವಿವರಗಳನ್ನು ಹಂಚಿಕೊಳ್ಳಿ.",
+    "ta": "வயது, தொழில் மற்றும் நில அளவு போன்ற அடிப்படை விவரங்களைப் பகிரவும்.",
+    "te": "వయస్సు, వృత్తి మరియు భూమి విస్తీర్ణం వంటి ప్రాథమిక వివరాలను తెలియజేయండి.",
+    "bn": "বয়স, পেশা এবং জমির পরিমাণের মতো মৌলিক তথ্য দিন।"
   },
   "Get Matched With Schemes": {
     "mwr": "योजनाओं सू मिलान करो",
@@ -1810,7 +2687,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "योजनावां सू मिलान करो",
     "hdti": "योजनाओं से मिलान करें",
     "pa": "ਸਕੀਮਾਂ ਨਾਲ ਮੇل ਕਰੋ",
-    "ur": "سکیموں سے میچ کریں"
+    "ur": "سکیموں سے میچ کریں",
+    "mr": "योग्य योजना मिळवा",
+    "kn": "ಸೂಕ್ತ ಯೋಜನೆಗಳನ್ನು ಪಡೆಯಿರಿ",
+    "ta": "பொருத்தமான திட்டங்களைப் பெறுங்கள்",
+    "te": "సరిపోయే పథకాలను పొందండి",
+    "bn": "উপযুক্ত প্রকল্প খুঁজুন"
   },
   "We match your profile with eligible government schemes.": {
     "mwr": "असां थारी प्रोफाइल ने पात्र सरकारी योजनाओ सू मिलावां हां।",
@@ -1819,7 +2701,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "असां थारी प्रोफाइल ने पात्र सरकारी योजनावां सू मिलावां हां।",
     "hdti": "हम आपकी प्रोफाइल का पात्र सरकारी योजनाओं से मिलान करते हैं।",
     "pa": "ਅਸੀਂ ਤੁਹਾਡੀ ਪ੍ਰੋਫਾਈਲ ਨੂੰ ਯੋਗ ਸਰਕਾਰੀ ਸਕੀਮਾਂ ਨਾਲ ਮਿਲਾਉਂਦੇ ਹਾਂ।",
-    "ur": "ہم آپ کی پروفائل کو اہل سرکاری اسکیموں سے ملاتے ہیں۔"
+    "ur": "ہم آپ کی پروفائل کو اہل سرکاری اسکیموں سے ملاتے ہیں۔",
+    "mr": "आम्ही तुमची माहिती तपासून पात्र सरकारी योजना शोधतो.",
+    "kn": "ನಾವು ನಿಮ್ಮ ಪ್ರೊಫೈಲ್ ಅನ್ನು ಅರ್ಹ ಸರ್ಕಾರಿ ಯೋಜನೆಗಳೊಂದಿಗೆ ಹೋಲಿಸಿ ತೋರಿಸುತ್ತೇವೆ.",
+    "ta": "உங்கள் தகவலுக்குப் பொருத்தமான அரசு நலத்திட்டங்களை நாங்கள் கண்டறிகிறோம்.",
+    "te": "మేము మీ ప్రొఫైల్‌ను అర్హత ఉన్న ప్రభుత్వ పథకాలతో సరిపోలుస్తాము.",
+    "bn": "আমরা আপনার প্রোফাইলের সাথে উপযুক্ত সরকারি প্রকল্পগুলি মেলাই।"
   },
   "Apply With Confidence": {
     "mwr": "भरोसे सू आवेदन करो",
@@ -1828,7 +2715,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "भरोसे सू आवेदन करो",
     "hdti": "आत्मविश्वास से आवेदन करें",
     "pa": "ਭਰوسੇ ਨਾਲ ਅਪਲਾਈ ਕਰੋ",
-    "ur": "اعتماد کے ساتھ درخواست دیں"
+    "ur": "اعتماد کے ساتھ درخواست دیں",
+    "mr": "आत्मविश्वासाने अर्ज करा",
+    "kn": "ಆತ್ಮವಿಶ್ವಾಸದಿಂದ ಅರ್ಜಿ ಸಲ್ಲಿಸಿ",
+    "ta": "நம்பிக்கையுடன் விண்ணப்பியுங்கள்",
+    "te": "నమ్మకంతో దరఖాస్తు చేయండి",
+    "bn": "আত্মবিশ্বাসের সাথে আবেদন করুন"
   },
   "Get document checklists, official links, and step-by-step guidance.": {
     "mwr": "कागजात री सूची, आधिकारिक लिंक और चरण-दर-चरण मार्गदर्शन पावड़ो।",
@@ -1837,7 +2729,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "दस्तावेजां री सूची, आधिकारिक लिंक और चरण-दर-चरण मार्गदर्शन पावड़ो।",
     "hdti": "दस्तावेज सूची, आधिकारिक लिंक और चरण-दर-चरण मार्गदर्शन प्राप्त करें।",
     "pa": "ਦસ્તાਵੇਜ਼ ਸੂਚੀ, ਅਧਿਕਾਰਤ ਲਿੰਕ ਅਤੇ ਕਦਮ-ਦਰ-ਕਦਮ ਸੇਧ ਪ੍ਰਾਪਤ ਕਰੋ।",
-    "ur": "دستاویز کی فہرست، سرکاری لنکس اور مرحلہ وار رہنمائی حاصل کریں۔"
+    "ur": "دستاویز کی فہرست، سرکاری لنکس اور مرحلہ وار رہنمائی حاصل کریں۔",
+    "mr": "दस्तऐवज सूची, अधिकृत लिंक आणि टप्प्याटप्प्याने मार्गदर्शन मिळवा.",
+    "kn": "ದಾಖಲೆಗಳ ಪಟ್ಟಿ, ಅಧಿಕೃತ ಲಿಂಕ್‌ಗಳು ಮತ್ತು ಹಂತ-ಹಂತದ ಮಾರ್ಗದರ್ಶನ ಪಡೆಯಿರಿ.",
+    "ta": "ஆவணப் பட்டியல், அதிகாரப்பூர்வ இணைப்புகள் மற்றும் படிப்படியான வழிகாட்டுதலைப் பெறுங்கள்.",
+    "te": "పత్రాల జాబితా, అధికారిక లింకులు మరియు దశల వారీ మార్గదర్శకత్వం పొందండి.",
+    "bn": "ডকুমেন্ট তালিকা, অফিসিয়াল লিঙ্ক এবং ধাপে ধাপে নির্দেশিকা পান।"
   },
   "Disclaimer: This is an informational tool. Always verify with official government sources before applying.": {
     "mwr": "डिस्क्लेमर: यो एक जानकारी देवण वाळो टूल है। आवेदन करणा सू पैली हमेशा आधिकारिक सरकारी स्रोतां सू जांच करो।",
@@ -1846,7 +2743,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "डिस्क्लेमर: यो एक जानकारी देवण वाळो टूल है। आवेदन करणा सू पैली हमेशा आधिकारिक सरकारी स्रोतां सू जांच करो।",
     "hdti": "अस्वीकरण: यह एक सूचनात्मक टूल है। आवेदन करने से पहले हमेशा आधिकारिक सरकारी स्रोतों से सत्यापित करें।",
     "pa": "ਬੇਦਾਅਵਾ: ਇਹ ਇੱਕ ਜਾਣਕਾਰੀ ਭਰਪੂਰ ਟੂਲ ਹੈ। ਅਪਲਾਈ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਹਮੇਸ਼ਾ ਸਰਕਾਰੀ ਸਰੋਤਾਂ ਤੋਂ ਤਸਦੀਕ ਕਰੋ।",
-    "ur": "دستبرداری: یہ ایک معلوماتی ٹول ہے۔ درخواست دینے سے پہلے ہمیشہ سرکاری ذرائع سے تصدیق کریں۔"
+    "ur": "دستبرداری: یہ ایک معلوماتی ٹول ہے۔ درخواست دینے سے پہلے ہمیشہ سرکاری ذرائع سے تصدیق کریں۔",
+    "mr": "अस्वीकरण: हे एक माहितीपर साधन आहे. अर्ज करण्यापूर्वी नेहमी अधिकृत सरकारी स्रोतांकडून पडताळणी करा.",
+    "kn": "ಹಕ್ಕುತ್ಯಾಗ: ಇದು ಮಾಹಿತಿ ನೀಡುವ ಸಾಧನವಾಗಿದೆ. ಅರ್ಜಿ ಸಲ್ಲಿಸುವ ಮೊದಲು ಯಾವಾಗಲೂ ಅಧಿಕೃತ ಸರ್ಕಾರಿ ಮೂಲಗಳೊಂದಿಗೆ ಪರಿಶೀಲಿಸಿ.",
+    "ta": "பொறுப்புத் துறப்பு: இது ஒரு தகவல் கருவி. விண்ணப்பிக்கும் முன் எப்போதும் அதிகாரப்பூர்வ அரசு ஆதாரங்களுடன் சரிபார்க்கவும்.",
+    "te": "నిరాకరణ: ఇది సమాచార సాధనం మాత్రమే. దరఖాస్తు చేసే ముందు ఎల్లప్పుడూ అధికారిక ప్రభుత్వ వనరులతో సరిచూసుకోండి.",
+    "bn": "দাবিত্যাগ: এটি একটি তথ্যমূলক টুল। আবেদন করার আগে সর্বদা অফিসিয়াল সরকারি সূত্রের সাথে যাচাই করুন।"
   },
   "Step-by-step guide to apply for any scheme": {
     "mwr": "कोई भी योजना खातिर आवेदन करणा री चरण-दर-चरण मार्गदर्शिका",
@@ -1855,7 +2757,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "कोई भी योजना खातिर आवेदन करणा री चरण-दर-चरण मार्गदर्शिका",
     "hdti": "किसी भी योजना के लिए आवेदन करने की चरण-दर-चरण मार्गदर्शिका",
     "pa": "ਕਿਸੇ ਵੀ ਸਕੀਮ ਲਈ ਅਪਲਾਈ ਕਰਨ ਲਈ ਕਦਮ-ਦਰ-ਕਦਮ ਗਾਈਡ",
-    "ur": "کسی بھی اسکیم کے لیے درخواست دینے کا مرحلہ وار طریقہ"
+    "ur": "کسی بھی اسکیم کے لیے درخواست دینے کا مرحلہ وار طریقہ",
+    "mr": "कोणत्याही योजनेसाठी अर्ज करण्याची टप्प्याटप्प्याने मार्गदर्शिका",
+    "kn": "ಯಾವುದೇ ಯೋಜನೆಗೆ ಅರ್ಜಿ ಸಲ್ಲಿಸಲು ಹಂತ-ಹಂತದ ಮಾರ್ಗದರ್ಶಿ",
+    "ta": "எந்தவொரு திட்டத்திற்கும் விண்ணப்பிப்பதற்கான படிப்படியான வழிகாட்டி",
+    "te": "ఏ పథకానికైనా దరఖాస్తు చేయడానికి దశల వారీ మార్గదర్శి",
+    "bn": "যেকোনো প্রকল্পের জন্য আবেদন করার ধাপে ধাপে নির্দেশিকা"
   },
   "-- Select a Scheme --": {
     "mwr": "-- एक योजना चुणो --",
@@ -1864,7 +2771,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "-- एक योजना चुणो --",
     "hdti": "-- एक योजना चुनें --",
     "pa": "-- ਇੱਕ ਸਕੀਮ ਚੁਣੋ --",
-    "ur": "-- ایک اسکیم منتخب کریں --"
+    "ur": "-- ایک اسکیم منتخب کریں --",
+    "mr": "-- योजना निवडा --",
+    "kn": "-- ಯೋಜನೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ --",
+    "ta": "-- ஒரு திட்டத்தைத் தேர்ந்தெடுக்கவும் --",
+    "te": "-- ఒక పథకాన్ని ఎంచుకోండి --",
+    "bn": "-- একটি প্রকল্প নির্বাচন করুন --"
   },
   "Gather Documents": {
     "mwr": "कागजात इकट्ठा करो",
@@ -1873,7 +2785,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "दस्तावेज इकट्ठा करो",
     "hdti": "दस्तावेज इकट्ठा करें",
     "pa": "ਦਸਤਾਵੇਜ਼ ਇਕੱਠੇ ਕਰੋ",
-    "ur": "دستاویزات اکٹھی کریں"
+    "ur": "دستاویزات اکٹھی کریں",
+    "mr": "दस्तऐवज गोळा करा",
+    "kn": "ದಾಖಲೆಗಳನ್ನು ಸಂಗ್ರಹಿಸಿ",
+    "ta": "ஆவணங்களைச் சேகரிக்கவும்",
+    "te": "పత్రాలను సేకరించండి",
+    "bn": "ডকুমেন্ট সংগ্রহ করুন"
   },
   "Collect the following documents before applying:": {
     "mwr": "आवेदन करणा सू पैली इण कागजातां ने इकट्ठा करो:",
@@ -1882,7 +2799,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "आवेदन करणा सू पैली इण दस्तावेजां ने इकट्ठा करो:",
     "hdti": "आवेदन करने से पहले निम्नलिखित दस्तावेज इकट्ठा करें:",
     "pa": "ਅਪਲਾਈ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਹੇਠ ਲਿਖੇ ਦਸਤਾਵੇਜ਼ ਇਕੱਠੇ ਕਰੋ:",
-    "ur": "درخواست دینے سے پہلے درج ذیل دستاویزات اکٹھی کریں:"
+    "ur": "درخواست دینے سے پہلے درج ذیل دستاویزات اکٹھی کریں:",
+    "mr": "अर्ज करण्यापूर्वी खालील दस्तऐवज गोळा करा:",
+    "kn": "ಅರ್ಜಿ ಸಲ್ಲಿಸುವ ಮೊದಲು ಈ ಕೆಳಗಿನ ದಾಖಲೆಗಳನ್ನು ಸಂಗ್ರಹಿಸಿ:",
+    "ta": "விண்ணப்பிக்கும் முன் பின்வரும் ஆவணங்களைச் சேகரிக்கவும்:",
+    "te": "దరఖాస్తు చేసే ముందు ఈ క్రింది పత్రాలను సేకరించండి:",
+    "bn": "আবেদন করার আগে নিম্নলিখিত ডকুমেন্টগুলি সংগ্রহ করুন:"
   },
   "Upload Aadhaar, Khatauni, Passbook, or Certificate — AI verifies legibility & auto-checks the list.": {
     "mwr": "आधार, खतौनी, पासबुक या सर्टिफिकेट अपलोड करो — AI जांच कर सूची ने सही कर देवेला।",
@@ -1891,7 +2813,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "आधार, खतौनी, पासबुक या सर्टिफिकेट अपलोड करो — AI जांच कर सूची ने सही कर देवेला।",
     "hdti": "आधार, खतौनी, पासबुक या प्रमाण-पत्र अपलोड करें — AI जांच कर सूची में स्वतः टिक लगा देगा।",
     "pa": "ਆਧਾਰ, ਖਤੌਨੀ, ਪਾਸਬੁੱਕ ਜਾਂ ਸਰਟੀਫਿਕੇਟ ਅੱਪਲੋਡ ਕਰੋ — AI ਪੜ੍ਹਨਯੋਗਤਾ ਦੀ ਜਾਂਚ ਕਰਦਾ ਹੈ ਅਤੇ ਸੂਚੀ ਆਟੋ-ਚੈੱਕ ਕਰਦਾ ਹੈ.",
-    "ur": "آدھار، کھتونی، پاس بک یا سرٹیفکیٹ اپ لوڈ کریں — AI پڑھنے کے قابل ہونے کی تصدیق کرتا ہے اور فہرست خود بخود چیک کرتا ہے۔"
+    "ur": "آدھار، کھتونی، پاس بک یا سرٹیفکیٹ اپ لوڈ کریں — AI پڑھنے کے قابل ہونے کی تصدیق کرتا ہے اور فہرست خود بخود چیک کرتا ہے۔",
+    "mr": "आधार, खतौनी, पासबुक किंवा प्रमाणपत्र अपलोड करा — AI तपासणी करेल आणि सूची तपासेल.",
+    "kn": "ಆಧಾರ್, ಖತೌನಿ, ಪಾಸ್‌ಬುಕ್ ಅಥವಾ ಪ್ರಮಾಣಪತ್ರವನ್ನು ಅಪ್‌ಲೋಡ್ ಮಾಡಿ — AI ಪರಿಶೀಲಿಸುತ್ತದೆ ಮತ್ತು ಪಟ್ಟಿಯನ್ನು ಸ್ವಯಂ-ಪರಿಶೀಲಿಸುತ್ತದೆ.",
+    "ta": "ஆதார், கதௌனி, பாஸ்புக் அல்லது சான்றிதழைப் பதிவேற்றவும் — AI சரிபார்த்து பட்டியலை உறுதிப்படுத்தும்.",
+    "te": "ఆధార్, ఖతౌనీ, పాస్‌బుక్ లేదా సర్టిఫికేట్‌ను అప్‌లోడ్ చేయండి — AI ధృవీకరించి జాబితాను ఆటో-చెక్ చేస్తుంది.",
+    "bn": "আধার, খতৌনি, পাসবুক বা সার্টিফিকেট আপলোড করুন — AI যাচাই করবে এবং তালিকা অটো-চেক করবে।"
   },
   "Verify Eligibility": {
     "mwr": "पात्रता जाँचो",
@@ -1900,7 +2827,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "पात्रता जाँचो",
     "hdti": "पात्रता जाँचो",
     "pa": "ਯੋਗਤਾ ਜਾਂਚੋ",
-    "ur": "اہلیت کی جانچ کریں"
+    "ur": "اہلیت کی جانچ کریں",
+    "mr": "पात्रता तपासा",
+    "kn": "ಅರ್ಹತೆಯನ್ನು ಪರಿಶೀಲಿಸಿ",
+    "ta": "தகுதியைச் சரிபார்க்கவும்",
+    "te": "అర్హతను ధృవీకరించండి",
+    "bn": "যোগ্যতা যাচাই করুন"
   },
   "Make sure you meet these criteria:": {
     "mwr": "पक्का कर लो के थारै ई मापदंड पूरा होवै:",
@@ -1909,7 +2841,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "पक्का कर लो के थारै ई मापदंड पूरा होवै:",
     "hdti": "सुनिश्चित कर लो कि आप इना मापदंडां नै पूरा करो:",
     "pa": "ਯਕੀਨੀ ਬਣਾਓ ਕਿ ਤੁਸੀਂ ਇਨ੍ਹਾਂ ਮਾਪਦੰਡਾਂ ਨੂੰ ਪੂਰਾ ਕਰਦੇ ਹੋ:",
-    "ur": "یقینی بنائیں کہ آپ ان معیارات پر پورا اترتے ہیں:"
+    "ur": "یقینی بنائیں کہ آپ ان معیارات پر پورا اترتے ہیں:",
+    "mr": "तुम्ही या निकषांची पूर्तता करता याची खात्री करा:",
+    "kn": "ನೀವು ಈ ಮಾನದಂಡಗಳನ್ನು ಪೂರೈಸುತ್ತೀರೆಂದು ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ:",
+    "ta": "நீங்கள் இந்த அளவுகோல்களைப் பூர்த்தி செய்கிறீர்கள் என்பதை உறுதிப்படுத்தவும்:",
+    "te": "మీరు ఈ ప్రమాణాలను పూర్తి చేస్తున్నారని నిర్ధారించుకోండి:",
+    "bn": "আপনি এই মানদণ্ডগুলি পূরণ করছেন কিনা তা নিশ্চিত করুন:"
   },
   "Visit Official Portal": {
     "mwr": "आधिकारिक पोर्टल माथै जाओ",
@@ -1918,7 +2855,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "आधिकारिक पोर्टल माथै जाओ",
     "hdti": "आधिकारिक पोर्टल पै जावो",
     "pa": "ਅਧਿਕਾਰਤ ਪੋਰਟਲ 'ਤੇ ਜਾਓ",
-    "ur": "آفیشل پورٹل پر جائیں"
+    "ur": "آفیشل پورٹل پر جائیں",
+    "mr": "अधिकृत पोर्टलला भेट द्या",
+    "kn": "ಅಧಿಕೃತ ಪೋರ್ಟಲ್‌ಗೆ ಭೇಟಿ ನೀಡಿ",
+    "ta": "அதிகாரப்பூர்வ போர்ட்டலைப் பார்வையிடவும்",
+    "te": "అధికారిక పోర్టల్‌ను సందర్శించండి",
+    "bn": "অফিসিয়াল পোর্টালে যান"
   },
   "Go to the official website and register/login:": {
     "mwr": "आधिकारिक वेबसाइट माथै जा'र रजिस्ट्रेशन/लॉगिन करो:",
@@ -1927,7 +2869,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "आधिकारिक वेबसाइट माथै जा'र रजिस्ट्रेशन/लॉगिन करो:",
     "hdti": "आधिकारिक वेबसाइट पै जा'र रजिस्ट्रेशन/लॉगिन करो:",
     "pa": "ਅਧਿਕਾਰਤ ਵੈੱਬਸਾਈਟ 'ਤੇ ਜਾ ਕੇ ਰਜਿਸਟਰ/ਲੌਗਇਨ ਕਰੋ:",
-    "ur": "آفیشل ویب سائٹ پر جائیں اور رجسٹریشن/لاگ ان کریں:"
+    "ur": "آفیشل ویب سائٹ پر جائیں اور رجسٹریشن/لاگ ان کریں:",
+    "mr": "अधिकृत वेबसाइटवर जा आणि नोंदणी/लॉगिन करा:",
+    "kn": "ಅಧಿಕೃತ ವೆಬ್‌ಸೈಟ್‌ಗೆ ಹೋಗಿ ಮತ್ತು ನೋಂದಾಯಿಸಿ/ಲಾಗಿನ್ ಮಾಡಿ:",
+    "ta": "அதிகாரப்பூர்வ இணையதளத்திற்குச் சென்று பதிவு செய்யவும்/உள்நுழையவும்:",
+    "te": "అధికారిక వెబ్‌సైట్‌కి వెళ్లి రిజిస్టర్/లాగిన్ అవ్వండి:",
+    "bn": "অফিসিয়াল ওয়েবসাইটে যান এবং রেজিস্টার/লগইন করুন:"
   },
   "Helpline:": {
     "mwr": "हेल्पलाइन:",
@@ -1936,7 +2883,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "हेल्पलाइन:",
     "hdti": "हेल्पलाइन:",
     "pa": "ਹੈਲਪਲਾਈਨ:",
-    "ur": "ہیلپ لائن:"
+    "ur": "ہیلپ لائن:",
+    "mr": "हेल्पलाइन:",
+    "kn": "ಹೆಲ್ಪ್‌ಲೈನ್:",
+    "ta": "உதவி எண்:",
+    "te": "హెల్ప్‌లైన్:",
+    "bn": "হেল্পলাইন:"
   },
   "Submit Application": {
     "mwr": "आवेदन जमा कराओ",
@@ -1945,7 +2897,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "आवेदन जमा कराओ",
     "hdti": "आवेदन जमा कराओ",
     "pa": "ਅਰਜ਼ੀ ਜਮ੍ਹਾਂ ਕਰੋ",
-    "ur": "درخواست جمع کروائیں"
+    "ur": "درخواست جمع کروائیں",
+    "mr": "अर्ज सादर करा",
+    "kn": "ಅರ್ಜಿಯನ್ನು ಸಲ್ಲಿಸಿ",
+    "ta": "விண்ணப்பத்தைச் சமர்ப்பிக்கவும்",
+    "te": "దరఖాస్తును సమర్పించండి",
+    "bn": "আবেদন জমা দিন"
   },
   "Fill in all required fields on the portal": {
     "mwr": "पोर्टल माथै सारा जरूरी कॉलम भरो",
@@ -1954,7 +2911,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "पोर्टल माथै सारा जरूरी कॉलम भरो",
     "hdti": "पोर्टल पै सारा ज़रूरी कॉलम भरो",
     "pa": "ਪੋਰਟਲ 'ਤੇ ਸਾਰੇ ਲੋੜੀਂਦੇ ਖੇਤਰ ਭਰੋ",
-    "ur": "پورٹل پر تمام مطلوبہ خانے پُر کریں"
+    "ur": "پورٹل پر تمام مطلوبہ خانے پُر کریں",
+    "mr": "पोर्टलवर सर्व आवश्यक फील्ड भरा",
+    "kn": "ಪೋರ್ಟಲ್‌ನಲ್ಲಿ ಅಗತ್ಯವಿರುವ ಎಲ್ಲಾ ಕ್ಷೇತ್ರಗಳನ್ನು ಭರ್ತಿ ಮಾಡಿ",
+    "ta": "போர்ட்டலில் தேவையான அனைத்து புலங்களையும் நிரப்பவும்",
+    "te": "పోర్టల్‌లో అవసరమైన అన్ని ఫీల్డ్‌లను పూరించండి",
+    "bn": "পোর্টালে সমস্ত প্রয়োজনীয় তথ্য পূরণ করুন"
   },
   "Upload scanned copies of your documents": {
     "mwr": "थारै कागजां री स्कैन करी हुई कॉपियां अपलोड करो",
@@ -1963,7 +2925,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "थारै कागजां री स्कैन करी हुई कॉपियां अपलोड करो",
     "hdti": "थारा कागजां री स्कैन करी हुई कॉपियां अपलोड करो",
     "pa": "ਆਪਣੇ ਦਸਤਾਵੇਜ਼ਾਂ ਦੀਆਂ ਸਕੈਨ ਕੀਤੀਆਂ ਕਾਪੀਆਂ ਅਪਲੋਡ ਕਰੋ",
-    "ur": "اپنے دستاویزات کی اسکین شدہ نقلیں اپ لوڈ کریں"
+    "ur": "اپنے دستاویزات کی اسکین شدہ نقلیں اپ لوڈ کریں",
+    "mr": "तुमच्या दस्तऐवजांच्या स्कॅन केलेल्या प्रती अपलोड करा",
+    "kn": "ನಿಮ್ಮ ದಾಖಲೆಗಳ ಸ್ಕ್ಯಾನ್ ಮಾಡಿದ ಪ್ರತಿಗಳನ್ನು ಅಪ್‌ಲೋಡ್ ಮಾಡಿ",
+    "ta": "உங்கள் ஆவணங்களின் ஸ்கேன் செய்யப்பட்ட பிரதிகளைப் பதிவேற்றவும்",
+    "te": "మీ పత్రాల స్కాన్ చేసిన కాపీలను అప్‌లోడ్ చేయండి",
+    "bn": "আপনার ডকুমেন্টের স্ক্যান করা কপি আপলোড করুন"
   },
   "Verify your Aadhaar via OTP": {
     "mwr": "OTP ऊं आवारो आधार सत्यापित करो",
@@ -1972,7 +2939,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "OTP ऊं आपारो आधार सत्यापित करो",
     "hdti": "OTP रा ज़रिए आपारो आधार सत्यापित करो",
     "pa": "OTP ਰਾਹੀਂ ਆਪਣਾ ਆਧਾਰ ਤਸਦੀਕ ਕਰੋ",
-    "ur": "OTP کے ذریعے اپنے آدھار کی تصدیق کریں"
+    "ur": "OTP کے ذریعے اپنے آدھار کی تصدیق کریں",
+    "mr": "OTP द्वारे तुमचे आधार सत्यापित करा",
+    "kn": "OTP ಮೂಲಕ ನಿಮ್ಮ ಆಧಾರ್ ಅನ್ನು ಪರಿಶೀಲಿಸಿ",
+    "ta": "OTP மூலம் உங்கள் ஆதாரைச் சரிபார்க்கவும்",
+    "te": "OTP ద్వారా మీ ఆధార్‌ను ధృవీకరించండి",
+    "bn": "OTP-এর মাধ্যমে আপনার আধার যাচাই করুন"
   },
   "Submit and note down the application/reference number": {
     "mwr": "जमा कराओ अर आवेदन/संदर्भ नंबर लिख लो",
@@ -1981,7 +2953,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "जमा कराओ अर आवेदन/संदर्भ नंबर लिख लो",
     "hdti": "जमा कराओ अर आवेदन/संदर्भ नंबर नोट कर लो",
     "pa": "ਜਮ੍ਹਾਂ ਕਰੋ ਅਤੇ ਅਰਜ਼ੀ/ਹਵਾਲਾ ਨੰਬਰ ਨੋਟ ਕਰੋ",
-    "ur": "جمع کروائیں اور درخواست/حوالہ نمبر نوٹ کر لیں"
+    "ur": "جمع کروائیں اور درخواست/حوالہ نمبر نوٹ کر لیں",
+    "mr": "सादर करा आणि अर्ज/संदर्भ क्रमांक लिहून ठेवा",
+    "kn": "ಸಲ್ಲಿಸಿ ಮತ್ತು ಅರ್ಜಿ/ಉಲ್ಲೇಖ ಸಂಖ್ಯೆಯನ್ನು ಗಮನಿಸಿ",
+    "ta": "சமர்ப்பித்து விண்ணப்ப/குறிப்பு எண்ணைக் குறித்துக்கொள்ளவும்",
+    "te": "సమర్పించి దరఖాస్తు/రిఫరెన్స్ నంబర్‌ను నోట్ చేసుకోండి",
+    "bn": "জমা দিন এবং আবেদন/রেফারেন্স নম্বরটি লিখে রাখুন"
   },
   "Track Application Status": {
     "mwr": "आवेदन री स्थिति ट्रैक करो",
@@ -1990,7 +2967,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "आवेदन री स्थिति ट्रैक करो",
     "hdti": "आवेदन री स्थिति ट्रैक करो",
     "pa": "ਅਰਜ਼ੀ ਦੀ ਸਥਿਤੀ ਟ੍ਰੈਕ ਕਰੋ",
-    "ur": "درخواست کی حیثیت کا سراغ لگائیں"
+    "ur": "درخواست کی حیثیت کا سراغ لگائیں",
+    "mr": "अर्जाची स्थिती ट्रॅक करा",
+    "kn": "ಅರ್ಜಿಯ ಸ್ಥಿತಿಯನ್ನು ಟ್ರ್ಯಾಕ್ ಮಾಡಿ",
+    "ta": "விண்ணப்ப நிலையைத் கண்காணிக்கவும்",
+    "te": "దరఖాస్తు స్థితిని ట్రాక్ చేయండి",
+    "bn": "আবেদনের স্ট্যাটাস ট্র্যাক করুন"
   },
   "Visit the same portal to check status": {
     "mwr": "स्थिति देखण सारू वैई पोर्टल माथै जाओ",
@@ -1999,7 +2981,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "स्थिति देखण सारू वैई पोर्टल माथै जाओ",
     "hdti": "स्थिति जाँचण सारू वैई पोर्टल पै जावो",
     "pa": "ਸਥਿਤੀ ਦੀ ਜਾਂਚ ਕਰਨ ਲਈ ਉਸੇ ਪੋਰਟਲ 'ਤੇ ਜਾਓ",
-    "ur": "صورتحال جانچنے کے لیے اسی پورٹل پر جائیں"
+    "ur": "صورتحال جانچنے کے لیے اسی پورٹل پر جائیں",
+    "mr": "स्थिती तपासण्यासाठी त्याच पोर्टलला भेट द्या",
+    "kn": "ಸ್ಥಿತಿಯನ್ನು ಪರಿಶೀಲಿಸಲು ಅದೇ ಪೋರ್ಟಲ್‌ಗೆ ಭೇಟಿ ನೀಡಿ",
+    "ta": "நிலையைச் சரிபார்க்க அதே போர்ட்டலைப் பார்வையிடவும்",
+    "te": "స్థితిని తనిఖీ చేయడానికి అదే పోర్టల్‌ను సందర్శించండి",
+    "bn": "স্ট্যাটাস চেক করতে একই পোর্টালে যান"
   },
   "Use your application/reference number": {
     "mwr": "थारै आवेदन/संदर्भ नंबर काम में लो",
@@ -2008,7 +2995,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "थारै आवेदन/संदर्भ नंबर काम में लो",
     "hdti": "थारा आवेदन/संदर्भ नंबर काम में लो",
     "pa": "ਆਪਣੀ ਅਰਜ਼ੀ/ਹਵਾਲਾ ਨੰਬਰ ਵਰਤੋਂ",
-    "ur": "اپنے درخواست/حوالہ نمبر کا استعمال کریں"
+    "ur": "اپنے درخواست/حوالہ نمبر کا استعمال کریں",
+    "mr": "तुमचा अर्ज/संदर्भ क्रमांक वापरा",
+    "kn": "ನಿಮ್ಮ ಅರ್ಜಿ/ಉಲ್ಲೇಖ ಸಂಖ್ಯೆಯನ್ನು ಬಳಸಿ",
+    "ta": "உங்கள் விண்ணப்ப/குறிப்பு எண்ணைப் பயன்படுத்தவும்",
+    "te": "మీ దరఖాస్తు/రిఫరెన్స్ నంబర్‌ను ఉపయోగించండి",
+    "bn": "আপনার আবেদন/রেফারেন্স নম্বর ব্যবহার করুন"
   },
   "Contact the helpline if status is pending for too long": {
     "mwr": "जे स्थिति बणाई घणो टाइम होग्यो तो हेल्पलाइन माथै संपर्क करो",
@@ -2017,7 +3009,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "जे स्थिति घणो टाइम सूं लंबित है तो हेल्पलाइन माथै संपर्क करो",
     "hdti": "जे स्थिति घणा दिनां सूं पेंडिंग है तो हेल्पलाइन पै संपर्क करो",
     "pa": "ਜੇਕਰ ਸਥਿਤੀ ਬਹੁਤ ਲੰਬੇ ਸਮੇਂ ਤੋਂ ਲੰਬਿਤ ਹੈ ਤਾਂ ਹੈਲਪਲਾਈਨ ਨਾਲ ਸੰਪਰਕ ਕਰੋ",
-    "ur": "اگر صورتحال بہت طویل عرصے سے زیر التوا ہے تو ہیلپ لائن سے رابطہ کریں"
+    "ur": "اگر صورتحال بہت طویل عرصے سے زیر التوا ہے تو ہیلپ لائن سے رابطہ کریں",
+    "mr": "स्थिती खूप काळ प्रलंबित असल्यास हेल्पलाइनशी संपर्क साधा",
+    "kn": "ಸ್ಥಿತಿಯು ದೀರ್ಘಕಾಲ ಬಾಕಿಯಿದ್ದರೆ ಹೆಲ್ಪ್‌ಲೈನ್ ಅನ್ನು ಸಂಪರ್ಕಿಸಿ",
+    "ta": "நிலை நீண்ட காலம் நிலுவையில் இருந்தால் உதவி எண்ணைத் தொடர்பு கொள்ளவும்",
+    "te": "స్థితి ఎక్కువ కాలం పెండింగ్‌లో ఉంటే హెల్ప్‌లైన్‌ను సంప్రదించండి",
+    "bn": "স্ট্যাটাস দীর্ঘ সময় পেন্ডিং থাকলে হেল্পলাইনে যোগাযোগ করুন"
   },
   "Select a Scheme": {
     "mwr": "एक योजना चुणो",
@@ -2026,7 +3023,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "एक योजना चुणो",
     "hdti": "एक योजना चुणो",
     "pa": "ਇੱਕ ਸਕੀਮ ਚੁਣੋ",
-    "ur": "ایک اسکیم منتخب کریں"
+    "ur": "ایک اسکیم منتخب کریں",
+    "mr": "योजना निवडा",
+    "kn": "ಯೋಜನೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ",
+    "ta": "ஒரு திட்டத்தைத் தேர்ந்தெடுக்கவும்",
+    "te": "ఒక పథకాన్ని ఎంచుకోండి",
+    "bn": "একটি প্রকল্প নির্বাচন করুন"
   },
   "Choose a scheme above to see its step-by-step application roadmap.": {
     "mwr": "उपर दी हुई योजना चुणो अर ओको स्टेप-बाय-स्टेप आवेदन रोडमैप देखो।",
@@ -2035,7 +3037,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "उपर दी हुई योजना चुणो अर ओको स्टेप-बाय-स्टेप आवेदन रोडमैप देखो।",
     "hdti": "ऊपर एक योजना चुणो अर ओको चरण-दर-चरण आवेदन रोडमैप देखो।",
     "pa": "ਇਸ ਦਾ ਕਦਮ-ਦਰ-ਕਦਮ ਅਰਜ਼ੀ ਰੋਡਮੈਪ ਦੇਖਣ ਲਈ ਉੱਪਰ ਇੱਕ ਸਕੀਮ ਚੁਣੋ।",
-    "ur": "اس کا مرحلہ وار درخواست کا روڈ میپ دیکھنے کے لیے اوپر ایک اسکیم منتخب کریں۔"
+    "ur": "اس کا مرحلہ وار درخواست کا روڈ میپ دیکھنے کے لیے اوپر ایک اسکیم منتخب کریں۔",
+    "mr": "त्याचा टप्प्याटप्प्याने अर्ज रोडमॅप पाहण्यासाठी वर एक योजना निवडा.",
+    "kn": "ಅದರ ಹಂತ-ಹಂತದ ಅರ್ಜಿ ಮಾರ್ಗಸೂಚಿಯನ್ನು ನೋಡಲು ಮೇಲೆ ಒಂದು ಯೋಜನೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ.",
+    "ta": "அதன் படிப்படியான விண்ணப்ப வரைபடத்தைப் பார்க்க மேலே ஒரு திட்டத்தைத் தேர்ந்தெடுக்கவும்.",
+    "te": "దాని దశల వారీ దరఖాస్తు రోడ్‌మ్యాప్‌ను చూడటానికి పైన ఒక పథకాన్ని ఎంచుకోండి.",
+    "bn": "এর ধাপে ধাপে আবেদন রোডম্যাপ দেখতে উপরে একটি প্রকল্প নির্বাচন করুন।"
   },
   "Please upload a JPG, PNG, WebP image, PDF, or TXT document.": {
     "mwr": "कृपा कर'र JPG, PNG, WebP फोटो, PDF या TXT कागजात अपलोड करो।",
@@ -2044,7 +3051,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "कृपा कर'र JPG, PNG, WebP फोटो, PDF या TXT कागजात अपलोड करो।",
     "hdti": "कृपया कर'र JPG, PNG, WebP फोटो, PDF या TXT डॉक्यूमेंट अपलोड करो।",
     "pa": "ਕਿਰਪਾ ਕਰਕੇ JPG, PNG, WebP ਫੋਟੋ, PDF ਜਾਂ TXT ਦਸਤਾਵੇਜ਼ ਅਪਲੋਡ ਕਰੋ।",
-    "ur": "براہ کرم JPG, PNG, WebP تصویر، PDF یا TXT دستاویز اپ لوڈ کریں۔"
+    "ur": "براہ کرم JPG, PNG, WebP تصویر، PDF یا TXT دستاویز اپ لوڈ کریں۔",
+    "mr": "कृपया JPG, PNG, WebP प्रतिमा, PDF किंवा TXT दस्तऐवज अपलोड करा.",
+    "kn": "ದಯವಿಟ್ಟು JPG, PNG, WebP ಚಿತ್ರ, PDF ಅಥವಾ TXT ದಾಖಲೆಯನ್ನು ಅಪ್‌ಲೋಡ್ ಮಾಡಿ.",
+    "ta": "தயவுசெய்து JPG, PNG, WebP படம், PDF அல்லது TXT ஆவணத்தைப் பதிவேற்றவும்.",
+    "te": "దయచేసి JPG, PNG, WebP చిత్రం, PDF లేదా TXT పత్రాన్ని అప్‌లోడ్ చేయండి.",
+    "bn": "অনুগ্রহ করে JPG, PNG, WebP ছবি, PDF বা TXT ডকুমেন্ট আপলোড করুন।"
   },
   "File must be smaller than 4 MB.": {
     "mwr": "फाइल 4 MB सूं छोटी होवणी चाीयै।",
@@ -2053,7 +3065,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "फाइल 4 MB सूं छोटी होवणी चाीयै।",
     "hdti": "फाइल 4 MB सूं छोटी होणी चाहीजै।",
     "pa": "ਫਾਈਲ 4 MB ਤੋਂ ਛੋਟੀ ਹੋਣੀ ਚਾਹੀਦੀ ਹੈ।",
-    "ur": "فाइल 4 MB سے چھوٹی ہونی چاہیے۔"
+    "ur": "فाइल 4 MB سے چھوٹی ہونی چاہیے۔",
+    "mr": "फाईल 4 MB पेक्षा लहान असावी.",
+    "kn": "ಫೈಲ್ 4 MB ಗಿಂತ ಚಿಕ್ಕದಾಗಿರಬೇಕು.",
+    "ta": "கோப்பு 4 MB க்கும் குறைவாக இருக்க வேண்டும்.",
+    "te": "ఫైల్ 4 MB కంటే తక్కువ ఉండాలి.",
+    "bn": "ফাইলটি 4 MB-এর কম হতে হবে।"
   },
   "Could not connect to AI Document Scanner. Check your connection and try again.": {
     "mwr": "AI डॉक्यूमेंट स्कैनर सू संपर्क नी हो सक्यो। थारो इंटरनेट चेक करो अर पाछा कोशिश करो।",
@@ -2062,7 +3079,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "AI डॉक्यूमेंट स्कैनर सू संपर्क नी हो सक्यो। थारो इंटरनेट चेक करो अर पाछा कोशिश करो।",
     "hdti": "AI डॉक्यूमेंट स्कैनर सू संपर्क कोनी हो सक्यो। आपारो इंटरनेट जाँचो अर फेर कोशिश करो।",
     "pa": "AI ਦਸਤਾਵੇਜ਼ ਸਕੈਨਰ ਨਾਲ ਕਨੈਕਟ ਨਹੀਂ ਹੋ ਸਕਿਆ। ਆਪਣਾ ਇੰਟਰਨੈਟ ਜਾਂਚੋ ਅਤੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
-    "ur": "AI دستاویز اسکینر سے رابطہ نہیں ہو سکا۔ اپنا انٹرنیٹ چیک کریں اور دوبارہ کوشش کریں۔"
+    "ur": "AI دستاویز اسکینر سے رابطہ نہیں ہو سکا۔ اپنا انٹرنیٹ چیک کریں اور دوبارہ کوشش کریں۔",
+    "mr": "AI दस्तऐवज स्कॅनरशी कनेक्ट होऊ शकले नाही. तुमचे कनेक्शन तपासा आणि पुन्हा प्रयत्न करा.",
+    "kn": "AI ಡಾಕ್ಯುಮೆಂಟ್ ಸ್ಕ್ಯಾನರ್‌ಗೆ ಸಂಪರ್ಕಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ನಿಮ್ಮ ಸಂಪರ್ಕವನ್ನು ಪರಿಶೀಲಿಸಿ ಮತ್ತು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+    "ta": "AI ஆவண ஸ்கேனருடன் இணைக்க முடியவில்லை. உங்கள் இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.",
+    "te": "AI డాక్యుమెంట్ స్కానర్‌కి కనెక్ట్ కాలేదు. మీ కనెక్షన్‌ని తనిఖీ చేసి మళ్లీ ప్రయత్నించండి.",
+    "bn": "AI ডকুমেন্ট স্ক্যানারের সাথে সংযোগ করা যায়নি। আপনার সংযোগ চেক করুন এবং আবার চেষ্টা করুন।"
   },
   "Browse Central and Rajasthan state schemes for farmers": {
     "mwr": "किसानां सारू केंद्र अर राजस्थान राज्य री योजनावां देखगो",
@@ -2080,7 +3102,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "थारै सर्च सू मेल खाती कोई योजना कोनी मिली।",
     "hdti": "आपरी खोज सूं मेल खाती कोई योजना कोनी मिली।",
     "pa": "ਤੁਹਾਡੀ ਖੋਜ ਨਾਲ ਮੇਲ ਖਾਂਦੀ ਕੋਈ ਸਕੀਮ ਨਹੀਂ ਮਿਲੀ।",
-    "ur": "آپ کی تلاش سے مطابقت رکھنے والی کوئی اسکیم نہیں ملی۔"
+    "ur": "آپ کی تلاش سے مطابقت رکھنے والی کوئی اسکیم نہیں ملی۔",
+    "mr": "तुमच्या शोधाशी जुळणारी कोणतीही योजना सापडली नाही.",
+    "kn": "ನಿಮ್ಮ ಹುಡುಕಾಟಕ್ಕೆ ಹೊಂದಿಕೆಯಾಗುವ ಯಾವುದೇ ಯೋಜನೆಗಳು ಕಂಡುಬಂದಿಲ್ಲ.",
+    "ta": "உங்கள் தேடலுக்குப் பொருந்தக்கூடிய திட்டங்கள் எதுவும் இல்லை.",
+    "te": "మీ శోధనకు సరిపోయే పథకాలు ఏవీ కనుగొనబడలేదు.",
+    "bn": "আপনার অনুসন্ধানের সাথে মেলে এমন কোনো প্রকল্প পাওয়া যায়নি।"
   },
   "My Farmer Hub": {
     "mwr": "म्हारो किसान हब",
@@ -2089,7 +3116,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "म्हारो किसान हब",
     "hdti": "म्हारो किसान हब",
     "pa": "ਮੇਰਾ ਕਿਸਾਨ ਹੱਬ",
-    "ur": "میرا کسان حب"
+    "ur": "میرا کسان حب",
+    "mr": "माझा किसान हब",
+    "kn": "ನನ್ನ ಕಿಸಾನ್ ಹಬ್",
+    "ta": "எனது கிசான் ஹப்",
+    "te": "నా కిసాన్ హబ్",
+    "bn": "আমার কিষাণ হাব"
   },
   "Track applications, check Kharif/Rabi deadlines, locate e-Mitra & KVK centers, and connect via WhatsApp.": {
     "mwr": "थारा आवेदन ट्रैक करो, खरीफ/रबी री लास्ट डेट देखो, नजदीक ई-मित्र अर कृषि केंद्र खोजो अर WhatsApp ऊं जुड़ो।",
@@ -2098,7 +3130,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "थारा आवेदन ट्रैक करो, खरीफ/रबी री लास्ट डेट देखो, नजदीक ई-मित्र अर कृषि केंद्र खोजो अर WhatsApp ऊं जुड़ो।",
     "hdti": "थारा आवेदन ट्रैक करो, खरीफ/रबी री समयसीमा देखो, नज़दीकी ई-मित्र अर कृषि केंद्र खोजो अर WhatsApp सूं जुड़ो।",
     "pa": "ਆਪਣੀਆਂ ਅਰਜ਼ੀਆਂ ਟ੍ਰੈਕ ਕਰੋ, ਖਰੀਫ/ਰਬੀ ਸਮਾਂ-ਸੀਮਾ ਦੀ ਜਾਂਚ ਕਰੋ, ਨਜ਼ਦੀਕੀ ਈ-ਮਿੱਤਰਾ ਅਤੇ ਕੇਂਦਰ ਲੱਭੋ, ਅਤੇ WhatsApp ਰਾਹੀਂ ਜੁੜੋ।",
-    "ur": "اپنی درخواستوں کا سراغ لگائیں، خریف/ربیع کی آخری تاریخیں چیک کریں، قریبی ای-متر اور مراکز تلاش کریں، اور WhatsApp کے ذریعے رابطہ کریں۔"
+    "ur": "اپنی درخواستوں کا سراغ لگائیں، خریف/ربیع کی آخری تاریخیں چیک کریں، قریبی ای-متر اور مراکز تلاش کریں، اور WhatsApp کے ذریعے رابطہ کریں۔",
+    "mr": "अर्ज ट्रॅक करा, खरीप/रब्बी मुदत तपासा, ई-मित्र आणि KVK केंद्रे शोधा आणि WhatsApp द्वारे कनेक्ट करा.",
+    "kn": "ಅರ್ಜಿಗಳನ್ನು ಟ್ರ್ಯಾಕ್ ಮಾಡಿ, ಖಾರಿಫ್/ರಬಿ ಗಡುವನ್ನು ಪರಿಶೀಲಿಸಿ, ಇ-ಮಿತ್ರ ಮತ್ತು KVK ಕೇಂದ್ರಗಳನ್ನು ಪತ್ತೆ ಮಾಡಿ ಮತ್ತು WhatsApp ಮೂಲಕ ಸಂಪರ್ಕಿಸಿ.",
+    "ta": "விண்ணப்பங்களைக் கண்காணிக்கவும், காரீஃப்/ராபி காலக்கெடுவைச் சரிபார்க்கவும், இ-மித்ரா மற்றும் KVK மையங்களைக் கண்டறியவும் மற்றும் WhatsApp மூலம் இணைக்கவும்.",
+    "te": "దరఖాస్తులను ట్రాక్ చేయండి, ఖరీఫ్/రబీ గడువులను తనిఖీ చేయండి, ఇ-మిత్ర మరియు KVK కేంద్రాలను కనుగొనండి మరియు WhatsApp ద్వారా కనెక్ట్ అవ్వండి.",
+    "bn": "আবেদন ট্র্যাক করুন, খারিফ/রবি সময়সীমা চেক করুন, ই-মিত্র ও KVK কেন্দ্র খুঁজুন এবং WhatsApp-এর মাধ্যমে যোগাযোগ করুন।"
   },
   "My Applications": {
     "mwr": "म्हारा आवेदन",
@@ -2107,7 +3144,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "म्हारा आवेदन",
     "hdti": "म्हारा आवेदन",
     "pa": "ਮੇਰੀਆਂ ਅਰਜ਼ੀਆਂ",
-    "ur": "میری درخواستیں"
+    "ur": "میری درخواستیں",
+    "mr": "माझे अर्ज",
+    "kn": "ನನ್ನ ಅರ್ಜಿಗಳು",
+    "ta": "எனது விண்ணப்பங்கள்",
+    "te": "నా దరఖాస్తులు",
+    "bn": "আমার আবেদনসমূহ"
   },
   "Kharif / Rabi Deadlines": {
     "mwr": "खरीफ / रबी री समयसीमा",
@@ -2116,7 +3158,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "खरीफ / रबी री समयसीमा",
     "hdti": "खरीफ / रबी री समयसीमा",
     "pa": "ਖਰੀਫ / ਰਬੀ ਸਮਾਂ-ਸੀਮਾ",
-    "ur": "خریف / ربیع کی آخری تاریخیں"
+    "ur": "خریف / ربیع کی آخری تاریخیں",
+    "mr": "खरीप / रब्बी मुदत",
+    "kn": "ಖಾರಿಫ್ / ರಬಿ ಗಡುವುಗಳು",
+    "ta": "காரீஃப் / ராபி காலக்கெடு",
+    "te": "ఖరీఫ్ / రబీ గడువులు",
+    "bn": "খারিফ / রবি সময়সীমা"
   },
   "e-Mitra, KVK & Helplines": {
     "mwr": "ई-मित्र, कृषि केंद्र अर हेल्पलाइन",
@@ -2125,7 +3172,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "ई-मित्र, कृषि केंद्र अर हेल्पलाइन",
     "hdti": "ई-मित्र, कृषि केंद्र अर हेल्पलाइन",
     "pa": "ਈ-ਮਿੱਤਰਾ, ਕੇਵੀਕੇ ਅਤੇ ਹੈਲਪਲਾਈਨਾਂ",
-    "ur": "ای-متر، کے وی کے اور ہیلپ لائنز"
+    "ur": "ای-متر، کے وی کے اور ہیلپ لائنز",
+    "mr": "ई-मित्र, KVK आणि हेल्पलाइन",
+    "kn": "ಇ-ಮಿತ್ರ, KVK ಮತ್ತು ಹೆಲ್ಪ್‌ಲೈನ್‌ಗಳು",
+    "ta": "இ-மித்ரா, KVK மற்றும் உதவி எண்கள்",
+    "te": "ఇ-మిత్ర, KVK మరియు హెల్ప్‌లైన్‌లు",
+    "bn": "ই-মিত্র, KVK এবং হেল্পলাইন"
   },
   "-- Add a Scheme to Track --": {
     "mwr": "-- ट्रैक करणा सारू योजना जोड़ो --",
@@ -2134,7 +3186,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "-- ट्रैक करणा सारू योजना जोड़ो --",
     "hdti": "-- ट्रैक करणा सारू योजना जोड़ो --",
     "pa": "-- ਟ੍ਰੈਕ ਕਰਨ ਲਈ ਸਕੀਮ ਸ਼ਾਮਲ ਕਰੋ --",
-    "ur": "-- ٹریک کرنے کے لیے اسکیم شامل کریں --"
+    "ur": "-- ٹریک کرنے کے لیے اسکیم شامل کریں --",
+    "mr": "-- ट्रॅक करण्यासाठी योजना जोडा --",
+    "kn": "-- ಟ್ರ್ಯಾಕ್ ಮಾಡಲು ಯೋಜನೆಯನ್ನು ಸೇರಿಸಿ --",
+    "ta": "-- கண்காணிக்க ஒரு திட்டத்தைச் சேர்க்கவும் --",
+    "te": "-- ట్రాక్ చేయడానికి పథకాన్ని జోడించండి --",
+    "bn": "-- ট্র্যাক করার জন্য প্রকল্প যোগ করুন --"
   },
   "No Tracked Applications Yet": {
     "mwr": "अभी तक कोई आवेदन ट्रैक कोनी होर्यो",
@@ -2143,7 +3200,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "अभी तक कोई आवेदन ट्रैक कोनी होर्यो",
     "hdti": "अभी तक कोई आवेदन ट्रैक कोनी होर्यो",
     "pa": "अभी तक कोई आवेदन ट्रैक कोनी होर्यो",
-    "ur": "ابھی تک کوئی درخواست ٹریک نہیں کی گئی"
+    "ur": "ابھی تک کوئی درخواست ٹریک نہیں کی گئی",
+    "mr": "अद्याप कोणतेही ट्रॅक केलेले अर्ज नाहीत",
+    "kn": "ಇನ್ನೂ ಯಾವುದೇ ಟ್ರ್ಯಾಕ್ ಮಾಡಿದ ಅರ್ಜಿಗಳಿಲ್ಲ",
+    "ta": "இதுவரை கண்காணிக்கப்பட்ட விண்ணப்பங்கள் எதுவும் இல்லை",
+    "te": "ఇంకా ట్రాక్ చేసిన దరఖాస్తులు లేవు",
+    "bn": "এখনও কোনো ট্র্যাক করা আবেদন নেই"
   },
   "Add any scheme above or tap \"Track\" from Schemes, Eligibility, or Roadmap to monitor your progress and save e-Mitra reference numbers.": {
     "mwr": "उपर दी हुई कोई भी योजना जोड़ो या योजना, पात्रता, या रोडमैप सू \"ट्रैक करो\" दबाओ जिण सू थारी प्रगति देख सको अर ई-मित्र संदर्भ नंबर सेव कर सको।",
@@ -2152,7 +3214,12 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "उपर दी हुई कोई भी योजना जोड़ो या योजना, पात्रता, या रोडमैप सू \"ट्रैक करो\" दबाओ जिण सू थारी प्रगति देख सको अर ई-मित्र संदर्भ नंबर सेव कर सको।",
     "hdti": "ऊपर दी हुई कोई भी योजना जोड़ो या योजना, पात्रता, या रोडमैप सूं \"ट्रैक करो\" दबाओ जिण सू आपरी प्रगति देख सको अर ई-मित्र संदर्भ नंबर सेव कर सको।",
     "pa": "ਆਪਣੀ ਪ੍ਰਗਤੀ ਦੀ ਨਿਗਰਾਨੀ ਕਰਨ ਅਤੇ ਈ-ਮਿੱਤਰਾ ਹਵਾਲਾ ਨੰਬਰਾਂ ਨੂੰ ਸੁਰੱਖਿਅਤ ਕਰਨ ਲਈ ਉੱਪਰੋਂ ਕੋਈ ਵੀ ਸਕੀਮ ਸ਼ਾਮਲ ਕਰੋ ਜਾਂ ਸਕੀਮਾਂ, ਯੋਗਤਾ, ਜਾਂ ਰੋਡਮੈਪ ਤੋਂ \"ਟ੍ਰੈਕ\" 'ਤੇ ਟੈਪ ਕਰੋ।",
-    "ur": "اپنی پیشرفت کی نگرانی کرنے اور ای-متر حوالہ نمبر محفوظ کرنے کے لیے اوپر سے کوئی بھی اسکیم شامل کریں یا اسکیموں، اہلیت، یا روڈ میپ سے \"ٹریک\" پر ٹیپ کریں۔"
+    "ur": "اپنی پیشرفت کی نگرانی کرنے اور ای-متر حوالہ نمبر محفوظ کرنے کے لیے اوپر سے کوئی بھی اسکیم شامل کریں یا اسکیموں، اہلیت، یا روڈ میپ سے \"ٹریک\" پر ٹیپ کریں۔",
+    "mr": "वरील कोणतीही योजना निवडा किंवा प्रगती ट्रॅक करण्यासाठी आणि e-Mitra संदर्भ क्रमांक जतन करण्यासाठी योजना, पात्रता किंवा रोडमॅपमधून \"ट्रॅक\" वर टॅप करा.",
+    "kn": "ಮೇಲಿನ ಯಾವುದೇ ಯೋಜನೆಯನ್ನು ಸೇರಿಸಿ ಅಥವಾ ನಿಮ್ಮ ಪ್ರಗತಿಯನ್ನು ಮೇಲ್ವಿಚಾರಣೆ ಮಾಡಲು ಮತ್ತು e-Mitra ಉಲ್ಲೇಖ ಸಂಖ್ಯೆಗಳನ್ನು ಉಳಿಸಲು ಯೋಜನೆಗಳು, ಅರ್ಹತೆ ಅಥವಾ ರೋಡ್‌ಮ್ಯಾಪ್‌ನಿಂದ \"ಟ್ರ್ಯಾಕ್\" ಅನ್ನು ಟ್ಯಾಪ್ ಮಾಡಿ.",
+    "ta": "உங்கள் முன்னேற்றத்தைக் கண்காணிக்கவும் e-Mitra குறிப்பு எண்களைச் சேமிக்கவும் மேலே உள்ள ஏதேனும் திட்டத்தைச் சேர்க்கவும் அல்லது திட்டங்கள், தகுதி அல்லது சாலை வரைபடத்தில் இருந்து \"ட்ராக்\" என்பதைத் தட்டவும்.",
+    "te": "మీ పురోగతిని పర్యవేక్షించడానికి మరియు e-Mitra రిఫరెన్స్ నంబర్‌లను సేవ్ చేయడానికి పైన పేర్కొన్న ఏదైనా పథకాన్ని జోడించండి లేదా పథకాలు, అర్హత లేదా రోడ్‌మ్యాప్ నుండి \"ట్రాక్\" నొక్కండి.",
+    "bn": "আপনার অগ্রগতি ট্র্যাক করতে এবং e-Mitra রেফারেন্স নম্বর সংরক্ষণ করতে উপরের যেকোনো স্কিম যোগ করুন বা স্কিম, যোগ্যতা বা রোডম্যাপ থেকে \"ট্র্যাক\" ট্যাপ করুন।"
   },
   "Remove": {
     "mwr": "हटाओ",
@@ -2161,285 +3228,2061 @@ export const UI_TRANSLATIONS: Record<string, RegionalSet> = {
     "mew": "हटाओ",
     "hdti": "हटाओ",
     "pa": "ਹਟਾਓ",
-    "ur": "حذف کریں"
+    "ur": "حذف کریں",
+    "mr": "काढून टाका",
+    "kn": "ತೆಗೆದುಹಾಕಿ",
+    "ta": "நீக்கு",
+    "te": "తీసివేయి",
+    "bn": "সরান"
+  },
+  "Other State (Central Schemes)": {
+    "mwr": "दूजा राज्य (केंद्रीय योजनावां)",
+    "raj": "दूजा राज्य (केंद्रीय योजनावां)",
+    "gu": "અન્ય રાજ્ય (કેન્દ્રીય યોજનાઓ)",
+    "mew": "दूसरा राज्य (केंद्रीय योजनावां)",
+    "hdti": "दूसरा राज्य (केंद्रीय योजनावां)",
+    "pa": "ਹੋਰ ਰਾਜ (ਕੇਂਦਰੀ ਸਕੀਮਾਂ)",
+    "ur": "دیگر ریاستیں (مرکزی سکیمیں)",
+    "mr": "इतर राज्ये (केंद्रीय योजना)",
+    "kn": "ಇತರ ರಾಜ್ಯಗಳು (ಕೇಂದ್ರ ಯೋಜನೆಗಳು)",
+    "ta": "இதர மாநிலங்கள் (மத்திய அரசின் திட்டங்கள்)",
+    "te": "ఇతర రాష్ట్రాలు (కేంద్ర పథకాలు)",
+    "bn": "অন্যান্য রাজ্য (কেন্দ্রীয় প্রকল্প)"
+  },
+  "AI-powered assistant helping farmers across 10 Indian states discover schemes, verify documents, and apply in 14 languages.": {
+    "mwr": "भारत रा 10 राज्यां रा किसानां ने योजनावां शोधवा, कागज़ जांचवा अर 14 भासावां में आवेदन करवा में मदद करबा वाळो AI सहायक।",
+    "raj": "भारत रा 10 राज्यां रा किसानां ने योजनावां शोधवा, कागज़ जांचवा अर 14 भासावां में आवेदन करवा में मदद करबा वाळो AI सहायक।",
+    "gu": "ભારતના 10 રાજ્યોના ખેડૂતોને યોજનાઓ શોધવા, દસ્તાવેજો ચકાસવા અને 14 ભાષાઓમાં અરજી કરવામાં મદદ કરતું AI સહાયક.",
+    "mew": "भारत रा 10 राज्यां रा किसानां ने योजनावां ढूंढवा, कागज़ जांचवा अर 14 भासावां में फॉर्म भरबा में मदद करवा वाळो AI सहायक।",
+    "hdti": "भारत का 10 राज्यां का किसानां ने योजनावां ढूंढबा, कागज़ जांचबा अर 14 भासावां में आवेदन करवा में मदद करबा वाळो AI सहायक।",
+    "pa": "ਭਾਰਤ ਦੇ 10 ਰਾਜਾਂ ਦੇ ਕਿਸਾਨਾਂ ਨੂੰ ਸਕੀਮਾਂ ਲੱਭਣ, ਦਸਤਾਵੇਜ਼ਾਂ ਦੀ ਜਾਂਚ ਕਰਨ ਅਤੇ 14 ਭਾਸ਼ਾਵਾਂ ਵਿੱਚ ਅਰਜ਼ੀ ਦੇਣ ਵਿੱਚ ਮਦਦ ਕਰਨ ਵਾਲਾ AI ਸਹਾਇਕ।",
+    "ur": "بھارت کی 10 ریاستوں کے کسانوں کو سکیمیں تلاش کرنے، دستاویزات کی تصدیق کرنے اور 14 زبانوں میں درخواست دینے میں مدد کرنے والا AI اسسٹنٹ۔",
+    "mr": "भारतातील 10 राज्यांमधील शेतकऱ्यांना योजना शोधण्यासाठी, कागदपत्रे तपासण्यासाठी आणि 14 भाषांमध्ये अर्ज करण्यासाठी मदत करणारा AI सहाय्यक.",
+    "kn": "ಭಾರತದ 10 ರಾಜ್ಯಗಳ ರೈತರಿಗೆ ಯೋಜನೆಗಳನ್ನು ಹುಡುಕಲು, ದಾಖಲೆಗಳನ್ನು ಪರಿಶೀಲಿಸಲು ಮತ್ತು 14 ಭಾಷೆಗಳಲ್ಲಿ ಅರ್ಜಿ ಸಲ್ಲಿಸಲು ನೆರವಾಗುವ AI ಸಹಾಯಕ.",
+    "ta": "இந்தியாவின் 10 மாநில விவசாயிகளுக்கு திட்டங்களைக் கண்டறியவும், ஆவணங்களைச் சரிபார்க்கவும், 14 மொழிகளில் விண்ணப்பிக்கவும் உதவும் AI உதவிக்கூறு.",
+    "te": "భారతదేశంలోని 10 రాష్ట్రాల రైతులకు పథకాలను కనుగొనడం, పత్రాలను తనిఖీ చేయడం మరియు 14 భాషల్లో దరఖాస్తు చేసుకోవడంలో సహాయపడే AI సహాయకుడు.",
+    "bn": "ভারতের ১০টি রাজ্যের কৃষকদের প্রকল্প খুঁজতে, নথি যাচাই করতে এবং ১৪টি ভাষায় আবেদন করতে সাহায্যকারী AI সহকারী।"
+  },
+  "Find Central and state government schemes across 10 major Indian states.": {
+    "mwr": "भारत रा 10 मुख्या राज्यां री केंद्र अर राज्य सरकार री योजनावां शोधो।",
+    "raj": "भारत रा 10 मुख्य राज्यां री केंद्र अर राज्य सरकार री योजनावां शोधो।",
+    "gu": "ભારતના 10 મુખ્ય રાજ્યોની કેન્દ્ર અને રાજ્ય સરકારની યોજનાઓ શોધો.",
+    "mew": "भारत रा 10 मुख्य राज्यां री केंद्र अर राज्य सरकार री योजनावां ढूंढो।",
+    "hdti": "भारत का 10 मुख्य राज्यां की केंद्र अर राज्य सरकार की योजनावां ढूंढो।",
+    "pa": "ਭਾਰਤ ਦੇ 10 ਮੁੱਖ ਰਾਜਾਂ ਦੀਆਂ ਕੇਂਦਰ ਅਤੇ ਰਾਜ ਸਰਕਾਰ ਦੀਆਂ ਸਕੀਮਾਂ ਲੱਭੋ।",
+    "ur": "بھارت کی 10 اہم ریاستوں کی مرکزی اور ریاستی سرکاری سکیمیں تلاش کریں۔",
+    "mr": "भारतातील 10 प्रमुख राज्यांमधील केंद्र आणि राज्य सरकारच्या योजना शोधा.",
+    "kn": "ಭಾರತದ 10 ಪ್ರಮುಖ ರಾಜ್ಯಗಳ ಕೇಂದ್ರ ಮತ್ತು ರಾಜ್ಯ ಸರ್ಕಾರದ ಯೋಜನೆಗಳನ್ನು ಹುಡುಕಿ.",
+    "ta": "இந்தியாவின் 10 முக்கிய மாநிலங்களின் மத்திய மற்றும் மாநில அரசுத் திட்டங்களைக் கண்டறியவும்.",
+    "te": "భారతదేశంలోని 10 ప్రధాన రాష్ట్రాల కేంద్ర మరియు రాష్ట్ర ప్రభుత్వ పథకాలను కనుగొనండి.",
+    "bn": "ভারতের ১০টি প্রধান রাজ্যের কেন্দ্র ও রাজ্য সরকারের প্রকল্পগুলি খুঁজুন।"
+  },
+  "10 States + Central": {
+    "mwr": "10 राज्य + केंद्र",
+    "raj": "10 राज्य + केंद्र",
+    "gu": "10 રાજ્યો + કેન્દ્ર",
+    "mew": "10 राज्य + केंद्र",
+    "hdti": "10 राज्य + केंद्र",
+    "pa": "10 ਰਾਜ + ਕੇਂਦਰ",
+    "ur": "10 ریاستیں + مرکز",
+    "mr": "10 राज्ये + केंद्र",
+    "kn": "10 ರಾಜ್ಯಗಳು + ಕೇಂದ್ರ",
+    "ta": "10 மாநிலங்கள் + மத்திய அரசு",
+    "te": "10 రాష్ట్రాలు + కేంద్రం",
+    "bn": "১০টি রাজ্য + কেন্দ্র"
+  },
+  "14 Languages": {
+    "mwr": "14 भासावां",
+    "raj": "14 भासावां",
+    "gu": "14 ભાષાઓ",
+    "mew": "14 भासावां",
+    "hdti": "14 भासावां",
+    "pa": "14 ਭਾਸ਼ਾਵਾਂ",
+    "ur": "14 زبانیں",
+    "mr": "14 भाषा",
+    "kn": "14 ಭಾಷೆಗಳು",
+    "ta": "14 மொழிகள்",
+    "te": "14 భాషలు",
+    "bn": "১৪টি ভাষা"
+  },
+  "Built for India's Farmers Across 10 States": {
+    "mwr": "भारत रा 10 राज्यां रा किसानां सातर बणायोड़ो",
+    "raj": "भारत रा 10 राज्यां रा किसानां सातर बणायोड़ो",
+    "gu": "ભારતના 10 રાજ્યોના ખેડૂતો માટે બનાવેલ",
+    "mew": "भारत रा 10 राज्यां रा किसानां वास्ते बणायोड़ो",
+    "hdti": "भारत का 10 राज्यां का किसानां का ताईं बणायो गयो",
+    "pa": "ਭਾਰਤ ਦੇ 10 ਰਾਜਾਂ ਦੇ ਕਿਸਾਨਾਂ ਲਈ ਬਣਾਇਆ ਗਿਆ",
+    "ur": "بھارت کی 10 ریاستوں کے کسانوں کے لیے بنایا گیا",
+    "mr": "भारतातील 10 राज्यांमधील शेतकऱ्यांसाठी तयार केलेले",
+    "kn": "ಭಾರತದ 10 ರಾಜ್ಯಗಳ ರೈತರಿಗಾಗಿ ನಿರ್ಮಿಸಲಾಗಿದೆ",
+    "ta": "இந்தியாவின் 10 மாநில விவசாயிகளுக்காக உருவாக்கப்பட்டது",
+    "te": "భారతదేశంలోని 10 రాష్ట్రాల రైతుల కోసం రూపొందించబడింది",
+    "bn": "ভারতের ১০টি রাজ্যের কৃষকদের জন্য তৈরি"
+  },
+  "Browse Central and State schemes across 10 major Indian states": {
+    "mwr": "भारत रा 10 मुख्य राज्यां अर केंद्र री किसाण योजनावां देखो",
+    "raj": "भारत रा 10 मुख्य राज्यां अर केंद्र री किसाण योजनावां देखो",
+    "gu": "ભારતના 10 મુખ્ય રાજ્યો અને કેન્દ્ર સરકારની ખેડૂત યોજનાઓ જુઓ",
+    "mew": "भारत रा 10 मुख्य राज्यां अर केंद्र री किसाण योजनावां देखो",
+    "hdti": "भारत का 10 मुख्य राज्यां अर केंद्र की किसान योजनावां देखो",
+    "pa": "ਭਾਰਤ ਦੇ 10 ਮੁੱਖ ਰਾਜਾਂ ਅਤੇ ਕੇਂਦਰ ਦੀਆਂ ਕਿਸਾਨ ਸਕੀਮਾਂ ਵੇਖੋ",
+    "ur": "بھارت کی 10 اہم ریاستوں اور مرکز کی کسان سکیمیں دیکھیں",
+    "mr": "भारतातील 10 प्रमुख राज्ये आणि केंद्राच्या शेतकरी योजना पहा",
+    "kn": "ಭಾರತದ 10 ಪ್ರಮುಖ ರಾಜ್ಯಗಳು ಮತ್ತು ಕೇಂದ್ರದ ರೈತ ಯೋಜನೆಗಳನ್ನು ವೀಕ್ಷಿಸಿ",
+    "ta": "இந்தியாவின் 10 முக்கிய மாநிலங்கள் மற்றும் மத்திய அரசின் விவசாயத் திட்டங்களை உலாவவும்",
+    "te": "భారతదేశంలోని 10 ప్రధాన రాష్ట్రాలు మరియు కేంద్ర రైతు పథకాలను చూడండి",
+    "bn": "ভারতের ১০টি প্রধান রাজ্য এবং কেন্দ্রীয় কৃষক প্রকল্পগুলি ব্রাউজ করুন"
+  },
+  "State Schemes": {
+    "mwr": "राज्य री योजनावां",
+    "raj": "राज्य री योजनावां",
+    "gu": "રાજ્યની યોજનાઓ",
+    "mew": "राज्य री योजनावां",
+    "hdti": "राज्य की योजनावां",
+    "pa": "ਰਾਜ ਦੀਆਂ ਸਕੀਮਾਂ",
+    "ur": "ریاستی سکیمیں",
+    "mr": "राज्य योजना",
+    "kn": "ರಾಜ್ಯ ಯೋಜನೆಗಳು",
+    "ta": "மாநிலத் திட்டங்கள்",
+    "te": "రాష్ట్ర పథకాలు",
+    "bn": "রাজ্য প্রকল্প"
+  },
+  "All 10 States": {
+    "mwr": "सगळा 10 राज्य",
+    "raj": "सगळा 10 राज्य",
+    "gu": "તમામ 10 રાજ્યો",
+    "mew": "सगळा 10 राज्य",
+    "hdti": "सगळा 10 राज्य",
+    "pa": "ਸਾਰੇ 10 ਰਾਜ",
+    "ur": "تمام 10 ریاستیں",
+    "mr": "सर्व 10 राज्ये",
+    "kn": "ಎಲ್ಲಾ 10 ರಾಜ್ಯಗಳು",
+    "ta": "அனைத்து 10 மாநிலங்கள்",
+    "te": "అన్ని 10 రాష్ట్రాలు",
+    "bn": "সমস্ত ১০টি রাজ্য"
+  },
+  "State CSC / e-Mitra & Krishi Vigyan Kendra Locator": {
+    "mwr": "राज्य CSC / e-Mitra अर कृषि विज्ञान केंद्र लभाओ",
+    "raj": "राज्य CSC / e-Mitra अर कृषि विज्ञान केंद्र शोधो",
+    "gu": "રાજ્ય CSC / e-Mitra અને કૃષિ વિજ્ઞાન કેન્દ્ર લોકેટર",
+    "mew": "राज्य CSC / e-Mitra अर कृषि विज्ञान केंद्र ढूंढो",
+    "hdti": "राज्य CSC / e-Mitra अर कृषि विज्ञान केंद्र लोकेटर",
+    "pa": "ਰਾਜ CSC / e-Mitra ਅਤੇ ਕ੍ਰਿਸ਼ੀ ਵਿਗਿਆਨ ਕੇਂਦਰ ਲੋਕੇਟਰ",
+    "ur": "ریاستی CSC / e-Mitra اور کرشی وگیان کیندر لوکیٹر",
+    "mr": "राज्य CSC / e-Mitra आणि कृषी विज्ञान केंद्र शोधक",
+    "kn": "ರಾಜ್ಯ CSC / e-Mitra ಮತ್ತು ಕೃಷಿ ವಿಜ್ಞಾನ ಕೇಂದ್ರ ಶೋಧಕ",
+    "ta": "மாநில CSC / e-Mitra மற்றும் வேளாண் அறிவியல் மைய இருப்பிடம்",
+    "te": "రాష్ట్ర CSC / e-Mitra మరియు కృషి విజ్ఞాన కేంద్రం లోకేటర్",
+    "bn": "রাজ্য CSC / e-Mitra এবং কৃষি বিজ্ঞান কেন্দ্র লোকেটর"
+  },
+  "Select Your State": {
+    "mwr": "आपरो राज्य चुणो",
+    "raj": "आपणो राज्य चुणो",
+    "gu": "તમારું રાજ્ય પસંદ કરો",
+    "mew": "तमारो राज्य चुणो",
+    "hdti": "तमारो राज्य चुणो",
+    "pa": "ਆਪਣਾ ਰਾਜ ਚੁਣੋ",
+    "ur": "اپنی ریاست منتخب کریں",
+    "mr": "आपले राज्य निवडा",
+    "kn": "ನಿಮ್ಮ ರಾಜ್ಯವನ್ನು ಆಯ್ಕೆಮಾಡಿ",
+    "ta": "உங்கள் மாநிலத்தைத் தேர்ந்தெடுக்கவும்",
+    "te": "మీ రాష్ట్రాని ఎంచుకోండి",
+    "bn": "আপনার রাজ্য নির্বাচন করুন"
+  },
+  "Find Nearest Kiosk": {
+    "mwr": "नजीक रो केंद्र शोधो",
+    "raj": "नजीक रो केंद्र शोधो",
+    "gu": "નજીકનું કેન્દ્ર શોધો",
+    "mew": "पास रो केंद्र ढूंढो",
+    "hdti": "पास को केंद्र ढूंढो",
+    "pa": "ਨੇੜਲਾ ਕੇਂਦਰ ਲੱਭੋ",
+    "ur": "قریبی مرکز تلاش کریں",
+    "mr": "जवळचे केंद्र शोधा",
+    "kn": "ಹತ್ತಿರದ ಕೇಂದ್ರವನ್ನು ಹುಡುಕಿ",
+    "ta": "அருகிலுள்ள மையத்தைக் கண்டறியவும்",
+    "te": "సమీప కేంద్రాన్ని కనుగొనండి",
+    "bn": "নিকটবর্তী কেন্দ্র খুঁজুন"
+  },
+  "State Portal": {
+    "mwr": "राज्य पोर्टल",
+    "raj": "राज्य पोर्टल",
+    "gu": "રાજ્ય પોર્ટલ",
+    "mew": "राज्य पोर्टल",
+    "hdti": "राज्य पोर्टल",
+    "pa": "ਰਾਜ ਪੋਰਟਲ",
+    "ur": "ریاستی پورٹل",
+    "mr": "राज्य पोर्टल",
+    "kn": "ರಾಜ್ಯ ಪೋರ್ಟಲ್",
+    "ta": "மாநில இணையதளம்",
+    "te": "రాష్ట్ర పోర్టల్",
+    "bn": "রাজ্য পোর্টাল"
+  },
+  "Gujarat": {
+    "mwr": "गुजरात",
+    "raj": "गुजरात",
+    "gu": "ગુજરાત",
+    "mew": "गुजरात",
+    "hdti": "गुजरात",
+    "pa": "ਗੁਜਰਾਤ",
+    "ur": "گجرات",
+    "mr": "गुजरात",
+    "kn": "ಗುಜರಾತ್",
+    "ta": "குஜராத்",
+    "te": "గుజరాత్",
+    "bn": "গুজরাট"
+  },
+  "Maharashtra": {
+    "mwr": "महाराष्ट्र",
+    "raj": "महाराष्ट्र",
+    "gu": "મહારાષ્ટ્ર",
+    "mew": "महाराष्ट्र",
+    "hdti": "महाराष्ट्र",
+    "pa": "ਮਹਾਰਾਸ਼ਟਰ",
+    "ur": "مہاراشٹر",
+    "mr": "महाराष्ट्र",
+    "kn": "ಮಹಾರಾಷ್ಟ್ರ",
+    "ta": "மகாராஷ்டிரா",
+    "te": "మహారాష్ట్ర",
+    "bn": "মহারাষ্ট্র"
+  },
+  "Karnataka": {
+    "mwr": "कर्नाटक",
+    "raj": "कर्नाटक",
+    "gu": "કર્ણાટક",
+    "mew": "कर्नाटक",
+    "hdti": "कर्नाटक",
+    "pa": "ਕਰਨਾਟਕ",
+    "ur": "کرناٹک",
+    "mr": "कर्नाटक",
+    "kn": "ಕರ್ನಾಟಕ",
+    "ta": "கர்நாடகா",
+    "te": "కర్ణాటక",
+    "bn": "কর্ণাটক"
+  },
+  "Madhya Pradesh": {
+    "mwr": "मध्य प्रदेश",
+    "raj": "मध्य प्रदेश",
+    "gu": "મધ્ય પ્રદેશ",
+    "mew": "मध्य प्रदेश",
+    "hdti": "मध्य प्रदेश",
+    "pa": "ਮੱਧ ਪ੍ਰਦੇਸ਼",
+    "ur": "مدھیہ پردیش",
+    "mr": "मध्य प्रदेश",
+    "kn": "ಮಧ್ಯಪ್ರದೇಶ",
+    "ta": "மத்தியப் பிரதேசம்",
+    "te": "మధ్యప్రదేశ్",
+    "bn": "মধ্যপ্রদেশ"
+  },
+  "Uttar Pradesh": {
+    "mwr": "उत्तर प्रदेश",
+    "raj": "उत्तर प्रदेश",
+    "gu": "ઉત્તર પ્રદેશ",
+    "mew": "उत्तर प्रदेश",
+    "hdti": "उत्तर प्रदेश",
+    "pa": "ਉੱਤਰ ਪ੍ਰਦੇਸ਼",
+    "ur": "اتر پردیش",
+    "mr": "उत्तर प्रदेश",
+    "kn": "ಉತ್ತರ ಪ್ರದೇಶ",
+    "ta": "உத்தரப் பிரதேசம்",
+    "te": "ఉత్తరప్రదేశ్",
+    "bn": "উত্তরপ্রদেশ"
+  },
+  "Punjab": {
+    "mwr": "पंजाब",
+    "raj": "पंजाब",
+    "gu": "પંજાબ",
+    "mew": "पंजाब",
+    "hdti": "पंजाब",
+    "pa": "ਪੰਜਾਬ",
+    "ur": "پنجاب",
+    "mr": "पंजाब",
+    "kn": "ಪಂಜಾಬ್",
+    "ta": "பஞ்சாப்",
+    "te": "పంజాబ్",
+    "bn": "পাঞ্জাব"
+  },
+  "Tamil Nadu": {
+    "mwr": "तमिलनाडु",
+    "raj": "तमिलनाडु",
+    "gu": "તમિલનાડુ",
+    "mew": "तमिलनाडु",
+    "hdti": "तमिलनाडु",
+    "pa": "ਤਮਿਲ ਨਾਡੂ",
+    "ur": "تامل ناڈو",
+    "mr": "तमिळनाडू",
+    "kn": "ತಮಿಳುನಾಡು",
+    "ta": "தமிழ்நாடு",
+    "te": "తమిళనాడు",
+    "bn": "তামিলনাড়ু"
+  },
+  "Andhra Pradesh": {
+    "mwr": "आंध्र प्रदेश",
+    "raj": "आंध्र प्रदेश",
+    "gu": "આંધ્ર પ્રદેશ",
+    "mew": "आंध्र प्रदेश",
+    "hdti": "आंध्र प्रदेश",
+    "pa": "ਆਂਧਰਾ ਪ੍ਰਦੇਸ਼",
+    "ur": "آندھرا پردیش",
+    "mr": "आंध्र प्रदेश",
+    "kn": "ಆಂಧ್ರ ಪ್ರದೇಶ",
+    "ta": "ஆந்திரப் பிரதேசம்",
+    "te": "ఆంధ్రప్రదేశ్",
+    "bn": "অন্ধ্রপ্রদেশ"
+  },
+  "West Bengal": {
+    "mwr": "पश्चिम बंगाल",
+    "raj": "पश्चिम बंगाल",
+    "gu": "પશ્ચિમ બંગાળ",
+    "mew": "पश्चिम बंगाल",
+    "hdti": "पश्चिम बंगाल",
+    "pa": "ਪੱਛਮੀ ਬੰਗਾਲ",
+    "ur": "مغربی بنگال",
+    "mr": "पश्चिम बंगाल",
+    "kn": "ಪಶ್ಚಿಮ ಬಂಗಾಳ",
+    "ta": "மேற்கு வங்கம்",
+    "te": "పశ్చిమ బెంగాల్",
+    "bn": "পশ্চিমবঙ্গ"
+  },
+  "Kisan Call Centre (All India)": {
+    "mwr": "किसान कॉल सेंटर (अखिल भारतीय)",
+    "raj": "किसान कॉल सेंटर (सगळा भारत)",
+    "gu": "કિસાન કોલ સેન્ટર (અખિલ ભારતીય)",
+    "mew": "किसान कॉल सेंटर (अखिल भारतीय)",
+    "hdti": "किसान कॉल सेंटर (पूरा भारत)",
+    "pa": "ਕਿਸਾਨ ਕਾਲ ਸੈਂਟਰ (ਆਲ ਇੰਡੀਆ)",
+    "ur": "کسان کال سینٹر (آل انڈیا)",
+    "mr": "किसान कॉल सेंटर (अखिल भारतीय)",
+    "kn": "ಕಿಸಾನ್ ಕಾಲ್ ಸೆಂಟರ್ (ಅಖಿಲ ಭಾರತ)",
+    "ta": "கிஸான் கால் சென்டர் (அனைத்திந்திய)",
+    "te": "కిసాన్ కాల్ సెంటర్ (అఖిల భారత)",
+    "bn": "কিসান কল সেন্টার (সর্বভারতীয়)"
+  },
+  "Free agricultural, crop disease, seed, and scheme guidance across all Indian states & regional languages": {
+    "mwr": "भारत रा सगळा राज्यां अर प्रादेशिक भासावां में खेती, फसल रो रोग, बीज अर सरकारी योजनावां री मुफत सलाह",
+    "raj": "भारत रा सगळा राज्यां अर प्रादेशिक भासावां में खेती, फसल रो रोग, बीज अर योजनावां री मुफत सलाह",
+    "gu": "ભારતના તમામ રાજ્યો અને પ્રાદેશિક ભાષાઓમાં ખેતી, પાકના રોગ, બિયારણ અને યોજનાઓનું મફત માર્ગદર્શન",
+    "mew": "भारत रा सगळा राज्यां में खेती, फसल रोग, बीज ने सरकारी योजनावां री मुफत सलाह",
+    "hdti": "भारत का सगळा राज्यां म खेती, फसल बीमारी, बीज अर योजनावां की मुफत सलाह",
+    "pa": "ਭਾਰਤ ਦੇ ਸਾਰੇ ਰਾਜਾਂ ਅਤੇ ਖੇਤਰੀ ਭਾਸ਼ਾਵਾਂ ਵਿੱਚ ਖੇਤੀਬਾੜੀ, ਫ਼ਸਲ ਦੇ ਰੋਗ, ਬੀਜ ਅਤੇ ਸਕੀਮਾਂ ਦੀ ਮੁਫ਼ਤ ਜਾਣਕਾਰੀ",
+    "ur": "تمام ہندوستانی ریاستوں اور علاقائی زبانوں میں مفت زراعت، فصل کی بیماری، بیج اور اسکیم کی رہنمائی",
+    "mr": "भारतातील सर्व राज्ये व प्रादेशिक भाषांमध्ये शेती, पिकांवरील रोग, बियाणे आणि योजनांबाबत मोफत मार्गदर्शन",
+    "kn": "ಭಾರತದ ಎಲ್ಲಾ ರಾಜ್ಯಗಳು ಮತ್ತು ಪ್ರಾದೇಶಿಕ ಭಾಷೆಗಳಲ್ಲಿ ಉಚಿತ ಕೃಷಿ, ಬೆಳೆ ರೋಗ, ಬೀಜ ಮತ್ತು ಯೋಜನೆಗಳ ಮಾರ್ಗದರ್ಶನ",
+    "ta": "அனைத்து இந்திய மாநிலங்கள் & மாநில மொழிகளில் இலவச விவசாயம், பயிர் நோய், விதை மற்றும் திட்ட வழிகாட்டுதல்",
+    "te": "అన్ని భారతీయ రాష్ట్రాలు & ప్రాంతీయ భాషలలో ఉచిత వ్యవసాయం, పంట తెగుళ్లు, విత్తనాలు మరియు పథకాల మార్గదర్శకత్వం",
+    "bn": "সমস্ত ভারতীয় রাজ্য এবং আঞ্চলিক ভাষায় বিনামূল্যে কৃষি, ফসলের রোগ, বীজ এবং সরকারি প্রকল্পের নির্দেশিকা"
+  },
+  "PM-KISAN National Helpline": {
+    "mwr": "PM-KISAN राष्ट्रीय हेल्पलाइन",
+    "raj": "PM-KISAN राष्ट्रीय हेल्पलाइन",
+    "gu": "PM-KISAN રાષ્ટ્રીય હેલ્પલાઇન",
+    "mew": "PM-KISAN राष्ट्रीय हेल्पलाइन",
+    "hdti": "PM-KISAN राष्ट्रीय हेल्पलाइन",
+    "pa": "PM-KISAN ਰਾਸ਼ਟਰੀ ਹੈਲਪਲਾਈਨ",
+    "ur": "PM-KISAN قومی ہیلپ لائن",
+    "mr": "PM-KISAN राष्ट्रीय हेल्पलाइन",
+    "kn": "PM-KISAN ರಾಷ್ಟ್ರೀಯ ಸಹಾಯವಾಣಿ",
+    "ta": "PM-KISAN தேசிய உதவி எண்",
+    "te": "PM-KISAN జాతీయ హెల్ప్‌లైన్",
+    "bn": "PM-KISAN জাতীয় হেল্পলাইন"
+  },
+  "Rajasthan & MP Sampark Helpline": {
+    "mwr": "राजस्थान अर MP संपर्क हेल्पलाइन",
+    "raj": "राजस्थान अर MP संपर्क हेल्पलाइन",
+    "gu": "રાજસ્થાન અને MP સંપર્ક હેલ્પલાઇન",
+    "mew": "राजस्थान ने MP संपर्क हेल्पलाइन",
+    "hdti": "राजस्थान अर MP संपर्क हेल्पलाइन",
+    "pa": "ਰਾਜਸਥਾਨ ਅਤੇ MP ਸੰਪਰਕ ਹੈਲਪਲਾਈਨ",
+    "ur": "راجستھان اور MP رابطہ ہیلپ لائن",
+    "mr": "राजस्थान व MP संपर्क हेल्पलाइन",
+    "kn": "ರಾಜಸ್ಥಾನ ಮತ್ತು MP ಸಂಪರ್ಕ ಸಹಾಯವಾಣಿ",
+    "ta": "ராஜஸ்தான் & MP தொடர்புக் களம்",
+    "te": "రాజస్థాన్ & MP సంపర్క్ హెల్ప్‌లైన్",
+    "bn": "রাজস্থান এবং MP সম্পর্ক হেল্পলাইন"
+  },
+  "24x7 state schemes, Jan Aadhaar, Chiranjeevi, Pensions, Kisan Kalyan & kiosk grievances": {
+    "mwr": "24x7 राज्य री योजनावां, जन आधार, चिरंजीवी, पेंशन, किसान कल्याण अर ई-मित्र शिकायत निवारण",
+    "raj": "24x7 राज्य री योजनावां, जन आधार, चिरंजीवी, पेंशन, किसान कल्याण अर कियोस्क शिकायत समस्या समाधान",
+    "gu": "24x7 રાજ્યની યોજનાઓ, જન આધાર, ચિરંજીવી, પેન્શન, કિસાન કલ્યાણ અને કિયોસ્ક ફરિયાદો",
+    "mew": "24x7 राज्य री योजनावां, जन आधार, चिरंजीवी, पेंशन ने किसान कल्याण सहायता",
+    "hdti": "24x7 राज्य की योजनावां, जन आधार, चिरंजीवी, पेंशन अर ई-मित्र की शिकायत",
+    "pa": "24x7 ਰਾਜ ਦੀਆਂ ਸਕੀਮਾਂ, ਜਨ ਆਧਾਰ, ਚਿਰੰਜੀਵੀ, ਪੈਨਸ਼ਨ, ਕਿਸਾਨ ਕਲਿਆਣ ਅਤੇ ਕਿਓਸਕ ਸ਼ਿਕਾਇਤਾਂ",
+    "ur": "24x7 ریاستی اسکیمیں، جن آدھار، چرنجیوی، پینشن، کسان کلیان اور کیاسک شکایات",
+    "mr": "24x7 राज्य योजना, जन आधार, चिरंजीवी, पेन्शन, शेतकरी कल्याण व केंद्र तक्रारी",
+    "kn": "24x7 ರಾಜ್ಯದ ಯೋಜನೆಗಳು, ಜನ ಆಧಾರ್, ಚಿರಂಜೀವಿ, ಪಿಂಚಣಿ, ಕಿಸಾನ್ ಕಲ್ಯಾಣ ಮತ್ತು ಕಿಯಾಸ್ಕ್ ಕುಂದುಕೊರತೆಗಳು",
+    "ta": "24x7 மாநில திட்டங்கள், ஜன ஆதார், சிரஞ்சீவி, ஓய்வூதியம், கிஸான் கல்யாண் & சேவை மைய புகார்கள்",
+    "te": "24x7 రాష్ట్ర పథకాలు, జన్ ఆధార్, చిరంజీవి, పెన్షన్లు, కిసాన్ కళ్యాణ్ & కియోస్క్ ఫిర్యాదులు",
+    "bn": "২৪x৭ রাজ্য প্রকল্প, জন আধার, চিরঞ্জীবী, পেনশন, কিষাণ কল্যাণ এবং কিওস্ক অভিযোগ"
+  },
+  "Karnataka Raitha Mitra Helpline": {
+    "mwr": "कर्नाटक रैत मित्र हेल्पलाइन",
+    "raj": "कर्नाटक रैत मित्र हेल्पलाइन",
+    "gu": "કર્ણાટક રૈયત મિત્ર હેલ્પલાઇન",
+    "mew": "कर्नाटक रैत मित्र हेल्पलाइन",
+    "hdti": "कर्नाटक रैत मित्र हेल्पलाइन",
+    "pa": "ਕਰਨਾਟਕ ਰੈਤਾ ਮਿੱਤਰਾ ਹੈਲਪਲਾਈਨ",
+    "ur": "کرناٹک رَیتا مترا ہیلپ لائن",
+    "mr": "कर्नाटक रयत मित्र हेल्पलाइन",
+    "kn": "ಕರ್ನಾಟಕ ರೈತ ಮಿತ್ರ ಸಹಾಯವಾಣಿ",
+    "ta": "கர்நாடகா ரைதா மித்ரா உதவி எண்",
+    "te": "కర్ణాటక రైతు మిత్ర హెల్ప్‌లైన్",
+    "bn": "কর্ণাটক রাইতা মিত্র হেল্পলাইন"
+  },
+  "FRUITS farmer ID, Krishi Bhagya, Yashasvini & Karnataka agriculture support": {
+    "mwr": "FRUITS किसान ID, कृषि भाग्य, यशस्विनी अर कर्नाटक कृषि सहायता",
+    "raj": "FRUITS किसान ID, कृषि भाग्य, यशस्विनी अर कर्नाटक कृषि सहायता",
+    "gu": "FRUITS ખેડૂત ID, કૃષિ ભાગ્ય, યશસ્વિની અને કર્ણાટક કૃષિ સહાય",
+    "mew": "FRUITS किसान ID, कृषि भाग्य, यशस्विनी ने कर्नाटक कृषि सहायता",
+    "hdti": "FRUITS किसान ID, कृषि भाग्य, यशस्विनी अर कर्नाटक कृषि सहायता",
+    "pa": "FRUITS ਕਿਸਾਨ ID, ਕ੍ਰਿਸ਼ੀ ਭਾਗਿਆ, ਯਸ਼ਸਵਿਨੀ ਅਤੇ ਕਰਨਾਟਕ ਖੇਤੀਬਾੜੀ ਸਹਾਇਤਾ",
+    "ur": "FRUITS کسان ID، کرشی بھاگیہ، یشسونی اور کرناٹک زراعت سپورٹ",
+    "mr": "FRUITS शेतकरी ID, कृषी भाग्य, यशस्विनी व कर्नाटक कृषी मदत",
+    "kn": "FRUITS ರೈತ ID, ಕೃಷಿ ಭಾಗ್ಯ, ಯಶಸ್ವಿನಿ ಮತ್ತು ಕರ್ನಾಟಕ ಕೃಷಿ ಬೆಂಬಲ",
+    "ta": "FRUITS விவசாயி ID, கிருஷி பாக்யா, யஷஸ்வினி & கர்நாடக விவசாய உதவி",
+    "te": "FRUITS రైతు ID, కృషి భాగ్య, యశస్విని & కర్ణాటక వ్యవసాయ సహాయం",
+    "bn": "FRUITS কৃষক ID, কৃষি ভাগ্য, যশস্বিনী এবং কর্ণাটক কৃষি সহায়তা"
+  },
+  "Maharashtra Agri / Namo Shetkari Helpline": {
+    "mwr": "महाराष्ट्र कृषि / नमो शेतकरी हेल्पलाइन",
+    "raj": "महाराष्ट्र कृषि / नमो शेतकरी हेल्पलाइन",
+    "gu": "મહારાષ્ટ્ર કૃષિ / નમો શેતકરી હેલ્પલાઇન",
+    "mew": "महाराष्ट्र कृषि / नमो शेतकरी हेल्पलाइन",
+    "hdti": "महाराष्ट्र कृषि / नमो शेतकरी हेल्पलाइन",
+    "pa": "ਮਹਾਰਾਸ਼ਟਰ ਖੇਤੀਬਾੜੀ / ਨਮੋ ਸ਼ੇਤਕਰੀ ਹੈਲਪਲਾਈਨ",
+    "ur": "مہاراشٹر کرشی / نمو شیتکاری ہیلپ لائن",
+    "mr": "महाराष्ट्र कृषी / नमो शेतकरी हेल्पलाइन",
+    "kn": "ಮಹಾರಾಷ್ಟ್ರ ಕೃಷಿ / ನಮೋ ಶೇತ್ಕರಿ ಸಹಾಯವಾಣಿ",
+    "ta": "மகாராஷ்டிரா விவசாயம் / நமோ ஷேத்கரி உதவி எண்",
+    "te": "మహారాష్ట్ర అగ్రి / నమో షేత్కారీ హెల్ప్‌లైన్",
+    "bn": "মহারাষ্ট্র কৃষি / নমো শেতকারী হেল্পলাইন"
+  },
+  "Namo Shetkari installments, MahaDBT farm subsidies & crop advisory": {
+    "mwr": "नमो शेतकरी हप्ता, MahaDBT कृषि सब्सिडी अर फसल री सलाह",
+    "raj": "नमो शेतकरी किश्त, MahaDBT कृषि सब्सिडी अर फसल सलाह",
+    "gu": "નમો શેતકરી હપ્તા, MahaDBT કૃષિ સબસિડી અને પાક સલાહ",
+    "mew": "नमो शेतकरी किश्त, MahaDBT कृषि सब्सिडी ने फसल सलाह",
+    "hdti": "नमो शेतकरी किश्त, MahaDBT कृषि सब्सिडी अर फसल की सलाह",
+    "pa": "ਨਮੋ ਸ਼ੇਤਕਰੀ ਕਿਸ਼ਤਾਂ, MahaDBT ਖੇਤੀਬਾੜੀ ਸਬਸਿਡੀ ਅਤੇ ਫ਼ਸਲ ਸਲਾਹ",
+    "ur": "نمو شیتکاری قسطیں، MahaDBT زرعی سبسیڈی اور فصل کا مشورہ",
+    "mr": "नमो शेतकरी हप्ते, MahaDBT शेती सबसिडी व पीक सल्ला",
+    "kn": "ನಮೋ ಶೇತ್ಕರಿ ಕಂತುಗಳು, MahaDBT ಕೃಷಿ ಸಬ್ಸಿಡಿ ಮತ್ತು ಬೆಳೆ ಸಲಹೆ",
+    "ta": "நமோ ஷேத்கரி தவணைகள், MahaDBT விவசாய மானியம் & பயிர் ஆலோசனை",
+    "te": "నమో షేత్కారీ వాయిదాలు, MahaDBT వ్యవసాయ సబ్సిడీలు & పంట సలహాలు",
+    "bn": "নমো শেতকারী কিস্তি, MahaDBT কৃষি ভর্তুকি এবং ফসল পরামর্শ"
+  },
+  "Tamil Nadu Uzhavan Agri Helpline": {
+    "mwr": "तमिलनाडु उझावन कृषि हेल्पलाइन",
+    "raj": "तमिलनाडु उझावन कृषि हेल्पलाइन",
+    "gu": "તમિલનાડુ ઉઝાવાન કૃષિ હેલ્પલાઇન",
+    "mew": "तमिलनाडु उझावन कृषि हेल्पलाइन",
+    "hdti": "तमिलनाडु उझावन कृषि हेल्पलाइन",
+    "pa": "ਤਾਮਿਲਨਾਡੂ ਉਜ਼ਾਵਨ ਖੇਤੀਬਾੜੀ ਹੈਲਪਲਾਈਨ",
+    "ur": "تامل ناڈو اذاون کرشی ہیلپ لائن",
+    "mr": "तमिळनाडू उझावन कृषी हेल्पलाइन",
+    "kn": "ತಮಿಳುನಾಡು ಉಳವನ್ ಕೃಷಿ ಸಹಾಯವಾಣಿ",
+    "ta": "தமிழ்நாடு உழவன் உழவர் உதவி எண்",
+    "te": "తమిళనాడు ఉళవన్ అగ్రి హెల్ప్‌లైన్",
+    "bn": "তামিলনাড়ু உழவன் (উজ়াভান) কৃষি হেল্পলাইন"
+  },
+  "Free farm electricity, 100% micro-irrigation & KAVIADP scheme support": {
+    "mwr": "मुफत खेती री बिजली, 100% सूक्ष्म सिंचाई अर KAVIADP योजना सहायता",
+    "raj": "मुफत कृषि बिजली, 100% सूक्ष्म सिंचाई अर KAVIADP योजना सहायता",
+    "gu": "મફત કૃષિ વીજળી, 100% સૂક્ષ્મ પિયત અને KAVIADP યોજના સહાય",
+    "mew": "मुफत कृषि बिजली, 100% सूक्ष्म सिंचाई ने KAVIADP योजना सहायता",
+    "hdti": "मुफत कृषि बिजली, 100% सूक्ष्म सिंचाई अर KAVIADP योजना सहायता",
+    "pa": "ਮੁਫ਼ਤ ਖੇਤੀਬਾੜੀ ਬਿਜਲੀ, 100% ਮਾਈਕ੍ਰੋ-ਸਿੰਚਾਈ ਅਤੇ KAVIADP ਸਕੀਮ ਸਹਾਇਤਾ",
+    "ur": "مفت زرعی بجلی، 100% مائیکرو آبپاشی اور KAVIADP اسکیم سپورٹ",
+    "mr": "मोफत शेती वीज, १००% सूक्ष्म सिंचन व KAVIADP योजना मदत",
+    "kn": "ಉಚಿತ ಕೃಷಿ ವಿದ್ಯುತ್, 100% ಸೂಕ್ಷ್ಮ ನೀರಾವರಿ ಮತ್ತು KAVIADP ಯೋಜನೆ ಬೆಂಬಲ",
+    "ta": "இலவச விவசாய மின்சாரம், 100% சொட்டுநீர் பாசனம் & KAVIADP திட்ட உதவி",
+    "te": "ఉచిత వ్యవసాయ విద్యుత్, 100% బిందు సేద్యం & KAVIADP పథకం సహాయం",
+    "bn": "বিনামূল্যে কৃষি বিদ্যুৎ, ১০০% ক্ষুদ্র সেচ এবং KAVIADP প্রকল্প সহায়তা"
+  },
+  "Andhra Pradesh RBK Farmer Helpline": {
+    "mwr": "आंध्र प्रदेश RBK किसान हेल्पलाइन",
+    "raj": "आंध्र प्रदेश RBK किसान हेल्पलाइन",
+    "gu": "આંધ્રપ્રદેશ RBK ખેડૂત હેલ્પલાઇન",
+    "mew": "आंध्र प्रदेश RBK किसान हेल्पलाइन",
+    "hdti": "आंध्र प्रदेश RBK किसान हेल्पलाइन",
+    "pa": "ਆਧ੍ਰ ਪ੍ਰਦੇਸ਼ RBK ਕਿਸਾਨ ਹੈਲਪਲਾਈਨ",
+    "ur": "آندھرا پردیش RBK کسان ہیلپ لائن",
+    "mr": "आंध्र प्रदेश RBK शेतकरी हेल्पलाइन",
+    "kn": "ಆಂಧ್ರ ಪ್ರದೇಶ RBK ರೈತ ಸಹಾಯವಾಣಿ",
+    "ta": "ஆந்திரப் பிரதேசம் RBK விவசாயி உதவி எண்",
+    "te": "ఆంధ్రప్రదేశ్ RBK రైతు హెల్ప్‌లైన్",
+    "bn": "অন্ধ্রপ্রদেশ RBK কৃষক হেল্পলাইন"
+  },
+  "Annadata Sukhibhava, e-Crop booking, insurance & zero-interest loans": {
+    "mwr": "अन्नदाता सुखीभव, e-Crop बुकिंग, फसल बीमा अर ज़ीरो-ब्याज ऋण सहायता",
+    "raj": "अन्नदाता सुखीभव, e-Crop बुकिंग, फसल बीमा अर ज़ीरो-ब्याज ऋण सहायता",
+    "gu": "અન્નદાતા સુખીભવ, e-Crop બુકિંગ, પાક વીમો અને શૂન્ય-વ્યાજ લોન સહાય",
+    "mew": "अन्नदाता सुखीभव, e-Crop बुकिंग, फसल बीमा ने ज़ीरो-ब्याज ऋण सहायता",
+    "hdti": "अन्नदाता सुखीभव, e-Crop बुकिंग, फसल बीमा अर ज़ीरो-ब्याज ऋण सहायता",
+    "pa": "ਅੰਨਦਾਤਾ ਸੁਖੀਭਵਾ, e-Crop ਬੁਕਿੰਗ, ਫ਼ਸਲ ਬੀਮਾ ਅਤੇ ਜ਼ੀਰੋ-ਵਿਆਜ ਕਰਜ਼ਾ ਸਹਾਇਤਾ",
+    "ur": "ان داتا سکھی بھوا، e-Crop بکنگ، فصل کا بیمہ اور زیرو فیصد سود پر قرض کی رہنمائی",
+    "mr": "अन्नदाता सुखीभव, e-Crop बुकिंग, पीक विमा व शून्य टक्के व्याज कर्ज मदत",
+    "kn": "ಅನ್ನದಾತಾ ಸುಖೀಭವ, e-Crop ಬುಕಿಂಗ್, ಬೆಳೆ ವಿಮೆ ಮತ್ತು ಶೂನ್ಯ-ಬಡ್ಡಿ ಸಾಲ ಬೆಂಬಲ",
+    "ta": "அன்னதாதா சுகீபவா, e-Crop புக்கிங், பயிர் காப்பீடு & வட்டி இல்லாத கடன் உதவி",
+    "te": "అన్నదాత సుఖీభవ, e-Crop బుకింగ్, పంట బీమా & సున్నా వడ్డీ రుణాలు",
+    "bn": "অন্নদাতা সুখীভব, e-Crop বুকিং, ফসল বীমা এবং শূন্য-সুদে ঋণ সহায়তা"
+  },
+  "West Bengal Bangla Shasya Bima Helpline": {
+    "mwr": "पश्चिम बंगाल बांग्ला शस्य बीमा हेल्पलाइन",
+    "raj": "पश्चिम बंगाल बांग्ला शस्य बीमा हेल्पलाइन",
+    "gu": "પશ્ચિમ બંગાળ બાંગ્લા શસ્ય બીમા હેલ્પલાઇન",
+    "mew": "पश्चिम बंगाल बांग्ला शस्य बीमा हेल्पलाइन",
+    "hdti": "पश्चिम बंगाल बांग्ला शस्य बीमा हेल्पलाइन",
+    "pa": "ਪੱਛਮੀ ਬੰਗਾਲ ਬਾਗਲਾ ਸ਼ਸਯ ਬੀਮਾ ਹੈਲਪਲਾਈਨ",
+    "ur": "مغربی بنگال بنگلہ شسیہ بیما ہیلپ لائن",
+    "mr": "पश्चिम बंगाल बांग्ला शस्य विमा हेल्पलाइन",
+    "kn": "ಪಶ್ಚಿಮ ಬಂಗಾಳ ಬಾಂಗ್ಲಾ ಶಸ್ಯ ಬಿಮಾ ಸಹಾಯವಾಣಿ",
+    "ta": "மேற்கு வங்கம் பங்களா ஷஸ்ய பீமா உதவி எண்",
+    "te": "పశ్చిమ బెంగాల్ బంగ్లా శస్య భీమా హెల్ప్‌లైన్",
+    "bn": "পশ্চিমবঙ্গ বাংলা শস্য বিমা হেল্পলাইন"
+  },
+  "Krishak Bandhu & 100% free Bangla Shasya Bima crop insurance support": {
+    "mwr": "कृषक बंधु अर 100% मुफत बांग्ला शस्य बीमा फसल बीमा सहायता",
+    "raj": "कृषक बंधु अर 100% मुफत बांग्ला शस्य बीमा फसल बीमा सहायता",
+    "gu": "કૃષક બંધુ અને 100% મફત બાંગ્લા શસ્ય બીમા પાક વીમા સહાય",
+    "mew": "कृषक बंधु ने 100% मुफत बांग्ला शस्य बीमा फसल बीमा सहायता",
+    "hdti": "कृषक बंधु अर 100% मुफत बांग्ला शस्य बीमा फसल बीमा सहायता",
+    "pa": "ਕ੍ਰਿਸ਼ਕ ਬੰਧੂ ਅਤੇ 100% ਮੁਫ਼ਤ ਬਾਗਲਾ ਸ਼ਸਯ ਬੀਮਾ ਫ਼ਸਲ ਬੀਮਾ ਸਹਾਇਤਾ",
+    "ur": "کرشک بندھو اور 100% مفت بنگلہ شسیہ بیما فصل بیمہ سپورٹ",
+    "mr": "कृषक बंधू व १००% मोफत बांग्ला शस्य विमा पीक विमा मदत",
+    "kn": "ಕೃಷಕ್ ಬಂಧು ಮತ್ತು 100% ಉಚಿತ ಬಾಂಗ್ಲಾ ಶಸ್ಯ ಬಿಮಾ ಬೆಳೆ ವಿಮೆ ಬೆಂಬಲ",
+    "ta": "கிருஷ்ணக் பந்து & 100% இலவச பங்களா ஷஸ்ய பீமா பயிர் காப்பீட்டு உதவி",
+    "te": "కర్షక్ బంధు & 100% ఉచిత బంగ్లా శస్య భీమా పంట బీమా సహాయం",
+    "bn": "কৃষক বন্ধু এবং ১০০% বিনামূল্যে বাংলা শস্য বিমা ফসল বীমা সহায়তা"
+  },
+  "Insure Paddy, Bajra, Cotton, Moong, Groundnut & Soybean crops (2% premium) via bank or local CSC/e-Mitra.": {
+    "mwr": "धान, बाजरी, कपास, मूंग, मूंगफली अर सोयाबीन रो बीमा (2% प्रीमियम) बैंक या नज़दीकी CSC/e-Mitra सूं करावो।",
+    "raj": "धान, बाजरा, कपास, मूंग, मूंगफली अर सोयाबीन रो बीमा (2% प्रीमियम) बैंक या नज़दीकी CSC/e-Mitra सूं करावो।",
+    "gu": "ડાંગર, બાજરી, કપાસ, મગ, મગફળી અને સોયાબીનનો વીમો (2% પ્રીમિયમ) બેંક અથવા નજીકના CSC/e-Mitra થી કરાવો.",
+    "mew": "धान, बाजरा, कपास, मूंग, मूंगफली ने सोयाबीन रो बीमा (2% प्रीमियम) बैंक या नज़दीकी CSC/e-Mitra सूं करावो।",
+    "hdti": "धान, बाजरा, कपास, मूंग, मूंगफली अर सोयाबीन को बीमा (2% प्रीमियम) बैंक या पास का CSC/e-Mitra स कराओ।",
+    "pa": "ਝੋਨਾ, ਬਾਜਰਾ, ਕਪਾਹ, ਮੂੰਗੀ, ਮੂੰਗਫਲੀ ਅਤੇ ਸੋਇਆਬੀਨ ਦੀ ਫ਼ਸਲ ਦਾ ਬੀਮਾ (2% ਪ੍ਰੀਮੀਅਮ) ਬੈਂਕ ਜਾਂ ਨੇੜਲੇ CSC/e-Mitra ਤੋਂ ਕਰਵਾਓ।",
+    "ur": "دھان، باجرہ، کپاس، مونگ، مونگ پھلی اور سویا بین کی فصل کا بیمہ (2% پریمیم) بینک یا قریبی CSC/e-Mitra سے کروائیں۔",
+    "mr": "ाधान, बाजरा, कापूस, मूग, भुईमूग व सोयाबीन पिकांचा विमा (२% प्रीमियम) बँक किंवा जवळच्या CSC/e-Mitra वरून करा.",
+    "kn": "ಬತ್ತ, ಸಜ್ಜೆ, ಹತ್ತಿ, ಹೆಸರುಕಾಳು, ಕಡಲೆಕಾಯಿ ಮತ್ತು ಸೋಯಾಬಿನ್ ಬೆಳೆಗಳ ವಿಮೆಯನ್ನು (2% ಪ್ರೀಮಿಯಂ) ಬ್ಯಾಂಕ್ ಅಥವಾ ಹತ್ತಿರದ CSC/e-Mitra ಮೂಲಕ ಪಡೆಯಿರಿ.",
+    "ta": "நெல், கம்பு, பருத்தி, பாசிப்பயறு, நிலக்கடலை & சோயாபீன் பயிர்களுக்கு வங்கி அல்லது CSC/e-Mitra மூலம் காப்பீடு (2% பிரீமியம்) செய்யுங்கள்.",
+    "te": "వరి, సజ్జలు, ప్రత్తి, పెసర్లు, వేరుశనగ & సోయాబీన్ పంటలకు (2% ప్రీమియం) బ్యాంక్ లేదా దగ్గరలోని CSC/e-Mitra ద్వారా బీమా చేయించండి.",
+    "bn": "ধান, বাজরা, তুলো, মুগ, চীনাবাদাম ও সয়াবিন ফসলের বীমা (২% প্রিমিয়াম) ব্যাঙ্ক বা নিকটস্থ CSC/e-Mitra কেন্দ্র থেকে করান।"
+  },
+  "PM-KISAN & State Top-Up (Namo Shetkari / MP Kisan Kalyan) e-KYC": {
+    "mwr": "PM-KISAN अर राज्य टॉप-अप (Namo Shetkari / MP Kisan Kalyan) e-KYC",
+    "raj": "PM-KISAN अर राज्य टॉप-अप (Namo Shetkari / MP Kisan Kalyan) e-KYC",
+    "gu": "PM-KISAN અને રાજ્ય ટોપ-અપ (Namo Shetkari / MP Kisan Kalyan) e-KYC",
+    "mew": "PM-KISAN ने राज्य टॉप-अप (Namo Shetkari / MP Kisan Kalyan) e-KYC",
+    "hdti": "PM-KISAN अर राज्य टॉप-अप (Namo Shetkari / MP Kisan Kalyan) e-KYC",
+    "pa": "PM-KISAN ਅਤੇ ਰਾਜ ਟੌਪ-ਅੱਪ (Namo Shetkari / MP Kisan Kalyan) e-KYC",
+    "ur": "PM-KISAN اور ریاستی ٹاپ اپ (Namo Shetkari / MP Kisan Kalyan) e-KYC",
+    "mr": "PM-KISAN व राज्य टॉप-अप (Namo Shetkari / MP Kisan Kalyan) e-KYC",
+    "kn": "PM-KISAN ಮತ್ತು ರಾಜ್ಯದ ಟಾಪ್-ಅಪ್ (Namo Shetkari / MP Kisan Kalyan) e-KYC",
+    "ta": "PM-KISAN & மாநில சிறப்புத் தொகை (Namo Shetkari / MP Kisan Kalyan) e-KYC",
+    "te": "PM-KISAN & రాష్ట్ర టాప్-అప్ (Namo Shetkari / MP Kisan Kalyan) e-KYC",
+    "bn": "PM-KISAN এবং রাজ্য টপ-আপ (Namo Shetkari / MP Kisan Kalyan) e-KYC"
+  },
+  "Ensure Aadhaar-seeded DBT bank account & land seeding show \"Yes\" before each ₹2,000 installment release.": {
+    "mwr": "हर ₹2,000 किश्त सूं पैली आधार DBT बैंक खातो अर ज़मीन सीडिंग \"Yes\" होवणो पक्को करो।",
+    "raj": "प्रत्येक ₹2,000 किश्त सूं पैली आधार बैंक सीडिंग अर ई-केवाईसी \"हां\" पक्को करो।",
+    "gu": "દરેક ₹2,000 ના હપ્તા પહેલાં આધાર બેંક સીડીંગ અને e-KYC \"Yes\" છે તે સુનિશ્ચિત કરો.",
+    "mew": "हर ₹2,000 किश्त सूं पैली आधार बैंक सीडिंग ने e-KYC \"हां\" सुनिश्तित करो।",
+    "hdti": "हर ₹2,000 किश्त स पहली आधार बैंक सीडिंग अर e-KYC \"हां\" सुनिश्चित करो।",
+    "pa": "ਹਰੇਕ ₹2,000 ਦੀ ਕਿਸ਼ਤ ਤੋਂ ਪਹਿਲਾਂ ਆਧਾਰ ਨਾਲ ਲਿੰਕ DBT ਬੈਂਕ ਖਾਤਾ ਅਤੇ ਜ਼ਮੀਨ ਸੀਡਿੰਗ \"Yes\" ਯਕੀਨੀ ਬਣਾਓ।",
+    "ur": "ہر ₹2,000 کی قسط سے پہلے آفتاب ہورہا ہے کہ آدھار لنکڈ DBT بینک اکاؤنٹ اور لینڈ سیڈنگ \"Yes\" دکھائے۔",
+    "mr": "प्रत्येक ₹२,००० च्या हप्त्यापूर्वी आधार जोडलेले DBT बँक खाते व जमीन सीडिंग \"Yes\" असल्याचे तपासा.",
+    "kn": "ಪ್ರತಿ ₹2,000 ಕಂತು ಬಿಡುಗಡೆಯ ಮೊದಲು ಆಧಾರ್ ಜೋಡಣೆ ಹೊಂದಿದ DBT ಬ್ಯಾಂಕ್ ಖಾತೆ ಮತ್ತು ಭೂಮಿ ಸೀಡಿಂಗ್ \"Yes\" ಎಂದು ಇರುವುದನ್ನು ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ.",
+    "ta": "ஒவ்வொரு ₹2,000 தவணைக்கு முன்பும் ஆதார் இணைக்கப்பட்ட DBT வங்கி கணக்கு & நில சீடிங் \"Yes\" என இருப்பதை உறுதி செய்யவும்.",
+    "te": "ప్రతి ₹2,000 వాయిదా విడుదలకు ముందు ఆధార్ సీడెడ్ DBT బ్యాంక్ ఖాతా & భూమి సీడింగ్ \"Yes\" ఉందో లేదో సరిచూసుకోండి.",
+    "bn": "প্রতিটি ₹২,০০০ কিস্তি মুক্তির আগে আধার-সংযুক্ত DBT ব্যাঙ্ক অ্যাকাউন্ট এবং জমি সিডিং \"Yes\" নিশ্চিত করুন।"
+  },
+  "Open on State Agriculture Portals": {
+    "mwr": "राज्य कृषि पोर्टल पर खुल्यो है",
+    "raj": "राज्य कृषि पोर्टल पर खुल्यो है",
+    "gu": "રાજ્ય કૃષિ પોર્ટલ પર ખુલ્લું છે",
+    "mew": "राज्य कृषि पोर्टल पर खुल्यो है",
+    "hdti": "राज्य कृषि पोर्टल पर खुल्यो छे",
+    "pa": "ਰਾਜ ਖੇਤੀਬਾੜੀ ਪੋਰਟਲ 'ਤੇ ਖੁੱਲ੍ਹਾ ਹੈ",
+    "ur": "ریاستی زرعی پورٹل پر کھلا ہے",
+    "mr": "राज्य कृषी पोर्टलवर उघडा",
+    "kn": "ರಾಜ್ಯ ಕೃಷಿ ಪೋರ್ಟಲ್‌ನಲ್ಲಿ ತೆರೆಯಿರಿ",
+    "ta": "மாநில விவசாய இணையதளத்தில் திறக்கவும்",
+    "te": "రాష్ట్ర వ్యవసాయ పోర్టల్‌లో తెరవండి",
+    "bn": "রাজ্য কৃষি পোর্টালে খোলা আছে"
+  },
+  "Apply with updated land record & Aadhaar for 60% subsidy on 3–7.5 HP solar pumps.": {
+    "mwr": "3 सूं 7.5 HP सोलर पंप पर 60% सब्सिडी सारु नवी जमीन जमाबंदी अर आधार सागे आवेदन करो।",
+    "raj": "3–7.5 HP सोलर पंप पर 60% सब्सिडी सारु ज़मीन कागज़ अर आधार सागे राज्य कृषि पोर्टल पर आवेदन करो।",
+    "gu": "3–7.5 HP સોલર પંપ પર 60% સબસિડી માટે અપડેટ કરેલ જમીનના કાગળો અને આધાર સાથે અરજી કરો.",
+    "mew": "3–7.5 HP सोलर पंप पर 60% सब्सिडी हेतु ज़मीन कागज़ ने आधार सागे आवेदन करो।",
+    "hdti": "3–7.5 HP सोलर पंप पर 60% सब्सिडी के ताईं ज़मीन का कागज़ अर आधार का साथ आवेदन करो।",
+    "pa": "3–7.5 HP ਸੋਲਰ ਪੰਪਾਂ 'ਤੇ 60% ਸਬਸਿਡੀ ਲਈ ਅੱਪਡੇਟ ਕੀਤੇ ਜ਼ਮੀਨੀ ਰਿਕਾਰਡ ਅਤੇ ਆਧਾਰ ਨਾਲ ਅਪਲਾਈ ਕਰੋ।",
+    "ur": "3–7.5 HP سولر پمپوں پر 60% سبسیڈی کے لیے اپ ڈیٹ شدہ زمین کے ریکارڈ اور آدھار کے ساتھ درخواست دیں۔",
+    "mr": "३–७.५ HP सोलर पंपावर ६०% सबसिडीसाठी अद्ययावत जमीन नोंद व आधारसह अर्ज करा.",
+    "kn": "3–7.5 HP ಸೋಲಾರ್ ಪಂಪ್‌ಗಳ ಮೇಲೆ 60% ಸಬ್ಸಿಡಿಗಾಗಿ ನವೀಕರಿಸಿದ ಭೂದಾಖಲೆ ಮತ್ತು ಆಧಾರ್‌ನೊಂದಿಗೆ ಅರ್ಜಿ ಸಲ್ಲಿಸಿ.",
+    "ta": "3–7.5 HP சோலார் பம்புகளுக்கு 60% மானியம் பெற புதுப்பிக்கப்பட்ட நில ஆவணம் & ஆதாருடன் விண்ணப்பிக்கவும்.",
+    "te": "3–7.5 HP సోలార్ పంపులపై 60% సబ్సిడీ కోసం తాజా భూ రికార్డులు & ఆధార్‌తో దరఖాస్తు చేయండి.",
+    "bn": "৩–৭.৫ HP সোলার পাম্পে ৬০% ভর্তুকির জন্য হালনাগাদ জমির রেকর্ড এবং আধার সহ আবেদন করুন।"
   }
 };
 
-export const SCHEME_GU_TRANSLATIONS: Record<string, LocalizedSchemeText> = {
-  "pm-kisan": {
-    "name": "પ્રધાનમંત્રી કિસાન સન્માન નિધિ (PM-KISAN)",
-    "benefits": "દર વર્ષે ₹6,000 (₹2,000 ના 3 હપ્તા) સીધા બેંક ખાતામાં.",
-    "description": "પાત્ર ખેડૂત પરિવારોને દર વર્ષે ₹6,000 ત્રણ સમાન હપ્તામાં સીધા તેમના બેંક ખાતામાં આપવામાં આવે છે."
+/**
+ * Scheme name, benefits & description translations across 8 regional scripts (gu, pa, ur, mr, kn, ta, te, bn).
+ */
+export const SCHEME_TRANSLATIONS: Partial<Record<Language, Record<string, LocalizedSchemeText>>> = {
+  "gu": {
+    "pm-kisan": {
+      "name": "પ્રધાનમંત્રી કિસાન સન્માન નિધિ (PM-KISAN)",
+      "benefits": "દર વર્ષે ₹6,000 (₹2,000 ના 3 હપ્તા) સીધા બેંક ખાતામાં.",
+      "description": "પાત્ર ખેડૂત પરિવારોને દર વર્ષે ₹6,000 ત્રણ સમાન હપ્તામાં સીધા તેમના બેંક ખાતામાં આપવામાં આવે છે."
+    },
+    "pm-fasal-bima": {
+      "name": "પ્રધાનમંત્રી ફસલ બીમા યોજના",
+      "benefits": "ઓછા પ્રીમિયમ પર પાક વીમો (ખરીફ 2%, રવી 1.5%). પાક નુકસાન પર પૂરો દાવો.",
+      "description": "કુદરતી આફતો, જીવાતો અને રોગોથી થતા પાક નુકસાન સામે વ્યાપક વીમા કવચ પૂરું પાડે છે."
+    },
+    "kisan-credit-card": {
+      "name": "કિસાન ક્રેડિટ કાર્ડ (KCC)",
+      "benefits": "4% વ્યાજે ₹3 લાખ સુધીની લોન. ₹1.6 લાખ સુધી કોઈ ગેરંટી નહીં.",
+      "description": "ખેડૂતોને પાક ઉત્પાદન અને ખેતીના ખર્ચ માટે સબસિડીવાળા વ્યાજ દરે ટૂંકા ગાળાની લોન આપે છે."
+    },
+    "pm-krishi-sinchai": {
+      "name": "પ્રધાનમંત્રી કૃષિ સિંચાઈ યોજના",
+      "benefits": "નાના/સીમાંત ખેડૂતો માટે 55% અને અન્ય માટે 45% સૂક્ષ્મ સિંચાઈ સબસિડી.",
+      "description": "ટપક અને ફુવારા પદ્ધતિ જેવી સૂક્ષ્મ સિંચાઈ પ્રણાલીઓ માટે સબસિડી પૂરી પાડે છે."
+    },
+    "soil-health-card": {
+      "name": "સોઇલ હેલ્થ કાર્ડ યોજના",
+      "benefits": "મફત જમીન પરીક્ષણ અને હેલ્થ કાર્ડ. પાક મુજબ ખાતરની ભલામણ.",
+      "description": "દરેક ખેડૂતને મફત માટી પરીક્ષણ અને પોષક તત્વોની ભલામણ સાથે સોઇલ હેલ્થ કાર્ડ આપે છે."
+    },
+    "mukhyamantri-krishak-sathi": {
+      "name": "મુખ્યમંત્રી કૃષક સાથી યોજના",
+      "benefits": "ખેતી અકસ્માત માટે ₹5,000 થી ₹2,00,000 સુધીનું વળતર.",
+      "description": "રાજસ્થાનમાં ખેતીકામ દરમિયાન અકસ્માત, મૃત્યુ કે અપંગતાની સ્થિતિમાં ખેડૂતો અને ખેતમજૂરોને આર્થિક સહાય."
+    },
+    "vishwakarma-kamgar-kalyan": {
+      "name": "વિશ્વકર્મા કામગાર કલ્યાણ યોજના",
+      "benefits": "ટૂલકિટ માટે ₹5,000 + કૌશલ્ય તાલીમ માટે ₹10,000.",
+      "description": "પરંપરાગત વ્યવસાયમાં જોડાયેલા કારીગરો અને નાના ખેડૂતોને ટૂલકિટ અને તાલીમ માટે સહાય."
+    },
+    "free-boring-tubewell": {
+      "name": "મફત બોરિંગ / ટ્યુબવેલ યોજના",
+      "benefits": "ડ્રિલિંગ, કેસિંગ અને પંપ સેટ સહિત મફત ટ્યુબવેલ સ્થાપના.",
+      "description": "રાજસ્થાનના SC/ST અને નાના/સીમાંત ખેડૂતોને સિંચાઈ માટે મફત બોરિંગ અને ટ્યુબવેલની સુવિધા."
+    },
+    "agri-equipment-subsidy": {
+      "name": "કૃષિ ઉપકરણ સબસિડી યોજના",
+      "benefits": "કૃષિ મશીનરી અને સાધનો પર 40-50% સબસિડી.",
+      "description": "ટ્રેક્ટર, પાવર ટિલર, હાર્વેસ્ટર અને અન્ય ખેતીના સાધનો ખરીદવા માટે રાજસ્થાન સરકારની સબસિડી."
+    },
+    "tanka-nirman-yojana": {
+      "name": "ટાંકા નિર્માણ યોજના",
+      "benefits": "ટાંકા નિર્માણ માટે પૂર્ણ આર્થિક સહાય (₹1,40,000 સુધી).",
+      "description": "રાજસ્થાનના રણ વિસ્તારોમાં વરસાદી પાણીના સંગ્રહ માટે ભૂગર્ભ ટાંકા બનાવવા આર્થિક સહાય."
+    },
+    "kisan-mitra-urja": {
+      "name": "કિસાન મિત્ર ઊર્જા યોજના",
+      "benefits": "દર મહિને ₹1,000 વીજળી બિલ સબસિડી (₹12,000/વર્ષ).",
+      "description": "રાજસ્થાનના મીટરવાળા કૃષિ વીજ ગ્રાહકોને સિંચાઈ પંપના વીજળી ખર્ચમાં રાહત."
+    },
+    "enam": {
+      "name": "રાષ્ટ્રીય કૃષિ બજાર (eNAM)",
+      "benefits": "ઓનલાઇન વેપાર પ્લેટફોર્મ. સારા ભાવ અને સીધી ચુકવણી.",
+      "description": "દેશભરની મંડીઓને જોડતું ઓનલાઇન ટ્રેડિંગ પોર્ટલ જ્યાં ખેડૂતો સીધો પાક વેચી શકે છે."
+    },
+    "pm-kusum-solar": {
+      "name": "PM-KUSUM સોલર પંપ યોજના",
+      "benefits": "સોલર સિંચાઈ પંપ પર 60% સબસિડી + ખેડૂતનો માત્ર 10% ફાળો.",
+      "description": "ખેતી માટે 3 HP થી 7.5 HP સોલર પંપ લગાવવા માટે 60% સરકારી સબસિડી અને 30% બેંક લોન."
+    },
+    "chiranjeevi-swasthya": {
+      "name": "મુખ્યમંત્રી આયુષ્માન આરોગ્ય (ચિરંજીવી) યોજના",
+      "benefits": "દર વર્ષે ₹25 લાખ સુધી કેશલેસ સારવાર + ₹10 લાખ અકસ્માત વીમો.",
+      "description": "રાજસ્થાનના પરિવારો માટે સરકારી અને ખાનગી હોસ્પિટલોમાં ₹25 લાખ સુધી મફત સારવાર."
+    },
+    "pmay-gramin": {
+      "name": "પ્રધાનમંત્રી આવાસ યોજના - ગ્રામીણ (PMAY-G)",
+      "benefits": "પાકા ઘર માટે ₹1,20,000 સહાય + ₹12,000 શૌચાલય + મનરેગા વેતન.",
+      "description": "ગ્રામીણ બેઘર અને કાચા મકાનમાં રહેતા પરિવારોને પાકું ઘર બનાવવા આર્થિક સહાય."
+    },
+    "rajasthan-pension": {
+      "name": "રાજસ્થાન સામાજિક સુરક્ષા પેન્શન યોજના",
+      "benefits": "દર મહિને ₹1,150 થી ₹1,500 સીધા બેંક ખાતામાં પેન્શન.",
+      "description": "વૃદ્ધો, વિધવા બહેનો અને દિવ્યાંગ વ્યક્તિઓ માટે રાજસ્થાન સરકારની માસિક પેન્શન યોજના."
+    },
+    "lado-protsahan": {
+      "name": "રાજસ્થાન લાડો પ્રોત્સાહન યોજના",
+      "benefits": "દીકરીના જન્મ અને શિક્ષણ માટે 7 હપ્તામાં કુલ ₹1,00,000 નો બોન્ડ.",
+      "description": "રાજસ્થાનમાં પાત્ર પરિવારમાં દીકરીના જન્મથી ગ્રેજ્યુએશન સુધી કુલ ₹1 લાખની આર્થિક સહાય."
+    },
+    "jan-aadhaar-card": {
+      "name": "રાજસ્થાન જન આધાર યોજના",
+      "benefits": "એક કાર્ડથી રાજસ્થાનની તમામ સબસિડી, પેન્શન અને ઈ-મિત્ર સેવાઓ.",
+      "description": "રાજસ્થાનના પરિવારો માટે ફરજિયાત ઓળખ કાર્ડ જે તમામ DBT અને સરકારી લાભો સાથે જોડાયેલ છે."
+    },
+    "gujarat-ikhedut-subsidy": {
+      "name": "ગુજરાત iKhedut કૃષિ મશીનરી અને સિંચાઈ સબસિડી",
+      "benefits": "iKhedut દ્વારા ટ્રેક્ટર, મશીનરી અને સૂક્ષ્મ સિંચાઈ પર 40-50% સબસિડી.",
+      "description": "ગુજરાતના નોંધાયેલ ખેડૂતો માટે ટ્રેક્ટર, પાવર ટિલર, રોટાવેટર, ટપક/ફુવારા સિંચાઈ, ગ્રીનહાઉસ અને સંગ્રહ માળખા પર 40-50% નાણાકીય સબસિડી આપતી ગુજરાતની મુખ્ય ખેડૂત પોર્ટલ યોજના."
+    },
+    "gujarat-mukhyamantri-kisan-sahay": {
+      "name": "ગુજરાત મુખ્યમંત્રી કિસાન સહાય યોજના",
+      "benefits": "ઝીરો પ્રીમિયમ પાક રાહત, હેક્ટર દીઠ ₹25,000 સુધી (4 હેક્ટર માટે મહત્તમ ₹1,00,000).",
+      "description": "દુષ્કાળ, અતિવૃષ્ટિ અથવા કમોસમી વરસાદનો સામનો કરતા ગુજરાતના ખરીફ ખેડૂતો માટે ઝીરો-પ્રીમિયમ રાજ્ય પાક નુકસાન વળતર યોજના. 33-60% નુકસાન માટે ₹20,000/હેક્ટર અને 60% થી વધુ પાક નુકસાન માટે ₹25,000/હેક્ટર (4 હેક્ટર સુધી) પ્રદાન કરે છે."
+    },
+    "maharashtra-namo-shetkari": {
+      "name": "મહારાષ્ટ્ર નમો શેતકરી મહાસન્માન નિધિ યોજના",
+      "benefits": "વધારાની ₹6,000/વર્ષ રાજ્ય DBT ટોપ-અપ (PM-KISAN સાથે કુલ ₹12,000/વર્ષ).",
+      "description": "મહારાષ્ટ્ર સરકાર દ્વારા PM-KISAN માટે પાત્ર ખેડૂતોને સીધા જ વાર્ષિક ₹6,000 (₹2,000 ના 3 સમાન હપ્તામાં) વધારાની સહાય પૂરી પાડે છે, જેનાથી કુલ વાર્ષિક સીધી આવક સહાય ₹12,000/વર્ષ થાય છે."
+    },
+    "maharashtra-mahadbt-krishi": {
+      "name": "મહારાષ્ટ્ર MahaDBT કૃષિ અને ફાર્મ પોન્ડ સબસિડી",
+      "benefits": "સૂક્ષ્મ સિંચાઈ, ખેત તલાવડી અને મશીનરી પર 50-80% DBT સબસિડી.",
+      "description": "મહારાષ્ટ્રનું સિંગલ-વિન્ડો કૃષિ DBT પોર્ટલ જે ટપક/ફુવારા સિંચાઈ, ખેત તલાવડી (શેત તળે), પોલીહાઉસ, કૃષિ મશીનરી અને સોલર પંપ પર 50-80% સબસિડી પૂરી પાડે છે."
+    },
+    "karnataka-raitha-shakti": {
+      "name": "કર્ણાટક કૃષિ ભાગ્ય અને રૈથા શક્તિ યોજના",
+      "benefits": "ખેત તલાવડી, પોલિથીન લાઇનિંગ, પંપ સેટ અને સૂક્ષ્મ સિંચાઈ પર 80-90% સબસિડી.",
+      "description": "કર્ણાટકના સૂકા વિસ્તારના ખેડૂતો માટે સહાય, જે વરસાદ આધારિત ખેત તલાવડી (કૃષિ હોન્ડા), ડીઝલ પંપ સેટ અને સૂક્ષ્મ સિંચાઈ માટે 80-90% સબસિડી આપે છે, ઉપરાંત FRUITS ખેડૂત પોર્ટલ દ્વારા નોંધાયેલ ઇંધણ/યાંત્રિકીકરણ સહાય આપે છે."
+    },
+    "karnataka-yashasvini-health": {
+      "name": "કર્ણાટક યશસ્વિની સહકારી ખેડૂત આરોગ્ય યોજના",
+      "benefits": "ખેડૂત પરિવાર દીઠ ₹5,00,000/વર્ષ સુધીનું કેશલેસ તબીબી અને સર્જિકલ કવરેજ.",
+      "description": "કર્ણાટકની ગ્રામીણ સહકારી મંડળીના ખેડૂત સભ્યો માટે રાજ્યની નેટવર્ક હોસ્પિટલોમાં પરિવાર દીઠ વાર્ષિક ₹5,00,000 સુધીનું કેશલેસ હેલ્થકેર અને સર્જિકલ વીમા કવરેજ."
+    },
+    "mp-mukhyamantri-kisan-kalyan": {
+      "name": "મધ્યપ્રદેશ મુખ્યમંત્રી કિસાન કલ્યાણ યોજના",
+      "benefits": "વધારાની ₹6,000/વર્ષ રાજ્ય DBT (PM-KISAN સાથે કુલ ₹12,000/વર્ષ).",
+      "description": "મધ્યપ્રદેશ સરકાર દ્વારા PM-KISAN ના લાભાર્થીઓને ₹2,000 ના ત્રણ હપ્તામાં વાર્ષિક ₹6,000 સીધા પૂરા પાડે છે, જે ખેડૂતોને કુલ ₹12,000/વર્ષની સંયુક્ત આવક સહાય આપે છે."
+    },
+    "mp-krishi-yantra-anudan": {
+      "name": "મધ્યપ્રદેશ e-Krishi યંત્ર અનુદાન યોજના",
+      "benefits": "કૃષિ મશીનરી અને સિંચાઈના સાધનો પર 40-50% સબસિડી.",
+      "description": "મધ્યપ્રદેશ કૃષિ યાંત્રિકીકરણ સબસિડી યોજના જે ઓનલાઈન લોટરી દ્વારા સીડ ડ્રીલ, રોટાવેટર, થ્રેશર, પાવર વીડર, સ્પ્રિંકલર અને સિંચાઈ પાઈપલાઈન પર 40-50% નાણાકીય અનુદાન આપે છે."
+    },
+    "up-krishi-yantra-solar": {
+      "name": "ઉત્તરપ્રદેશ કૃષિ યંત્ર અને સોલર પંપ સબસિડી (UP Agriculture)",
+      "benefits": "કૃષિ મશીનરી પર 40-50% સબસિડી + સોલર પંપ પર 60% સબસિડી.",
+      "description": "ઉત્તરપ્રદેશનું DBT કૃષિ પોર્ટલ જે વ્યક્તિગત ફાર્મ મશીનરી પર 40-50% સબસિડી, ફાર્મ મશીનરી બેંકો/FPOs માટે 80% સુધી અને સોલર સિંચાઈ પંપ પર 60% સબસિડી પૂરી પાડે છે."
+    },
+    "up-krishak-durghatna-kalyan": {
+      "name": "ઉત્તરપ્રદેશ મુખ્યમંત્રી કૃષક દુર્ઘટના કલ્યાણ યોજના",
+      "benefits": "ખેડૂતો, ભાગિયા અને મજૂરો માટે ₹5,00,000 સુધીનું અકસ્માત વળતર.",
+      "description": "સામાજિક સુરક્ષા અકસ્માત કવર જે ઉત્તરપ્રદેશના ખેડૂતો, ભાગિયા (બટાઈદારો) અને 18-70 વર્ષની વયના ખેતમજૂરોના પરિવારોને અકસ્માતે મૃત્યુ અથવા કાયમી અપંગતાના કિસ્સામાં ₹5,00,000 સુધીનું નાણાકીય વળતર પૂરું પાડે છે."
+    },
+    "punjab-crm-machinery": {
+      "name": "પંજાબ પાક અવશેષ વ્યવસ્થાપન (CRM) મશીનરી સબસિડી",
+      "benefits": "સ્ટ્રો મેનેજમેન્ટ મશીનરી પર 50% વ્યક્તિગત / 80% સહકારી સબસિડી.",
+      "description": "પંજાબના વ્યક્તિગત ખેડૂતોને 50% અને સહકારી મંડળીઓ/FPOs/પંચાયતોને હેપ્પી સીડર, સુપર SMS, સ્માર્ટ સીડર, મલ્ચર અને બેલર્સ ખરીદવા માટે 80% સબસિડી પૂરી પાડે છે જેથી ડાંગરના પરાળને બાળ્યા વગર વ્યવસ્થાપન કરી શકાય."
+    },
+    "punjab-free-power-tubewell": {
+      "name": "પંજાબ મફત કૃષિ ટ્યુબવેલ પાવર અને સૂક્ષ્મ સિંચાઈ",
+      "benefits": "મફત કૃષિ ટ્યુબવેલ વીજળી + 80% સુધી સૂક્ષ્મ સિંચાઈ સબસિડી.",
+      "description": "પંજાબમાં કૃષિ સિંચાઈ ટ્યુબવેલ કનેક્શન માટે 100% રાજ્ય-સબસિડીયુક્ત વીજળી પૂરી પાડે છે, સાથે પાણી બચાવતી ટપક/ફુવારા સિસ્ટમ પર 80% સુધીની સબસિડી આપે છે."
+    },
+    "tn-uzhavar-free-power": {
+      "name": "તમિલનાડુ મફત ફાર્મ વીજળી અને 100% સૂક્ષ્મ સિંચાઈ સબસિડી",
+      "benefits": "મફત ફાર્મ વીજળી + નાના/સીમાંત ખેડૂતો માટે 100% ટપક/ફુવારા સબસિડી.",
+      "description": "તમિલનાડુ Uzhavan / TNAgrisnet પોર્ટલ દ્વારા મફત કૃષિ વીજળી કનેક્શન (TANGEDCO) અને નાના અને સીમાંત ખેડૂતો માટે ટપક/ફુવારા સૂક્ષ્મ સિંચાઈ પર 100% સબસિડી (અન્ય ખેડૂતો માટે 75%) પૂરી પાડે છે."
+    },
+    "tn-kalaignar-agri-dev": {
+      "name": "તમિલનાડુ કલાઈગ્નર ઓલ વિલેજ ઇન્ટિગ્રેટેડ એગ્રી ડેવલપમેન્ટ (KAVIADP)",
+      "benefits": "જમીન પુનઃપ્રાપ્તિ, બાગાયતી કિટ્સ, ખેત તલાવડી અને સબસિડીયુક્ત ખેતીના સાધનો.",
+      "description": "તમિલનાડુમાં સંકલિત ગ્રામીણ કૃષિ સહાય જે પડતર જમીન સુધારણા, મફત નાળિયેર અને બાગાયતી રોપાઓ, ખેત તલાવડી, સોલર પંપ અને સબસિડીયુક્ત પાવર ટિલર પૂરા પાડે છે."
+    },
+    "ap-annadata-sukhibhava": {
+      "name": "આંધ્રપ્રદેશ અન્નદાતા સુખીભવ (ખેડૂત રોકાણ સહાય)",
+      "benefits": "DBT દ્વારા ₹20,000/વર્ષ સુધીની સંયુક્ત રોકાણ સહાય (રાજ્ય + PM-KISAN).",
+      "description": "આંધ્રપ્રદેશમાં પાત્ર જમીનધારક અને ભાડૂઆત ખેડૂત પરિવારોને બિયારણ, ખાતર અને પાકના ઇનપુટ ખર્ચ માટે વાર્ષિક ₹20,000 સુધીની (PM-KISAN હિસ્સા સહિત) સીધી નાણાકીય રોકાણ સહાય પૂરી પાડે છે."
+    },
+    "ap-free-crop-insurance": {
+      "name": "આંધ્રપ્રદેશ પાક વીમો અને શૂન્ય-વ્યાજ પાક લોન",
+      "benefits": "e-Crop લિંક્ડ વીમા સુરક્ષા + ₹1 લાખ સુધીની સમયસર લોન પર 0% વ્યાજ.",
+      "description": "Rythu Bharosa Kendras (RBKs) દ્વારા આંધ્રપ્રદેશના ખેડૂતો માટે e-Crop લિંક્ડ પાક વીમા કવરેજ અને સમયસર ચૂકવવામાં આવતી ₹1,00,000 સુધીની પાક લોન પર શૂન્ય-વ્યાજ વળતર આપે છે."
+    },
+    "wb-krishak-bandhu": {
+      "name": "પશ્ચિમ બંગાળ કૃષક બંધુ (નતુન) યોજના",
+      "benefits": "₹4,000–₹10,000/વર્ષ સીધી રોકડ સહાય + ₹2,00,000 જીવન વીમા કવર.",
+      "description": "પશ્ચિમ બંગાળની મુખ્ય યોજના જે 18-60 વર્ષના નોંધાયેલ ખેડૂતોને બે મોસમી ખરીફ અને રવિ હપ્તામાં ₹10,000/વર્ષ (>=1 એકર માટે) અથવા ₹4,000/વર્ષ (<1 એકર માટે) અને ₹2,00,000 નો મૃત્યુ લાભ આપે છે."
+    },
+    "wb-bangla-shasya-bima": {
+      "name": "પશ્ચિમ બંગાળ બાંગ્લા શસ્ય બીમા (BSB) મફત પાક વીમો",
+      "benefits": "ઝીરો ખેડૂત પ્રીમિયમ — ખરીફ અને રવિ પાક માટે 100% રાજ્ય દ્વારા ચૂકવવામાં આવતો પાક વીમો.",
+      "description": "100% રાજ્ય-ભંડોળ પ્રાપ્ત પાક વીમા યોજના જ્યાં પશ્ચિમ બંગાળ સરકાર ડાંગર, બટાકા, સરસવ અને કઠોળ સહિતના સૂચિત ખરીફ અને રવિ પાકો માટે ખેડૂતનું સંપૂર્ણ પ્રીમિયમ ચૂકવે છે."
+    }
   },
-  "pm-fasal-bima": {
-    "name": "પ્રધાનમંત્રી ફસલ બીમા યોજના",
-    "benefits": "ઓછા પ્રીમિયમ પર પાક વીમો (ખરીફ 2%, રવી 1.5%). પાક નુકસાન પર પૂરો દાવો.",
-    "description": "કુદરતી આફતો, જીવાતો અને રોગોથી થતા પાક નુકસાન સામે વ્યાપક વીમા કવચ પૂરું પાડે છે."
+  "pa": {
+    "pm-kisan": {
+      "name": "PM-KISAN ਸਨਮਾਨ ਨਿਧੀ",
+      "benefits": "ਸਾਲਾਨਾ ₹6,000 (₹2,000 ਦੀਆਂ 3 ਕਿਸ਼ਤਾਂ) ਸਿੱਧੇ ਬੈਂਕ ਖਾਤੇ ਵਿੱਚ",
+      "description": "ਇਸ ਸਕੀਮ ਤਹਿਤ ਯੋਗ ਕਿਸਾਨ ਪਰਿਵਾਰਾਂ ਨੂੰ ਹਰ ਸਾਲ ₹6,000, ₹2,000 ਦੀਆਂ ਤਿੰਨ ਬਰਾਬਰ ਕਿਸ਼ਤਾਂ ਵਿੱਚ, ਸਿੱਧੇ ਉਨ੍ਹਾਂ ਦੇ ਬੈਂਕ ਖਾਤਿਆਂ ਵਿੱਚ ਮਿਲਦੇ ਹਨ। ਜ਼ਮੀਨ ਦੇ ਮਾਲਕ ਸਾਰੇ ਕਿਸਾਨ ਪਰਿਵਾਰ ਇਸ ਯੋਗ ਹਨ।"
+    },
+    "pm-fasal-bima": {
+      "name": "PM ਫਸਲ ਬੀਮਾ ਯੋਜਨਾ",
+      "benefits": "ਘੱਟ ਪ੍ਰੀਮੀਅਮ 'ਤੇ ਫਸਲ ਦਾ ਬੀਮਾ (ਖ਼ਰੀਫ਼ ਲਈ 2%, ਰਾਬੀ ਲਈ 1.5%)। ਫਸਲ ਦੇ ਨੁਕਸਾਨ 'ਤੇ ਪੂਰਾ ਦਾਅਵਾ।",
+      "description": "ਕੁਦਰਤੀ ਆਫ਼ਤਾਂ, ਕੀੜਿਆਂ ਅਤੇ ਬਿਮਾਰੀਆਂ ਕਾਰਨ ਫਸਲ ਦੇ ਨੁਕਸਾਨ ਵਿਰੁੱਧ ਕਵਰੇਜ ਪ੍ਰਦਾਨ ਕਰਨ ਵਾਲੀ ਵਿਆਪਕ ਫਸਲ ਬੀਮਾ ਯੋਜਨਾ। ਕਿਸਾਨ ਨਾਮਾਤਰ ਪ੍ਰੀਮੀਅਮ ਅਦਾ ਕਰਦੇ ਹਨ - ਖ਼ਰੀਫ਼ ਲਈ 2%, ਰਾਬੀ ਫਸਲਾਂ ਲਈ 1.5%।"
+    },
+    "kisan-credit-card": {
+      "name": "ਕਿਸਾਨ ਕ੍ਰੈਡਿਟ ਕਾਰਡ (KCC)",
+      "benefits": "4% ਵਿਆਜ 'ਤੇ ₹3 ਲੱਖ ਤੱਕ ਦਾ ਕਰਜ਼ਾ। ₹1.6 ਲੱਖ ਤੱਕ ਕੋਈ জামਾਨਤ ਨਹੀਂ।",
+      "description": "ਸਬਸਿਡੀ ਵਾਲੀਆਂ ਵਿਆਜ ਦਰਾਂ (ਸਮੇਂ ਸਿਰ ਅਦਾਇਗੀ ਨਾਲ 4% ਪ੍ਰਤੀ ਸਾਲ) 'ਤੇ ਕਿਸਾਨਾਂ ਨੂੰ ਛੋਟੇ ਸਮੇਂ ਦਾ ਕਰਜ਼ਾ ਪ੍ਰਦਾਨ ਕਰਦਾ ਹੈ। ਫਸਲ ਦੀ ਪੈਦਾਵਾਰ, ਵਾਢੀ ਤੋਂ ਬਾਅਦ ਦੇ ਖਰਚਿਆਂ ਅਤੇ ਖੇਤ ਦੀ ਸਾਂਭ-ਸੰਭਾਲ ਲਈ ₹3 ਲੱਖ ਤੱਕ ਦੀ ਕ੍ਰੈਡਿਟ ਸੀਮਾ।"
+    },
+    "pm-krishi-sinchai": {
+      "name": "PM ਕ੍ਰਿਸ਼ੀ ਸਿंचाई ਯੋਜਨਾ",
+      "benefits": "ਸੂਖਮ ਸਿੰਚਾਈ 'ਤੇ ਛੋਟੇ/ਸੀਮਾਂਤ ਕਿਸਾਨਾਂ ਲਈ 55% ਸਬਸਿਡੀ, ਦੂਜਿਆਂ ਲਈ 45%",
+      "description": "ਡ੍ਰਿਪ ਅਤੇ ਸਪ੍ਰਿੰਕਲਰ ਸਿੰਚਾਈ ਸਮੇਤ ਸੂਖਮ ਸਿੰਚਾਈ ਪ੍ਰਣਾਲੀਆਂ ਲਈ ਸਬਸਿਡੀ ਪ੍ਰਦਾਨ ਕਰਦਾ ਹੈ। \"ਹਰ ਖੇਤ ਕੋ ਪਾਨੀ\" ਦੇ ਨਾਰੇ ਤਹਿਤ ਪਾਣੀ ਦੀ ਵਰਤੋਂ ਦੀ ਕੁਸ਼ਲਤਾ ਨੂੰ ਸੁਧਾਰਨਾ ਹੈ।"
+    },
+    "soil-health-card": {
+      "name": "ਮਿੱਟੀ ਸਿਹਤ ਕਾਰਡ ਯੋਜਨਾ",
+      "benefits": "ਮੁਫ਼ਤ ਮਿੱਟੀ ਦੀ ਜਾਂਚ ਅਤੇ ਸਿਹਤ ਕਾਰਡ। ਅਨੁਕੂਲਿਤ ਖਾਦ ਦੀਆਂ ਸਿਫ਼ਾਰਸ਼ਾਂ।",
+      "description": "ਹਰ ਕਿਸਾਨ ਨੂੰ ਮੁਫ਼ਤ ਮਿੱਟੀ ਦੀ ਜਾਂਚ ਅਤੇ ਮਿੱਟੀ ਸਿਹਤ ਕਾਰਡ ਪ੍ਰਦਾਨ ਕਰਦਾ ਹੈ। ਉਤਪਾਦਕਤਾ ਨੂੰ ਸੁਧਾਰਨ ਅਤੇ ਇਨਪੁਟ ਲਾਗਤਾਂ ਨੂੰ ਘਟਾਉਣ ਲਈ ਕਾਰਡ 'ਤੇ ਪੌਸ਼ਟਿਕ ਤੱਤਾਂ ਅਤੇ ਖਾਦਾਂ ਬਾਰੇ ਫਸਲ-ਵਾਰ ਸਿਫ਼ਾਰਸ਼ਾਂ ਹੁੰਦੀਆਂ ਹਨ।"
+    },
+    "mukhyamantri-krishak-sathi": {
+      "name": "ਮੁੱਖ ਮੰਤਰੀ ਕ੍ਰਿਸ਼ਕ ਸਾਥੀ ਯੋਜਨਾ",
+      "benefits": "ਖੇਤੀਬਾੜੀ ਹਾਦਸਿਆਂ ਲਈ ₹5,000 ਤੋਂ ₹2,00,000 ਤੱਕ ਦਾ ਮੁਆਵਜ਼ਾ।",
+      "description": "ਰਾਜਸਥਾਨ ਰਾਜ ਦੀ ਸਕੀਮ ਜੋ ਖੇਤੀਬਾੜੀ ਗਤੀਵਿਧੀਆਂ ਦੌਰਾਨ ਹਾਦਸੇ, ਮੌਤ, ਜਾਂ ਸਥਾਈ ਅਪਾਹਜਤਾ ਦੀ ਸਥਿਤੀ ਵਿੱਚ ਕਿਸਾਨਾਂ ਅਤੇ ਖੇਤੀ ਮਜ਼ਦੂਰਾਂ ਨੂੰ ₹5,000 ਤੋਂ ₹2,00,000 ਤੱਕ ਦੀ ਵਿੱਤੀ ਸਹਾਇਤਾ ਪ੍ਰਦਾਨ ਕਰਦੀ ਹੈ।"
+    },
+    "vishwakarma-kamgar-kalyan": {
+      "name": "ਵਿਸ਼ਵਕਰਮਾ ਕਾਮਗਾਰ ਕਲਿਆਣ ਯੋਜਨਾ",
+      "benefits": "ਟੂਲਕਿੱਟਾਂ ਲਈ ₹5,000 + ਹੁਨਰ ਸਿਖਲਾਈ ਲਈ ₹10,000",
+      "description": "ਰਾਜਸਥਾਨ ਦੀ ਯੋਜਨਾ ਜੋ ਰਵਾਇਤੀ ਕਿੱਤਿਆਂ ਵਿੱਚ ਸ਼ਾਮਲ ਕਾਰੀਗਰਾਂ, ਦਸਤਕਾਰਾਂ ਅਤੇ ਛੋਟੇ ਕਿਸਾਨਾਂ ਨੂੰ ਟੂਲਕਿੱਟਾਂ ਦੀ ਖਰੀਦ ਲਈ ₹5,000 ਅਤੇ ਹੁਨਰ ਸਿਖਲਾਈ ਲਈ ₹10,000 ਤੱਕ ਪ੍ਰਦਾਨ ਕਰਦੀ ਹੈ।"
+    },
+    "free-boring-tubewell": {
+      "name": "ਮੁਫ਼ਤ ਬੋਰਿੰਗ / ਟਿਊਬਵੈੱਲ ਯੋਜਨਾ",
+      "benefits": "ਡ੍ਰਿਲਿੰਗ, ਕੇਸਿੰਗ ਅਤੇ ਪੰਪ ਸੈੱਟ ਸਮੇਤ ਮੁਫ਼ਤ ਟਿਊਬਵੈੱਲ ਇੰਸਟਾਲੇਸ਼ਨ।",
+      "description": "ਰਾਜਸਥਾਨ ਸਰਕਾਰ ਐਸ.ਸੀ./ਐਸ.ਟੀ. ਅਤੇ ਛੋਟੇ/ਸੀਮਾਂਤ ਕਿਸਾਨਾਂ ਨੂੰ ਮੁਫ਼ਤ ਬੋਰਿੰਗ ਅਤੇ ਟਿਊਬਵੈੱਲ ਇੰਸਟਾਲੇਸ਼ਨ ਪ੍ਰਦਾਨ ਕਰਦੀ ਹੈ। ਸਿੰਚਾਈ ਦੇ ਉਦੇਸ਼ਾਂ ਲਈ ਡ੍ਰਿਲਿੰਗ, ਕੇਸਿੰਗ ਪਾਈਪ ਅਤੇ ਪੰਪ ਸੈੱਟ ਦੇ ਖਰਚਿਆਂ ਨੂੰ ਕਵਰ ਕਰਦਾ ਹੈ।"
+    },
+    "agri-equipment-subsidy": {
+      "name": "ਖੇਤੀਬਾੜੀ ਉਪਕਰਣ ਸਬਸਿਡੀ ਯੋਜਨਾ",
+      "benefits": "ਖੇਤੀਬਾੜੀ ਮਸ਼ੀਨਰੀ ਅਤੇ ਉਪਕਰਣਾਂ 'ਤੇ 40-50% ਸਬਸਿਡੀ।",
+      "description": "ਰਾਜਸਥਾਨ ਕਿਸਾਨਾਂ ਨੂੰ ਉਨ੍ਹਾਂ ਦੇ ਖੇਤੀ ਤਰੀਕਿਆਂ ਨੂੰ ਆਧੁਨਿਕ ਬਣਾਉਣ ਵਿੱਚ ਮਦਦ ਕਰਨ ਲਈ ਟਰੈਕਟਰਾਂ, ਪਾਵਰ ਟਿੱਲਰਾਂ, ਹਾਰਵੈਸਟਰਾਂ ਅਤੇ ਹੋਰ ਖੇਤੀਬਾੜੀ ਉਪਕਰਣਾਂ ਦੀ ਖਰੀਦ 'ਤੇ 40-50% ਸਬਸਿਡੀ ਪ੍ਰਦਾਨ ਕਰਦਾ ਹੈ।"
+    },
+    "tanka-nirman-yojana": {
+      "name": "ਟੰਕਾ ਨਿਰਮਾਣ ਯੋਜਨਾ",
+      "benefits": "ਟੰਕਾ ਉਸਾਰੀ ਲਈ ਪੂਰੀ ਵਿੱਤੀ ਸਹਾਇਤਾ (₹1,40,000 ਤੱਕ)।",
+      "description": "ਰਾਜਸਥਾਨ ਦੇ ਮਾਰੂਥਲੀ ਖੇਤਰਾਂ ਵਿੱਚ ਭੂਮੀਗਤ ਪਾਣੀ ਸੰਭਾਲਣ ਵਾਲੀਆਂ ਟੈਂਕੀਆਂ (ਟੰਕਾ) ਦੀ ਉਸਾਰੀ ਲਈ ਵਿੱਤੀ ਸਹਾਇਤਾ ਪ੍ਰਦਾਨ ਕਰਦੀ ਹੈ। ਕਿਸਾਨਾਂ ਨੂੰ ਖੁਸ਼ਕ ਮੌਸਮ ਦੌਰਾਨ ਸਿੰਚਾਈ ਅਤੇ ਪੀਣ ਲਈ ਮੀਂਹ ਦੇ ਪਾਣੀ ਨੂੰ ਸਟੋਰ ਕਰਨ ਵਿੱਚ ਮਦਦ ਕਰਦਾ ਹੈ।"
+    },
+    "kisan-mitra-urja": {
+      "name": "ਕਿਸਾਨ ਮਿੱਤਰ ਊਰਜਾ ਯੋਜਨਾ",
+      "benefits": "₹1,000/ਮਹੀਨਾ ਬਿਜਲੀ ਸਬਸਿਡੀ (₹12,000/ਸਾਲ)।",
+      "description": "ਰਾਜਸਥਾਨ ਦੀ ਯੋਜਨਾ ਜੋ ਮੀਟਰ ਵਾਲੇ ਖੇਤੀਬਾੜੀ ਖਪਤਕਾਰਾਂ ਨੂੰ ₹1,000 ਪ੍ਰਤੀ ਮਹੀਨਾ ਬਿਜਲੀ ਸਬਸਿਡੀ ਪ੍ਰਦਾਨ ਕਰਦੀ ਹੈ। ਕਿਸਾਨਾਂ ਨੂੰ ਸਿੰਚਾਈ ਪੰਪਾਂ ਲਈ ਵਰਤੀ ਜਾਣ ਵਾਲੀ ਬਿਜਲੀ ਦੀ ਲਾਗਤ ਨੂੰ ਘਟਾਉਣ ਵਿੱਚ ਮਦਦ ਕਰਦੀ ਹੈ।"
+    },
+    "enam": {
+      "name": "ਰਾਸ਼ਟਰੀ ਖੇਤੀਬਾੜੀ ਬਾਜ਼ਾਰ (eNAM)",
+      "benefits": "ਆਨਲਾਈਨ ਵਪਾਰ ਪਲੇਟਫਾਰਮ। ਬਿਹਤਰ ਕੀਮਤਾਂ। ਪਾਰਦਰਸ਼ੀ ਬੋਲੀ। ਸਿੱਧੀ ਅਦਾਇਗੀ।",
+      "description": "ਰਾਜਾਂ ਵਿੱਚ APMC ਨੂੰ ਜੋੜਨ ਵਾਲਾ ਪੈਨ-ਇੰਡੀਆ ਇਲੈਕਟ੍ਰਾਨਿਕ ਵਪਾਰ ਪੋਰਟਲ। ਕਿਸਾਨਾਂ ਨੂੰ ਦੇਸ਼ ਭਰ ਦੇ ਖਰੀਦਦਾਰਾਂ ਨੂੰ ਆਪਣੀ ਉਪਜ ਆਨਲਾਈਨ ਵੇਚਣ ਦੀ ਆਗਿਆ ਦਿੰਦਾ ਹੈ, ਜਿਸ ਨਾਲ ਬਿਹਤਰ ਕੀਮਤ ਦੀ ਖੋਜ ਅਤੇ ਪਾਰਦਰਸ਼ੀ ਲੈਣ-ਦੇਣ ਯਕੀਨੀ ਹੁੰਦਾ ਹੈ।"
+    },
+    "pm-kusum-solar": {
+      "name": "PM-KUSUM ਸੋਲਰ ਪੰಂਪ ਯੋਜਨਾ",
+      "benefits": "ਸੋਲਰ ਸਿੰਚਾਈ ਪੰਪਾਂ 'ਤੇ 60% ਸਬਸਿਡੀ + ਸਿਰਫ਼ 10% ਪਹਿਲਾਂ ਤੋਂ ਕਿਸਾਨ ਦਾ ਯੋਗਦਾਨ।",
+      "description": "ਸਟੈਂਡਅalone ਸੋਲਰ ਐਗਰੀਕਲਚਰ ਪੰਪਾਂ (3 HP ਤੋਂ 7.5 HP) ਨੂੰ ਸਥਾਪਤ ਕਰਨ ਜਾਂ ਬੰਜਰ ਫਾਰਮ ਦੀ ਜ਼ਮੀਨ 'ਤੇ ਸੋਲਰ ਪਲਾਂਟ ਲਗਾਉਣ ਲਈ 60% ਤੱਕ ਸਰਕਾਰੀ ਸਬਸਿਡੀ (30% ਕੇਂਦਰੀ + 30% ਰਾਜਸਥਾਨ ਰਾਜ) ਪਲੱਸ 30% ਬੈਂਕ ਕਰਜ਼ਾ ਪ੍ਰਦਾਨ ਕਰਦਾ ਹੈ।"
+    },
+    "chiranjeevi-swasthya": {
+      "name": "ਮੁੱਖ ਮੰਤਰੀ ਆਯੁਸ਼ਮਾਨ ਆਰੋਗਿਆ (ਚਿਰੰਜੀਵੀ) ਯੋਜਨਾ",
+      "benefits": "₹25 ਲੱਖ/ਸਾਲ ਤੱਕ ਦਾ ਕੈਸ਼ਲੈੱਸ ਇਲਾਜ + ₹10 ਲੱਖ ਦਾ ਹਾਦਸਾ ਬੀਮਾ।",
+      "description": "ਸੂਚੀਬੱਧ ਸਰਕਾਰੀ ਅਤੇ ਪ੍ਰਾਈਵੇਟ ਹਸਪਤਾਲਾਂ ਵਿੱਚ ਪ੍ਰਤੀ ਪਰਿਵਾਰ ਪ੍ਰਤੀ ਸਾਲ ₹25 ਲੱਖ ਤੱਕ ਦਾ ਕੈਸ਼ਲੈੱਸ ਡਾਕਟਰੀ ਇਲਾਜ ਅਤੇ ₹10 ਲੱਖ ਦਾ ਹਾਦਸਾ ਬੀਮਾ ਕਵਰ ਦੀ ਪੇਸ਼ਕਸ਼ ਕਰਨ ਵਾਲੀ ਰਾਜਸਥਾਨ ਦੀ ਪ੍ਰਮੁੱਖ ਸਿਹਤ ਬੀਮਾ ਯੋਜਨਾ।"
+    },
+    "pmay-gramin": {
+      "name": "PM ਆਵਾਸ ਯੋਜਨਾ - ਗ੍ਰਾਮੀਣ (PMAY-G)",
+      "benefits": "₹1,20,000 ਹਾਊਸਿੰਗ ਗ੍ਰਾਂਟ + ₹12,000 ਟਾਇਲਟ ਸਹਾਇਤਾ + MGNREGA ਉਜਰਤਾਂ।",
+      "description": "ਪੇਂਡੂ ਬੇਘਰ ਪਰਿਵਾਰਾਂ ਅਤੇ ਕੱਚੇ/ਖਸਤਾ ਹਾਲ ਘਰਾਂ ਵਿੱਚ ਰਹਿਣ ਵਾਲਿਆਂ ਨੂੰ ਪੱਕਾ ਘਰ ਬਣਾਉਣ ਲਈ ₹1,20,000 (ਮੈਦਾਨੀ ਖੇਤਰਾਂ) ਤੋਂ ₹1,30,000 (ਪਹਾੜੀ/ਔਖੇ ਖੇਤਰਾਂ) ਦੀ ਵਿੱਤੀ ਸਹਾਇਤਾ, ਨਾਲ ਹੀ MGNREGA ਦੀਆਂ 90 ਦਿਨਾਂ ਦੀਆਂ ਮਜ਼ਦੂਰੀਆਂ ਅਤੇ ਟਾਇਲਟ ਬਣਾਉਣ ਲਈ ₹12,000 ਪ੍ਰਦਾਨ ਕਰਦਾ ਹੈ।"
+    },
+    "rajasthan-pension": {
+      "name": "ਰਾਜਸਥਾਨ ਸਮਾਜਿਕ ਸੁਰੱਖਿਆ ਪੈਨਸ਼ਨ ਯੋਜਨਾ",
+      "benefits": "ਸਿੱਧੇ ਬੈਂਕ ਖਾਤੇ ਵਿੱਚ ₹1,150 ਤੋਂ ₹1,500 ਮਾਸਿਕ ਪੈਨਸ਼ਨ।",
+      "description": "ਰਾਜਸਥਾਨ ਦੇ ਸੀਨੀਅਰ ਸਿਟੀਜ਼ਨਾਂ (55+ ਔਰਤਾਂ, 58+ ਪੁਰਸ਼), ਵਿਧਵਾਵਾਂ/ਕੁਆਰੀਆਂ ਔਰਤਾਂ, ਅਪਾਹਜ ਵਿਅਕਤੀਆਂ, ਅਤੇ ਛੋਟੇ/ਸੀਮਾਂਤ ਬਜ਼ੁਰਗ ਕਿਸਾਨਾਂ ਲਈ ਪ੍ਰਤੀ ਮਹੀਨਾ ₹1,150 ਤੋਂ ₹1,500 ਦੀ ਮਾਸਿਕ ਸਿੱਧੀ-ਲਾਭ ਪੈਨਸ਼ਨ।"
+    },
+    "lado-protsahan": {
+      "name": "ਰਾਜਸਥਾਨ ਲਾਡੋ ਪ੍ਰੋਤਸਾਹਨ ਯੋਜਨਾ",
+      "benefits": "ਬੱਚੀ ਲਈ 7 ਸਿੱਖਿਆ ਅਤੇ ਜੀਵਨ ਮੀਲਪੱਥਰਾਂ ਵਿੱਚ ₹1,00,000 ਦਾ ਵਿੱਤੀ ਬਾਂਡ।",
+      "description": "ਰਾਜਸਥਾਨ ਵਿੱਚ ਕਿਸੇ ਗਰੀਬ/ਯੋਗ ਪਰਿਵਾਰ ਵਿੱਚ ਪੈਦਾ ਹੋਈ ਹਰ ਬੱਚੀ ਲਈ ₹1,00,000 ਦਾ ਬਚਤ ਬਾਂਡ ਪ੍ਰਦਾਨ ਕਰਦਾ ਹੈ, ਜੋ ਜਨਮ ਤੋਂ ਲੈ ਕੇ 6ਵੀਂ, 9ਵੀਂ, 10ਵੀਂ, 12ਵੀਂ, ਗ੍ਰੈਜੂਏਸ਼ਨ ਅਤੇ 21 ਸਾਲ ਦੀ ਉਮਰ ਤੱਕ 7 ਮੀਲਪੱਥਰਾਂ ਵਿੱਚ ਵੰਡਿਆ ਜਾਂਦਾ ਹੈ।"
+    },
+    "jan-aadhaar-card": {
+      "name": "ਰਾਜਸਥਾਨ ਜਨ ਆਧਾਰ ਯੋਜਨਾ",
+      "benefits": "ਸਿੰਗਲ ਫੈਮਲੀ ਕਾਰਡ ਜੋ ਰਾਜਸਥਾਨ ਰਾਜ ਦੇ ਸਾਰੇ DBT, ਸਬਸਿਡੀਆਂ ਅਤੇ ඊ-ਮਿੱਤਰਾ ਸੇਵਾਵਾਂ ਨੂੰ ਅਨਲੌਕ ਕਰਦਾ ਹੈ।",
+      "description": "ਰਾਜਸਥਾਨ ਦੇ ਨਿਵਾਸੀਆਂ ਲਈ ਲਾਜ਼ਮੀ ਪਰਿਵਾਰਕ ਪਛਾਣ ਪੱਤਰ (\"ਇੱਕ ਨੰਬਰ, ਇੱਕ ਕਾਰਡ, ਇੱਕ ਪਛਾਣ\") ਜੋ ਈ-ਮਿੱਤਰਾ ਰਾਹੀਂ ਸਿੱਧੀ ਲਾਭ ਟ੍ਰਾਂਸਫਰ (DBT), ਸਿਹਤ ਬੀਮਾ, ਪੈਨਸ਼ਨ, ਰਾਸ਼ਨ ਅਤੇ ਖੇਤੀਬਾੜੀ ਸਬਸਿਡੀਆਂ ਨੂੰ ਆਸਾਨ ਬਣਾਉਂਦਾ ਹੈ।"
+    },
+    "gujarat-ikhedut-subsidy": {
+      "name": "ਗੁਜਰਾਤ ਆਈ-ਖੇਡੂਤ ਐਗਰੀ ਮਸ਼ੀਨਰੀ ਅਤੇ ਸਿੰਜਾਈ ਸਬਸਿਡੀ",
+      "benefits": "ਆਈ-ਖੇਡੂਤ (iKhedut) ਰਾਹੀਂ ਟਰੈਕਟਰਾਂ, ਮਸ਼ੀਨਰੀ ਅਤੇ ਸੂਖਮ-ਸਿੰਜਾਈ 'ਤੇ 40-50% ਸਬਸਿਡੀ।",
+      "description": "ਗੁਜਰਾਤ ਦਾ ਪ੍ਰਮੁੱਖ ਕਿਸਾਨ ਪੋਰਟਲ ਜਿਸ ਵਿੱਚ ਰਜਿਸਟਰਡ ਗੁਜਰਾਤ ਦੇ ਕਿਸਾਨਾਂ ਨੂੰ ਟਰੈਕਟਰਾਂ, ਪਾਵਰ ਟਿੱਲਰਾਂ, ਰੋਟਾਵੇਟਰਾਂ, ਡ੍ਰਿਪ/ਸਪ੍ਰਿੰਕਲਰ ਸਿੰਜਾਈ, ਗ੍ਰੀਨਹਾਊਸਾਂ ਅਤੇ ਸਟੋਰੇਜ ਢਾਂਚਿਆਂ 'ਤੇ 40-50% ਵਿੱਤੀ ਸਬਸਿਡੀ ਦਿੱਤੀ ਜਾਂਦੀ ਹੈ।"
+    },
+    "gujarat-mukhyamantri-kisan-sahay": {
+      "name": "ਗੁਜਰਾਤ ਮੁੱਖ ਮੰਤਰੀ ਕਿਸਾਨ ਸਹਾਇ ਯੋਜਨਾ",
+      "benefits": "₹25,000 ਪ੍ਰਤੀ ਹੈਕਟੇਅਰ ਤੱਕ ਜ਼ੀਰੋ ਪ੍ਰੀਮੀਅਮ ਫਸਲ ਰਾਹਤ (4 ਹੈਕਟੇਅਰ ਲਈ ਵੱਧ ਤੋਂ ਵੱਧ ₹1,00,000)।",
+      "description": "ਸੋਕੇ, ਵੱਧ ਮੀਂਹ ਜਾਂ ਬੇਮੌਸਮੀ ਬਾਰਿਸ਼ ਦਾ ਸਾਹਮਣਾ ਕਰ ਰਹੇ ਗੁਜਰਾਤ ਦੇ ਖਰੀਫ ਕਿਸਾਨਾਂ ਲਈ ਜ਼ੀਰੋ-ਪ੍ਰੀਮੀਅਮ ਸੂਬਾਈ ਫਸਲ ਨੁਕਸਾਨ ਮੁਆਵਜ਼ਾ ਯੋਜਨਾ। 33-60% ਨੁਕਸਾਨ ਲਈ ₹20,000 ਪ੍ਰਤੀ ਹੈਕਟੇਅਰ ਅਤੇ >60% ਫਸਲ ਦੇ ਨੁਕਸਾਨ ਲਈ ₹25,000 ਪ੍ਰਤੀ ਹੈਕਟੇਅਰ (4 ਹੈਕਟੇਅਰ ਤੱਕ) ਪ੍ਰਦਾਨ ਕਰਦੀ ਹੈ।"
+    },
+    "maharashtra-namo-shetkari": {
+      "name": "ਮਹਾਰਾਸ਼ਟਰ ਨਾਮੋ ਸ਼ੇਤਕਾਰੀ ਮਹਾਸਨਮਾਨ ਨਿਧੀ ਯੋਜਨਾ",
+      "benefits": "ਵਧੀਕ ₹6,000 ਸਾਲਾਨਾ ਸੂਬਾਈ ਡੀ.ਬੀ.ਟੀ. ਟਾਪ-ਅੱਪ (PM-KISAN ਨਾਲ ਕੁੱਲ ₹12,000 ਸਾਲਾਨਾ)।",
+      "description": "ਮਹਾਰਾਸ਼ਟਰ ਸਰਕਾਰ ਵੱਲੋਂ PM-KISAN ਦੇ ਯੋਗ ਕਿਸਾਨਾਂ ਨੂੰ ਸਿੱਧੇ ਤੌਰ 'ਤੇ ਪ੍ਰਤੀ ਸਾਲ ₹6,000 (₹2,000 ਦੀਆਂ 3 ਬਰਾਬਰ ਕਿਸ਼ਤਾਂ ਵਿੱਚ) ਵਾਧੂ ਦਿੱਤੇ ਜਾਂਦੇ ਹਨ, ਜਿਸ ਨਾਲ ਕੁੱਲ ਸਾਲਾਨਾ ਸਿੱਧੀ ਆਮਦਨ ਸਹਾਇਤਾ ₹12,000 ਪ੍ਰਤੀ ਸਾਲ ਹੋ ਜਾਂਦੀ ਹੈ।"
+    },
+    "maharashtra-mahadbt-krishi": {
+      "name": "ਮਹਾਰਾਸ਼ਟਰ ਮਹਾਡੀਬੀਟੀ ਕ੍ਰਿਸ਼ੀ ਅਤੇ ਫਾਰਮ ਪੌਂਡ ਸਬਸਿਡੀ",
+      "benefits": "ਸੂਖਮ-ਸਿੰਜਾਈ, ਫਾਰਮ ਪੌਂਡ ਅਤੇ ਮਸ਼ੀਨਰੀ 'ਤੇ 50-80% ਡੀ.ਬੀ.ਟੀ. ਸਬਸਿਡੀ।",
+      "description": "ਸਿੰਗਲ-ਵਿੰਡੋ ਮਹਾਰਾਸ਼ਟਰ ਖੇਤੀਬਾੜੀ ਡੀ.ਬੀ.ਟੀ. ਪੋਰਟਲ ਜੋ ਡ੍ਰਿਪ/ਸਪ੍ਰਿੰਕਲਰ ਸਿੰਜਾਈ, ਫਾਰਮ ਪੌਂਡ (ਸ਼ੇਤ ਤਾਲੇ), ਪੌਲੀਹਾਊਸ, ਖੇਤੀਬਾੜੀ ਮਸ਼ੀਨਰੀ ਅਤੇ ਸੋਲਰ ਪੰਪਾਂ 'ਤੇ 50-80% ਸਬਸਿਡੀ ਪ੍ਰਦਾਨ ਕਰਦਾ ਹੈ।"
+    },
+    "karnataka-raitha-shakti": {
+      "name": "ਕਰਨਾਟਕ ਕ੍ਰਿਸ਼ੀ ਭਾਗਿਆ ਅਤੇ ਰਾਇਥਾ ਸ਼ਕਤੀ ਯੋਜਨਾ",
+      "benefits": "ਫਾਰਮ ਪੌਂਡ, ਪੌਲੀਥੀਨ ਲਾਈਨਿੰਗ, ਪੰਪ ਸੈੱਟ ਅਤੇ ਸੂਖਮ-ਸਿੰਜਾਈ 'ਤੇ 80-90% ਸਬਸਿਡੀ।",
+      "description": "ਕਰਨਾਟਕ ਦੇ ਖੁਸ਼ਕ ਖੇਤਰਾਂ ਦੇ ਕਿਸਾਨਾਂ ਲਈ ਸਹਾਇਤਾ ਜਿਸ ਵਿੱਚ ਮੀਂਹ 'ਤੇ ਨਿਰਭਰ ਫਾਰਮ ਪੌਂਡ (ਕ੍ਰਿਸ਼ੀ ਹੋਂਡਾ), ਡੀਜ਼ਲ ਪੰਪ ਸੈੱਟਾਂ ਅਤੇ ਸੂਖਮ-ਸਿੰਜਾਈ ਲਈ 80-90% ਸਬਸਿਡੀ, ਅਤੇ FRUITS ਕਿਸਾਨ ਪੋਰਟਲ ਰਾਹੀਂ ਰਜਿਸਟਰਡ ਬਾਲਣ/ਮਸ਼ੀਨੀਕਰਨ ਸਹਾਇਤਾ ਸ਼ਾਮਲ ਹੈ।"
+    },
+    "karnataka-yashasvini-health": {
+      "name": "ਕਰਨਾਟਕ ਯਸ਼ਸਵਿਨੀ ਕੋਆਪ੍ਰੇਟਿਵ ਫਾਰਮਰ ਹੈਲਥ ਸਕੀਮ",
+      "benefits": "ਕਿਸਾਨ ਪਰਿਵਾਰ ਨੂੰ ਪ੍ਰਤੀ ਸਾਲ ₹5,00,000 ਤੱਕ ਦਾ ਕੈਸ਼ਲੈੱਸ ਮੈਡੀਕਲ ਅਤੇ ਸਰਜੀਕਲ ਕਵਰ।",
+      "description": "ਪੇਂਡੂ ਸਹਿਕਾਰੀ ਸੁਸਾਇਟੀ ਦੇ ਕਿਸਾਨ ਮੈਂਬਰਾਂ ਲਈ ਕਰਨਾਟਕ ਦੇ ਨੈੱਟਵਰਕ ਹਸਪਤਾਲਾਂ ਵਿੱਚ ਪ੍ਰਤੀ ਪਰਿਵਾਰ ਪ੍ਰਤੀ ਸਾਲ ₹5,00,000 ਤੱਕ ਦਾ ਕੈਸ਼ਲੈੱਸ ਸਿਹਤ ਸੰਭਾਲ ਅਤੇ ਸਰਜੀਕਲ ਬੀਮਾ ਕਵਰੇਜ।"
+    },
+    "mp-mukhyamantri-kisan-kalyan": {
+      "name": "ਮੱਧ ਪ੍ਰਦੇਸ਼ ਮੁੱਖ ਮੰਤਰੀ ਕਿਸਾਨ ਕಲ್ಯಾಣ ਯੋਜਨਾ",
+      "benefits": "ਵਧੀਕ ₹6,000 ਸਾਲਾਨਾ ਸੂਬਾਈ ਡੀ.ਬੀ.ਟੀ. (PM-KISAN ਨਾਲ ਕੁੱਲ ₹12,000 ਸਾਲਾਨਾ)।",
+      "description": "ਮੱਧ ਪ੍ਰਦੇਸ਼ ਸਰਕਾਰ ਵੱਲੋਂ ਐੱਮ.ਪੀ. ਵਿੱਚ PM-KISAN ਲਾਭਪਾਤਰੀਆਂ ਨੂੰ ਸਿੱਧੇ ਤੌਰ 'ਤੇ ₹2,000 ਦੀਆਂ ਤਿੰਨ ਕਿਸ਼ਤਾਂ ਵਿੱਚ ਪ੍ਰਤੀ ਸਾਲ ₹6,000 ਪ੍ਰਦਾਨ ਕੀਤੇ ਜਾਂਦੇ ਹਨ, ਜਿਸ ਨਾਲ ਕਿਸਾਨਾਂ ਨੂੰ ਕੁੱਲ ₹12,000 ਪ੍ਰਤੀ ਸਾਲ ਦੀ ਆਮਦਨ ਸਹਾਇਤਾ ਮਿਲਦੀ ਹੈ।"
+    },
+    "mp-krishi-yantra-anudan": {
+      "name": "ਮੱਧ ਪ੍ਰਦੇਸ਼ ਈ-ਕ੍ਰਿਸ਼ੀ ਯੰਤਰ ਅਨੁਦਾਨ ਯੋਜਨਾ",
+      "benefits": "ਖੇਤੀਬਾੜੀ ਮਸ਼ੀਨਰੀ ਅਤੇ ਸਿੰਜਾਈ ਉਪਕਰਣਾਂ 'ਤੇ 40-50% ਸਬਸਿਡੀ।",
+      "description": "ਮੱਧ ਪ੍ਰਦੇਸ਼ ਫਾਰਮ ਮਸ਼ੀਨੀਕਰਨ ਸਬਸਿਡੀ ਯੋਜਨਾ ਜੋ ਆਨਲਾਈਨ ਲਾਟਰੀ ਰਾਹੀਂ ਸੀਡ ਡ੍ਰਿਲਸ, ਰੋਟਾਵੇਟਰਾਂ, ਥ੍ਰੈਸ਼ਰਾਂ, ਪਾਵਰ ਵੀਡਰਾਂ, ਸਪ੍ਰਿੰਕਲਰਾਂ ਅਤੇ ਸਿੰਜਾਈ ਪਾਈਪਲਾਇਨਾਂ 'ਤੇ 40-50% ਵਿੱਤੀ ਗ੍ਰਾਂਟ ਪ੍ਰਦਾਨ ਕਰਦੀ ਹੈ।"
+    },
+    "up-krishi-yantra-solar": {
+      "name": "ਯੂ.ਪੀ. ਕ੍ਰਿਸ਼ੀ ਯੰਤਰ ਅਤੇ ਸੋਲਰ ਪੰਪ ਸਬਸਿਡੀ (ਯੂ.ਪੀ. ਐਗਰੀਕਲਚਰ)",
+      "benefits": "ਖੇਤੀ ਮਸ਼ੀਨਰੀ 'ਤੇ 40-50% ਸਬਸਿਡੀ + ਸੋਲਰ ਪੰਪਾਂ 'ਤੇ 60% ਸਬਸਿਡੀ।",
+      "description": "ਉੱਤਰ ਪ੍ਰਦੇਸ਼ ਡੀ.ਬੀ.ਟੀ. ਖੇਤੀਬਾੜੀ ਪੋਰਟਲ ਜੋ ਵਿਅਕਤੀਗਤ ਖੇਤੀ ਮਸ਼ੀਨਰੀ 'ਤੇ 40-50% ਸਬਸਿਡੀ, ਫਾਰਮ ਮਸ਼ੀਨਰੀ ਬੈਂਕਾਂ/ਐੱਫ.ਪੀ.ਓ. ਲਈ 80% ਤੱਕ, ਅਤੇ ਸੋਲਰ ਸਿੰਜਾਈ ਪੰਪਾਂ 'ਤੇ 60% ਸਬਸਿਡੀ ਪ੍ਰਦਾਨ ਕਰਦਾ ਹੈ।"
+    },
+    "up-krishak-durghatna-kalyan": {
+      "name": "ਯੂ.ਪੀ. ਮੁੱਖ ਮੰਤਰੀ ਕ੍ਰਿਸ਼ਕ ਦੁਰਘਟਨਾ ਕಲ್ಯಾಣ ਯੋਜਨਾ",
+      "benefits": "ਕਿਸਾਨਾਂ, ਬਟਾਈਦਾਰਾਂ ਅਤੇ ਮਜ਼ਦੂਰਾਂ ਲਈ ₹5,00,000 ਤੱਕ ਦਾ ਹਾਦਸਾ ਮੁਆਵਜ਼ਾ।",
+      "description": "ਅਣਕਿਆਸੀ ਮੌਤ ਜਾਂ ਸਥਾਈ ਅਪਾਹਜਤਾ ਦੀ ਸਥਿਤੀ ਵਿੱਚ ਉੱਤਰ ਪ੍ਰਦੇਸ਼ ਦੇ ਕਿਸਾਨਾਂ, ਬਟਾਈਦਾਰਾਂ ਅਤੇ 18-70 ਸਾਲ ਦੀ ਉਮਰ ਦੇ ਖੇਤੀਬਾੜੀ ਮਜ਼ਦੂਰਾਂ ਦੇ ਪਰਿਵਾਰਾਂ ਨੂੰ ₹5,00,000 ਤੱਕ ਦੀ ਵਿੱਤੀ ਮੁਆਵਜ਼ਾ ਪ੍ਰਦਾਨ ਕਰਨ ਵਾਲਾ ਸਮਾਜਿਕ ਸੁਰੱਖਿਆ ਹਾਦਸਾ ਕਵਰ।"
+    },
+    "punjab-crm-machinery": {
+      "name": "ਪੰਜਾਬ ਫਸਲ अवशेष (CRM) ਮਸ਼ੀਨਰੀ ਸਬਸਿਡੀ",
+      "benefits": "ਪਰਾਲੀ ਪ੍ਰਬੰਧਨ ਮਸ਼ੀਨਰੀ 'ਤੇ ਵਿਅਕਤੀਗਤ ਲਈ 50% / ਸਹਿਕਾਰੀ ਸੁਸਾਇਟੀਆਂ ਲਈ 80% ਸਬਸਿਡੀ।",
+      "description": "ਪੰਜਾਬ ਦੇ ਵਿਅਕਤੀਗਤ ਕਿਸਾਨਾਂ ਨੂੰ ਹੈਪੀ ਸੀਡਰ, ਸੁਪਰ ਐੱਸ.ਐੱਮ.ਐੱਸ., ਸਮਾਰਟ ਸੀਡਰ, ਮਲਚਰ ਅਤੇ ਬੇਲਰ ਖਰੀਦਣ ਲਈ 50% ਸਬਸਿਡੀ ਅਤੇ ਸਹਿਕਾਰੀ ਸੁਸਾਇਟੀਆਂ/ਐੱਫ.ਪੀ.ਓ./ਪੰਚਾਇਤਾਂ ਨੂੰ 80% ਸਬਸਿਡੀ ਪ੍ਰਦਾਨ ਕਰਦੀ ਹੈ ਤਾਂ ਜੋ ਝੋਨੇ ਦੀ ਪਰਾਲੀ ਨੂੰ ਸਾੜਨ ਤੋਂ ਬਿਨਾਂ ਪ੍ਰਬੰਧ ਕੀਤਾ ਜਾ ਸਕੇ।"
+    },
+    "punjab-free-power-tubewell": {
+      "name": "ਪੰਜਾਬ ਮੁਫ਼ਤ ਖੇਤੀਬਾੜੀ ਟਿਊਬਵੈੱਲ ਬਿਜਲੀ ਅਤੇ ਸੂਖਮ-ਸਿੰਜਾਈ",
+      "benefits": "ਮੁਫ਼ਤ ਖੇਤੀਬਾੜੀ ਟਿਊਬਵੈੱਲ ਬਿਜਲੀ + ਸੂਖਮ-ਸਿੰਜਾਈ 'ਤੇ 80% ਤੱਕ ਸਬਸਿਡੀ।",
+      "description": "ਪੰਜਾਬ ਵਿੱਚ ਖੇਤੀਬਾੜੀ ਸਿੰਜਾਈ ਟਿਊਬਵੈੱਲ ਕੁਨੈਕਸ਼ਨਾਂ ਲਈ 100% ਸੂਬා-ਸਬਸਿਡੀ ਵਾਲੀ ਬਿਜਲੀ ਦੇ ਨਾਲ-ਨਾਲ ਡ੍ਰਿਪ/ਸਪ੍ਰਿੰਕਲਰ ਪਾਣੀ ਦੀ ਬਚਤ ਕਰਨ ਵਾਲੀਆਂ ਪ੍ਰਣਾਲੀਆਂ 'ਤੇ 80% ਤੱਕ ਦੀ ਸਬਸਿਡੀ ਪ੍ਰਦਾਨ ਕਰਦੀ ਹੈ।"
+    },
+    "tn-uzhavar-free-power": {
+      "name": "ਤਾਮਿਲਨਾਡੂ ਮੁਫ਼ਤ ਫਾਰਮ ਬਿਜਲੀ ਅਤੇ 100% ਸੂਖਮ-ਸਿੰਜਾਈ ਸਬਸਿਡੀ",
+      "benefits": "ਛੋਟੇ/ਸੀਮਾਂਤ ਕਿਸਾਨਾਂ ਲਈ ਮੁਫ਼ਤ ਫਾਰਮ ਬਿਜਲੀ + 100% ਡ੍ਰਿਪ/ਸਪ੍ਰਿੰਕਲਰ ਸਬਸਿਡੀ।",
+      "description": "ਤਾਮਿਲਨਾਡੂ ਉਜ਼ਾਵਰ / ਟੀ.ਐੱਨ.ਐਗ੍ਰਿਸਨੇਟ ਪੋਰਟਲ ਰਾਹੀਂ ਮੁਫ਼ਤ ਖੇਤੀਬਾੜੀ ਬਿਜਲੀ ਕੁਨੈਕਸ਼ਨ (TANGEDCO) ਅਤੇ ਛੋਟੇ ਅਤੇ ਸੀਮਾਂਤ ਕਿਸਾਨਾਂ ਲਈ ਡ੍ਰਿਪ/ਸਪ੍ਰਿੰਕਲਰ ਸੂਖਮ-ਸਿੰਜਾਈ 'ਤੇ 100% ਸਬਸਿਡੀ (ਹੋਰ ਕਿਸਾਨਾਂ ਲਈ 75%) ਪ੍ਰਦਾਨ ਕਰਦਾ ਹੈ।"
+    },
+    "tn-kalaignar-agri-dev": {
+      "name": "ਤਾਮਿਲਨਾਡੂ ਕਰੁਨਾਨਿਧੀ (ਕਲੈਗਨਰ) ਸਾਰੇ ਪਿੰਡ ਏਕੀਕ੍ਰਿਤ ਖੇਤੀਬਾੜੀ ਵਿਕਾਸ (KAVIADP)",
+      "benefits": "ਜ਼ਮੀਨ ਦੀ ਉਪਜਾਊ ਸ਼ਕਤੀ ਵਧਾਉਣਾ, ਬਾਗਬਾਨੀ ਕਿੱਟਾਂ, ਫਾਰਮ ਪੌਂਡ ਅਤੇ ਸਬਸਿਡੀ ਵਾਲੇ ਖੇਤੀ ਸੰਦ।",
+      "description": "ਤਾਮਿਲਨਾਡੂ ਵਿੱਚ ਪੇਂਡੂ ਖੇਤੀਬਾੜੀ ਸਹਾਇਤਾ ਜਿਸ ਵਿੱਚ ਬੰਜਰ ਜ਼ਮੀਨ ਨੂੰ ਉਪਜਾਊ ਬਣਾਉਣਾ, ਮੁਫ਼ਤ ਨਾਰੀਅਲ ਅਤੇ ਬਾਗਬਾਨੀ ਦੇ ਬੂਟੇ, ਫਾਰਮ ਪੌਂਡ, ਸੋਲਰ ਪੰਪ ਅਤੇ ਸਬਸਿਡੀ ਵਾਲੇ ਪਾਵਰ ਟਿੱਲਰ ਸ਼ਾਮਲ ਹਨ।"
+    },
+    "ap-annadata-sukhibhava": {
+      "name": "ਆਂਧਰਾ ਪ੍ਰਦੇਸ਼ ਅੰਨਦਾਤਾ ਸੁਖੀਭਵ (ਕਿਸਾਨ ਨਿਵੇਸ਼ ਸਹਾਇਤਾ)",
+      "benefits": "ਡੀ.ਬੀ.ਟੀ. ਰਾਹੀਂ ₹20,000 ਪ੍ਰਤੀ ਸਾਲ ਤੱਕ ਦੀ ਸੰਯੁਕਤ ਨਿਵੇਸ਼ ਸਹਾਇਤਾ (ਰਾਜ + PM-KISAN)।",
+      "description": "ਬੀਜਾਂ, ਖਾਦਾਂ ਅਤੇ ਫਸਲ ਦੇ ਇਨਪੁਟ ਖਰਚਿਆਂ ਲਈ ਆਂਧਰਾ ਪ੍ਰਦੇਸ਼ ਵਿੱਚ ਯੋਗ ਜ਼ਮੀਨ ਮਾਲਕ ਅਤੇ ਬਟਾਈਦਾਰ ਕਿਸਾਨ ਪਰਿਵਾਰਾਂ ਨੂੰ ਪ੍ਰਤੀ ਸਾਲ ₹20,000 ਤੱਕ ਦੀ ਸਿੱਧੀ ਸਾਲਾਨਾ ਵਿੱਤੀ ਨਿਵੇਸ਼ ਸਹਾਇਤਾ (PM-KISAN ਹਿੱਸੇ ਸਮੇਤ) ਪ੍ਰਦਾਨ ਕਰਦਾ ਹੈ।"
+    },
+    "ap-free-crop-insurance": {
+      "name": "ਆਂਧਰਾ ਪ੍ਰਦੇਸ਼ ਫਸਲ ਬੀਮਾ ਅਤੇ ਜ਼ੀਰੋ-ਵਿਆਜ ਫਸਲ ਕਰਜ਼ਾ",
+      "benefits": "ਈ-ਫਸਲ ਨਾਲ ਜੁੜੀ ਬੀਮਾ ਸੁਰੱਖਿਆ + ₹1 ਲੱਖ ਤੱਕ ਦੇ ਸਮੇਂ ਸਿਰ ਕਰਜ਼ਿਆਂ 'ਤੇ 0% ਵਿਆਜ।",
+      "description": "ਰਾਇਥੂ ਭਰੋਸਾ ਕੇਂਦਰਾਂ (RBKs) ਰਾਹੀਂ ਆਂਧਰਾ ਪ੍ਰਦੇਸ਼ ਦੇ ਕਿਸਾਨਾਂ ਲਈ ਈ-ਫਸਲ (e-Crop) ਨਾਲ ਜੁੜੀ ਫਸਲ ਬੀਮਾ ਕਵਰੇਜ ਅਤੇ ਸਮੇਂ ਸਿਰ ਚੁਕਾਏ ਗਏ ₹1,00,000 ਤੱਕ ਦੇ ਫਸਲੀ ਕਰਜ਼ਿਆਂ 'ਤੇ ਜ਼ੀਰੋ-ਵਿਆਜ ਰਿਫੰਡ ਦੀ ਪੇਸ਼ਕਸ਼ ਕਰਦਾ ਹੈ।"
+    },
+    "wb-krishak-bandhu": {
+      "name": "ਪੱਛਮੀ ਬੰਗਾਲ ਕ੍ਰਿਸ਼ਕ ਬੰਧੂ (ਨਤੁਨ) ਯੋਜਨਾ",
+      "benefits": "₹4,000–₹10,000 ਪ੍ਰਤੀ ਸਾਲ ਸਿੱਧੀ ਨਕਦ ਸਹਾਇਤਾ + ₹2,00,000 ਜੀਵਨ ਬੀਮਾ ਕਵਰ।",
+      "description": "ਪੱਛਮੀ ਬੰਗਾਲ ਦੀ ਪ੍ਰਮੁੱਖ ਯੋਜਨਾ ਜੋ ਰਜਿਸਟਰਡ 18-60 ਸਾਲ ਦੀ ਉਮਰ ਦੇ ਕਿਸਾਨਾਂ ਨੂੰ ਦੋ ਮੌਸਮੀ ਖਰੀਫ ਅਤੇ ਰବੀ ਕਿਸ਼ਤਾਂ ਵਿੱਚ ₹10,000 ਪ੍ਰਤੀ ਸਾਲ (>=1 ਏਕੜ ਲਈ) ਜਾਂ ₹4,000 ਪ੍ਰਤੀ ਸਾਲ (<1 ਏਕੜ ਲਈ) ਅਤੇ ਨਾਲ ਹੀ ₹2,00,000 ਦਾ ਮੌਤ ਦਾ ਲਾਭ ਪ੍ਰਦਾਨ ਕਰਦੀ ਹੈ।"
+    },
+    "wb-bangla-shasya-bima": {
+      "name": "ਪੱਛਮੀ ਬੰਗਾਲ ਬੰਗਲਾ ਸ਼ਸਯ ਬੀਮਾ (BSB) ਮੁਫ਼ਤ ਫਸਲ ਬੀਮਾ",
+      "benefits": "ਜ਼ੀਰੋ ਕਿਸਾਨ ਪ੍ਰੀਮੀਅਮ — ਖਰੀਫ ਅਤੇ ਰବੀ ਫਸਲਾਂ ਲਈ 100% ਰਾਜ-ਭੁਗਤਾਨਸ਼ੁਦਾ ਫਸਲ ਬੀਮਾ।",
+      "description": "100% ਰਾਜ ਦੁਆਰਾ ਫੰਡ ਪ੍ਰਾਪਤ ਫਸਲ ਬੀਮਾ ਯੋਜਨਾ ਜਿੱਥੇ ਪੱਛਮੀ ਬੰਗਾਲ ਸਰਕਾਰ ਝੋਨੇ, ਆਲੂ, ਸਰ੍ਹੋਂ ਅਤੇ ਦਾਲਾਂ ਸਮੇਤ ਸੂਚਿਤ ਖਰੀਫ ਅਤੇ ਰବੀ ਫਸਲਾਂ ਲਈ ਪੂਰਾ ਕਿਸਾਨ ਪ੍ਰੀਮੀਅਮ ਅਦਾ ਕਰਦੀ ਹੈ।"
+    }
   },
-  "kisan-credit-card": {
-    "name": "કિસાન ક્રેડિટ કાર્ડ (KCC)",
-    "benefits": "4% વ્યાજે ₹3 લાખ સુધીની લોન. ₹1.6 લાખ સુધી કોઈ ગેરંટી નહીં.",
-    "description": "ખેડૂતોને પાક ઉત્પાદન અને ખેતીના ખર્ચ માટે સબસિડીવાળા વ્યાજ દરે ટૂંકા ગાળાની લોન આપે છે."
+  "ur": {
+    "pm-kisan": {
+      "name": "پی ایم کسان سمان ندھی",
+      "benefits": "سالانہ 6,000 روپے (2,000 روپے کی 3 قسطیں) براہ راست بینک اکاؤنٹ میں",
+      "description": "اس اسکیم کے تحت اہل کسان خاندانوں کو سالانہ 6,000 روپے 2,000 روپے کی تین مساوی قسطوں میں براہ راست ان کے بینک اکاؤنٹس میں دیے جاتے ہیں۔ زمین کے مالک تمام کسان خاندان اس کے اہل ہیں۔"
+    },
+    "pm-fasal-bima": {
+      "name": "پی ایم فصل بیمہ یوجਨਾ",
+      "benefits": "کم پریمیم کے ساتھ فصل کی بیمہ (خریف کے لیے 2%, ربیع کے لیے 1.5%)۔ فصل کے نقصان پر پورا دعویٰ۔",
+      "description": "قدرتی آفات، کیڑوں اور بیماریوں کی وجہ سے فصل کے نقصان کے خلاف کوریج فراہم کرنے والی جامع فصل بیمہ اسکیم۔ کسان معمولی پریمیم ادا کرتے ہیں - خریف کے لیے 2%، ربیع کی فصلوں کے لیے 1.5%۔"
+    },
+    "kisan-credit-card": {
+      "name": "کسان کریڈٹ کارڈ (کے سی سی)",
+      "benefits": "4% شرح سود پر 3 لاکھ روپے تک کا قرض۔ 1.6 لاکھ روپے تک کوئی ضمانت نہیں۔",
+      "description": "کسانوں کو سبسڈی والے شرح سود (بروقت ادائیگی کے ساتھ 4% سالانہ) پر مختصر مدت کا قرض فراہم کرتا ہے۔ فصل کی پیداوار، کٹائی کے بعد کے اخراجات اور فارم کی دیکھ بھال کے لیے 3 لاکھ روپے تک کی کریڈٹ حد۔"
+    },
+    "pm-krishi-sinchai": {
+      "name": "پی ایم کرشی سنچائی یوجਨਾ",
+      "benefits": "مائক্রো آبپاشی پر چھوٹے/پسماندہ کسانوں کے لیے 55% سبسڈی، دوسروں کے لیے 45%۔",
+      "description": "ڈراپ اور اسپرنکلر آبپاشی سمیت مائیکرو آبپاشی کے نظام کے لیے سبسڈی فراہم کرتا ہے۔ \"ہر کھیت کو پانی\" کے نعرے کے تحت پانی کے استعمال کی کارکردگی کو بہتر بنانا ہے۔"
+    },
+    "soil-health-card": {
+      "name": "سوئل ہیلتھ کارڈ یوجਨਾ",
+      "benefits": "مفت مٹی کی جانچ اور ہیلتھ کارڈ۔ حسب ضرورت کھاد کی سفارشات۔",
+      "description": "ہر کسان کو مفت مٹی کی جانچ اور سوئل ہیلتھ کارڈ فراہم کرتا ہے۔ پیداواری صلاحیت کو بہتر بنانے اور لاگت کو کم کرنے کے لیے کارڈ پر فصل کے حساب سے غذائی اجزاء اور کھادوں کی سفارشات درج ہوتی ہیں۔"
+    },
+    "mukhyamantri-krishak-sathi": {
+      "name": "مکھیہ منتری کرشک ساتھی یوجਨਾ",
+      "benefits": "زرعی حادثات کے لیے 5,000 روپے سے 2,00,000 روپے تک کا معاوضہ۔",
+      "description": "راجستھान کی ریاستی اسکیم جو زرعی سرگرمیوں کے دوران حادثے، موت، یا مستقل معذوری کی صورت میں کسانوں اور زرعی مزدوروں کو 5,000 روپے سے 2,00,000 روپے تک کی مالی اعانت فراہم کرتی ہے۔"
+    },
+    "vishwakarma-kamgar-kalyan": {
+      "name": "विश्वकर्मा कामगार कल्याण योजना",
+      "benefits": "ٹول کٹس کے لیے 5,000 روپے + ہنر کی تربیت کے لیے 10,000 روپے",
+      "description": "راجستھان کی اسکیم جو روایتی پیشوں سے وابستہ کاریگروں، دستکاروں اور چھوٹے کسانوں کو ٹول کٹس کی خریداری کے لیے 5,000 روپے اور ہنر کی تربیت کے لیے 10,000 روپے تک فراہم کرتی ہے۔"
+    },
+    "free-boring-tubewell": {
+      "name": "مفت بورنگ / ٹیوب ویل یوجਨਾ",
+      "benefits": "ڈرلنگ، کیسنگ اور پمپ سیٹ سمیت مفت ٹیوب ویل کی تنصیب۔",
+      "description": "راجستھان حکومت ایس سی/ایس ٹی اور چھوٹے/پسماندہ کسانوں کو مفت بورنگ اور ٹیوب ویل کی تنصیب فراہم کرتی ہے۔ آبپاشی کے مقاصد کے لیے ڈرلنگ، کیسنگ پائپ اور پمپ سیٹ کے اخراجات کو پورا کرتی ہے۔"
+    },
+    "agri-equipment-subsidy": {
+      "name": "زرعی آلات کی سبسڈی اسکیم",
+      "benefits": "زرعی مشینری اور آلات پر 40-50% سبسڈی۔",
+      "description": "راجستھان کسانوں کو جدید طریقہ ہائے کاشت اپنانے میں مدد کے لیے ٹریکٹر، پاور ٹیلر، ہارویسٹر اور دیگر زرعی آلات کی خریداری پر 40-50% سبسڈی فراہم کرتا ہے۔"
+    },
+    "tanka-nirman-yojana": {
+      "name": "ٹنکا نرمان یوجਨਾ",
+      "benefits": "ٹنکا کی تعمیر کے لیے مکمل مالی امداد (1,40,000 روپے تک)۔",
+      "description": "راجستھان کے صحرائی علاقوں میں زیر زمین پانی ذخیرہ کرنے والے ٹینکوں (ٹنکا) کی تعمیر کے لیے مالی امداد فراہم کرتی ہے۔ کسانوں کو خشک موسم میں آبپاشی اور پینے کے لیے بارش کا پانی ذخیرہ کرنے میں مدد کرتا ہے۔"
+    },
+    "kisan-mitra-urja": {
+      "name": "کسان متر اورجا یوجਨਾ",
+      "benefits": "1,000 روپے/مہینہ بجلی کی سبسڈی (12,000 روپے/سال)۔",
+      "description": "راجستھان کی اسکیم جو میٹر والے زرعی صارفین کو 1,000 روپے ماہانہ بجلی کی سبسڈی فراہم کرتی ہے۔ کسانوں کو آبپاشی کے پمپوں کے لیے استعمال ہونے والی بجلی کی لاگت کو کم کرنے میں مدد کرتی ہے۔"
+    },
+    "enam": {
+      "name": "نیشنل ایگریکلচার مارکیٹ (ای نام)",
+      "benefits": "آن لائن تجارتی پلیٹ فارم۔ بہتر قیمتیں۔ شفاف بولی۔ براہ راست ادائیگی۔",
+      "description": "ریاستوں میں اے پی ایم سی کو جوڑنے والا پین انڈیا الیکٹرانک ٹریڈنگ پورٹل۔ کسانوں کو ملک بھر کے خریداروں کو اپنی پیداوار آن لائن فروخت کرنے کی اجازت دیتا ہے، جس سے بہتر قیمت کی دریافت اور شفاف لین دین کو یقینی بنایا جاتا ہے۔"
+    },
+    "pm-kusum-solar": {
+      "name": "پی ایم کسم سولر پمپ یوجਨਾ",
+      "benefits": "سولر آبپاشی کے پمپوں پر 60% سبسڈی + صرف 10% کسان کا ابتدائی حصہ۔",
+      "description": "اسٹینڈ لون سولر زراعت کے پمپ (3 ہارس پاور سے 7.5 ہارس پاور) کی تنصیب یا بنجر زرعی زمین پر سولر پلانٹ لگانے کے لیے 60% تک سرکاری سبسڈی (30% مرکزی + 30% راجستھان اسٹیٹ) اور 30% بینک لون فراہم کرتا ہے۔"
+    },
+    "chiranjeevi-swasthya": {
+      "name": "مکھیہ منتری آیوش্মান آروگیہ (چرنجیوی) یوجਨਾ",
+      "benefits": "25 لاکھ روپے/سال تک کا کیش لیس علاج + 10 لاکھ روپے کا حادثاتی بیمہ۔",
+      "description": "فہرست زدہ سرکاری اور نجی اسپتالوں میں فی خاندان فی سال 25 لاکھ روپے تک کا کیش لیس طبی علاج اور 10 لاکھ روپے کا حادثاتی بیمہ کور فراہم کرنے والی راجستھان کی اہم صحت بیمہ اسکیم۔"
+    },
+    "pmay-gramin": {
+      "name": "پی ایم آواس یوجਨਾ - گرامین (پی ایم اے وائی-جی)",
+      "benefits": "1,20,000 روپے ہاؤسنگ گرانٹ + 12,000 روپے بیت الخلاء کی مدد + منریگا کی اجرت۔",
+      "description": "دیہی بے گھر خاندانوں اور کچے/خستہ حال مکانات میں رہنے والوں کو پکا گھر بنانے کے لیے 1,20,000 روپے (मैदानی علاقوں) سے 1,30,000 روپے (پہاڑی/مشکل علاقوں) کی مالی امداد، اس کے ساتھ منریگا کی 90 دن کی مزدوری اور بیت الخلاء کی تعمیر کے لیے 12,000 روپے فراہم کرتا ہے۔"
+    },
+    "rajasthan-pension": {
+      "name": "راجستھان سوشل سیکیورٹی پینشن یوجਨਾ",
+      "benefits": "براہ راست بینک اکاؤنٹ میں 1,150 روپے سے 1,500 روپے ماہانہ پینشن۔",
+      "description": "راجستھان کے بزرگ شہریوں (55+ خواتین، 58+ مرد)، بیواؤں/اکیلی خواتین، معذور افراد، اور چھوٹے/پسماندہ بزرگ کسانوں کے لیے ماہانہ 1,150 روپے سے 1,500 روپے کی ماہانہ ڈائرੈക്ٹ بینیفٹ پینشن۔"
+    },
+    "lado-protsahan": {
+      "name": "راجستھان لاڈو پروتساہن یوجਨਾ",
+      "benefits": "بیٹی کے لیے تعلیم اور زندگی کے 7 سنگِ میل پر 1,00,000 روپے کا مالیاتی بانڈ۔",
+      "description": "راجستھان میں کسی غریب/اہل خاندان میں پیدا ہونے والی ہر بچی کے لیے 1,00,000 روپے کا بچت بانڈ فراہم کرتا ہے، جو پیدائش سے لے کر چھٹی، نویں، دسویں، بارہویں، گریجویشن اور 21 سال کی عمر تک کے 7 مراحل میں تقسیم کیا جاتا ہے۔"
+    },
+    "jan-aadhaar-card": {
+      "name": "راجستھان جن آধার یوجਨਾ",
+      "benefits": "واحد فیملی کارڈ جو راجستھان کے تمام ڈی بی ٹی، سبسڈی اور ای م मित्रा خدمات کو کھولتا ہے۔",
+      "description": "راجستھان کے باشندوں کے لیے لازمی خاندانی شناختی کارڈ (\"ایک نمبر، ایک کارڈ، ایک شناخت\") جو ای-متر کے ذریعے ڈائرੈക്ট بینیفٹ ٹرانسفر (DBT)، ہیلتھ انشورنس، پنشن، راشن اور زرعی سبسڈی کو آسان بناتا ہے۔"
+    },
+    "gujarat-ikhedut-subsidy": {
+      "name": "گجرات آئی کھیڈوت ایگری مشینری اینڈ اریگیشن سبسڈی",
+      "benefits": "آئی کھیڈوت (iKhedut) کے ذریعے ٹریکٹروں، مشینری اور مائیکرو آبپاشی پر 40-50% سبسڈی۔",
+      "description": "گجرات کے رجسٹرڈ کسانوں کے لیے ٹریکٹر، پاور ٹلر، روٹا ویٹر، ڈرپ/سپرنکلر آبپاشی، گرین ہاؤسز اور اسٹوریج کے ڈھانچے پر 40-50% مالیاتی سبسڈی فراہم کرنے والی گجرات کی اہم پورٹل اسکیم۔"
+    },
+    "gujarat-mukhyamantri-kisan-sahay": {
+      "name": "گجرات مکھیا منتری کسان سہائے یوجنا",
+      "benefits": "زیرو پریمیم فصل راحت ₹25,000/ہیکٹر تک (4 ہیکٹر کے لیے زیادہ سے زیادہ ₹1,00,000)۔",
+      "description": "خشک سالی، حد سے زیادہ بارش، یا غیر موسمی بارش کا سامنا کرنے والے گجرات کے خریف کسانوں کے لیے صفر پریمیم والی ریاستی فصل کے نقصان کا معاوضہ کی اسکیم۔ 33-60% نقصان کے لیے ₹20,000/ہیکٹر اور >60% فصل کے نقصان کے لیے ₹25,000/ہیکٹر (4 ہیکٹر تک) فراہم کرتی ہے۔"
+    },
+    "maharashtra-namo-shetkari": {
+      "name": "مہاراشٹر نمو شیتکاری مہاسنمان نیدھی یوجنا",
+      "benefits": "اضافی ₹6,000/سال ریاستی DBT ٹاپ اپ (PM-KISAN کے ساتھ کل ₹12,000/سال)۔",
+      "description": "مہاراشٹر حکومت کی طرف سے PM-KISAN کے اہل کسانوں کو براہ راست اضافی ₹6,000 فی سال (₹2,00,000 کی 3 مساوی قسطوں میں) فراہم کرتا ہے، جس سے کل سالانہ براہ راست آمدنی کی امداد ₹12,000/سال ہو جاتی ہے۔"
+    },
+    "maharashtra-mahadbt-krishi": {
+      "name": "مہاراشٹر مہا ڈی بی ٹی کرشی اینڈ فارم پونڈ سبسڈی",
+      "benefits": "مائیکرو آبپاشی، فارم کے تالابوں اور مشینری پر 50-80% DBT سبسڈی۔",
+      "description": "سنگل ونڈو مہاراشٹر ایگریکلچر MahaDBT پورٹل جو ڈرپ/سپرنکلر آبپاشی، فارم کے تالابوں (شیت تالے)، پولی ہاؤسز، زرعی مشینری، اور سولر پمپوں پر 50-80% سبسڈی فراہم کرتا ہے۔"
+    },
+    "karnataka-raitha-shakti": {
+      "name": "کرناٹک کرشی بھاگیہ اینڈ ریتھا شکتی اسکیم",
+      "benefits": "فارم کے تالابوں، پولی تھین لائیننگ، پمپ سیٹس اور مائیکرو آبپاشی پر 80-90% سبسڈی۔",
+      "description": "کرناٹک کے بنجر زمین کے کسانوں کی امداد جو بارانی فارم تالابوں (کرشی ہونڈا)، ڈیزل پمپ سیٹس، اور مائیکرو آبپاشی کے لیے 80-90% سبسڈی، نیز FRUITS کسان پورٹل کے ذریعے رجسٹرڈ ایندھن/مشین کاری کی مدد فراہم کرتی ہے۔"
+    },
+    "karnataka-yashasvini-health": {
+      "name": "کرناٹک یشسونی کوآپریٹو فارمر ہیلتھ اسکیم",
+      "benefits": "کیش لیس طبی اور سرجیکل کوریج فی کسان خاندان ₹5,00,000/سال تک۔",
+      "description": "دیہی کوآپریٹو سوسائٹی کے کسان اراکین کے لیے کرناٹک کے نیٹ ورک ہسپتالوں میں فی خاندان ₹5,00,000 تک سالانہ کیش لیس ہیلتھ کیئر اور سرجیکل انشورنس کوریج۔"
+    },
+    "mp-mukhyamantri-kisan-kalyan": {
+      "name": "ایم پی مکھیا منتری کسان کلیان یوجنا",
+      "benefits": "اضافی ₹6,00,000/سال ریاستی DBT (PM-KISAN کے ساتھ کل ₹12,000/سال)۔",
+      "description": "مدھیہ پردیش میں PM-KISAN کے مستفید کنندگان کو مدھیہ پردیش حکومت کی طرف سے براہ راست ₹2,00,000 کی تین قسطوں میں ₹6,00,000 فی سال فراہم کرتا ہے، جس سے کسانوں کو کل ₹12,000/سال کی آمدنی میں مدد ملتی ہے۔"
+    },
+    "mp-krishi-yantra-anudan": {
+      "name": "ایم پی ای-کرشی ینتر انودان یوجنا",
+      "benefits": "زرعی مشینری اور آبپاشی کے آلات پر 40-50% سبسڈی۔",
+      "description": "آن لائن لاٹری کے ذریعے سیڈ ڈرلز، روٹا ویٹرز، تھریشرز، پاور ویڈرز، سپرنکلرز، اور آبپاشی کی پائپ لائنوں پر 40-50% مالی امداد کی پیشکش کرنے والی مدھیہ پردیش کی فارم میکانائزیشن سبسڈی اسکیم۔"
+    },
+    "up-krishi-yantra-solar": {
+      "name": "یو پی کرشی ینتر اینڈ سولر پمپ سبسڈی (یو پی ایگریکلچر)",
+      "benefits": "زرعی مشینری پر 40-50% سبسڈی + سولر پمپوں پر 60% سبسڈی۔",
+      "description": "اتر پردیش DBT ایگریکلچر پورٹل انفرادی فارم مشینری پر 40-50% سبسڈی، فارم مشینری بینکس/FPOs کے لیے 80% تک، اور سولر آبپاشی پمپوں پر 60% سبسڈی فراہم کرتا ہے۔"
+    },
+    "up-krishak-durghatna-kalyan": {
+      "name": "یو پی مکھیا منتری کرشک درگھٹنا کلیان یوجنا",
+      "benefits": "کسانوں، بٹائی داروں اور مزدوروں کے لیے ₹5,00,000 تک حادثاتی معاوضہ۔",
+      "description": "سماجی تحفظ کا حادثاتی کور جو اتر پردیش کے کسانوں، بٹائی داروں، اور 18-70 سال کی عمر کے زرعی مزدوروں کے خاندانوں کو حادثاتی موت یا مستقل معذوری کی صورت میں ₹5,00,000 تک کا مالی معاوضہ فراہم کرتا ہے۔"
+    },
+    "punjab-crm-machinery": {
+      "name": "پنجاب کراپ ریزیڈیو مینجمنٹ (CRM) مشینری سبسڈی",
+      "benefits": "پوال کی دیکھ بھال کی مشینری پر 50% انفرادی / 80% کوآپریٹو سبسڈی۔",
+      "description": "بغیر جلائے دھان کی پرالی کو سنبھالنے کے لیے ہیپی سیڈر، سپر ایس ایم ایس، سمارٹ سیڈر، ملچر اور بیلی ز خریدنے پر پنجاب کے انفرادی کسانوں کو 50% سبسڈی اور کوآپریٹو سوسائٹیز/FPOs/پنچایتوں کو 80% سبسڈی فراہم کرتا ہے۔"
+    },
+    "punjab-free-power-tubewell": {
+      "name": "پنجاب فری ایگریکلچرل ٹیوب ویل پاور اینڈ مائیکرو اریگیشن",
+      "benefits": "مفت زرعی ٹیوب ویل بجلی + 80% تک مائیکرو آبپاشی سبسڈی۔",
+      "description": "پنجاب میں زرعی آبپاشی ٹیوب ویل کنکشنز کے لیے 100% ریاستی سبسڈی والی بجلی کے ساتھ ساتھ ڈرپ/سپرنکلر واٹر سیونگ سسٹمز پر 80% تک سبسڈی فراہم کرتا ہے۔"
+    },
+    "tn-uzhavar-free-power": {
+      "name": "تامل ناڈو فری فارم الیکٹرسٹی اینڈ 100% مائیکرو اریگیشن سبسڈی",
+      "benefits": "مفت فارم بجلی + چھوٹے/سرحدی کسانوں کے لیے 100% ڈرپ/سپرنکلر سبسڈی۔",
+      "description": "تامل ناڈو اوجھاون / TNAgrisnet پورٹل کے ذریعے چھوٹے اور سرحدی کسانوں کے لیے مفت زرعی بجلی کنکشن (TANGEDCO) اور ڈرپ/سپرنکلر مائیکرو آبپاشی پر 100% سبسڈی (دیگر کسانوں کے لیے 75%) فراہم کرتا ہے۔"
+    },
+    "tn-kalaignar-agri-dev": {
+      "name": "تامل ناڈو کلیگنار آل ولیج انٹیگریٹڈ ایگری ڈیولپمنٹ (KAVIADP)",
+      "benefits": "زمین کی بحالی، باغبانی کی کٹس، فارم کے تالاب اور سبسڈائزڈ فارم ٹولز۔",
+      "description": "تامل ناڈو میں مربوط دیہی زراعت کی معاونت جو بنجر زمین کی بحالی، ناریل اور باغبانی کے مفت پودے، فارم کے تالاب، سولر پمپس، اور سبسڈائزڈ پاور ٹلرز فراہم کرتی ہے۔"
+    },
+    "ap-annadata-sukhibhava": {
+      "name": "آندھرا پردیش ان داتا سخی بھوا (کسان سرمایہ کاری میں معاونت)",
+      "benefits": "DBT کے ذریعے ₹20,000/سال تک مشترکہ سرمایہ کاری کی معاونت (ریاست + PM-KISAN)۔",
+      "description": "آندھرا پردیش میں بیج، کھاد، اور فصل کی لاگت کے لیے اہل زمیندار اور کاشکاروں کے خاندانوں کو سالانہ ₹20,000 تک کی براہ راست مالیاتی سرمایہ کاری (PM-KISAN کے حصہ سمیت) فراہم کرتا ہے۔"
+    },
+    "ap-free-crop-insurance": {
+      "name": "آندھرا پردیش کراپ انشورنس اینڈ زیرو انٹریسٹ کراپ لون",
+      "benefits": "ای-کراپ سے منسلک انشورنس تحفظ + ₹1 لاکھ تک وقت پر ادا شدہ قرضوں پر 0% سود۔",
+      "description": "ریتو بھروسہ کیندروں (RBKs) کے ذریعے آندھرا پردیش کے کسانوں کے لیے e-Crop سے منسلک فصل انشورنس کوریج اور وقت پر ادا کیے جانے والے ₹1,00,000 تک کے فصل کے قرضوں پر صفر فیصد سود کی واپسی کی پیشکش کرتا ہے۔"
+    },
+    "wb-krishak-bandhu": {
+      "name": "مغربی بنگال کرشک بندھو (نتن) اسکیم",
+      "benefits": "₹4,000–₹10,000/سال براہ راست کیش سپورٹ + ₹2,00,000 لائف انشورنس کور۔",
+      "description": "مغربی بنگال کی فلیگ شپ اسکیم جو 18-60 سال کی عمر کے رجسٹرڈ کسانوں کے لیے دو موسمی خریف اور ربیع کی قسطوں میں ₹10,000/سال (>=1 ایکڑ کے لیے) یا ₹4,000/سال (<1 ایکڑ کے لیے)، نیز ₹2,00,000 کا موت کا فائدہ فراہم کرتی ہے۔"
+    },
+    "wb-bangla-shasya-bima": {
+      "name": "مغربی بنگال بنگلہ شسیہ بیما (BSB) فری کراپ انشورنس",
+      "benefits": "صفر کسان پریمیم — خریف اور ربیع کی فصلوں کے لیے 100% ریاستی ادا شدہ فصل انشورنس۔",
+      "description": "100% ریاستی مالی اعانت سے چلنے والی کراپ انشورنس اسکیم جہاں مغربی بنگال حکومت مطلع شدہ خریف اور ربیع کی فصلوں بشمول دھان، آلو، سرسوں اور دالوں کے لیے کسان کا پورا پریمیم ادا کرتی ہے۔"
+    }
   },
-  "pm-krishi-sinchai": {
-    "name": "પ્રધાનમંત્રી કૃષિ સિંચાઈ યોજના",
-    "benefits": "નાના/સીમાંત ખેડૂતો માટે 55% અને અન્ય માટે 45% સૂક્ષ્મ સિંચાઈ સબસિડી.",
-    "description": "ટપક અને ફુવારા પદ્ધતિ જેવી સૂક્ષ્મ સિંચાઈ પ્રણાલીઓ માટે સબસિડી પૂરી પાડે છે."
+  "mr": {
+    "pm-kisan": {
+      "name": "PM-KISAN सन्मान निधी",
+      "benefits": "दरवर्षी ₹6,000 (₹2,000 चे 3 हप्ते) थेट बँक खात्यात",
+      "description": "या योजनेअंतर्गत पात्र शेतकरी कुटुंबांना दरवर्षी ₹6,000 ची रक्कम प्रत्येकी ₹2,000 च्या तीन समान हप्त्यांमध्ये थेट त्यांच्या बँक खात्यात मिळते. सर्व जमीनधारक शेतकरी कुटुंबे या योजनेसाठी पात्र आहेत."
+    },
+    "pm-fasal-bima": {
+      "name": "PM पीक विमा योजना",
+      "benefits": "कमी प्रीमियमसह पीक विमा (खरीप 2%, रब्बी 1.5%). पिकाच्या नुकसानीवर पूर्ण भरपाई.",
+      "description": "नैसर्गिक आपत्ती, कीड आणि रोगांमुळे होणाऱ्या पिकांच्या नुकसानीविरुद्ध संरक्षण देणारी सर्वसमावेशक पीक विमा योजना. शेतकरी नाममात्र प्रीमियम भरतात — खरीप पिकांसाठी 2% आणि रब्बी पिकांसाठी 1.5%."
+    },
+    "kisan-credit-card": {
+      "name": "किसान क्रेडिट कार्ड (KCC)",
+      "benefits": "4% व्याजाने ₹3 लाखांपर्यंत कर्ज. ₹1.6 लाखांपर्यंत कोणतेही तारण (कोलेटरल) नाही.",
+      "description": "शेतकऱ्यांना सवलतीच्या व्याजदरात (वेळेवर परतफेड केल्यास दरवर्षी 4%) अल्पमुदतीचे कर्ज पुरवते. पीक उत्पादन, काढणीपश्चात खर्च आणि शेत व्यवstatesसाठी ₹3 लाखांपर्यंत कर्जाची मर्यादा उपलब्ध केली जाते."
+    },
+    "pm-krishi-sinchai": {
+      "name": "PM कृषि सिंचाई योजना",
+      "benefits": "सूक्ष्म सिंचनावर लहान/ल्पभूधारक शेतकऱ्यांसाठी 55% आणि इतरांसाठी 45% अनुदान.",
+      "description": "ठिबक आणि तुषार सिंचनासह सूक्ष्म सिंचन प्रणालीसाठी अनुदान प्रदान करते. \"हर खेत को पानी\" (प्रत्येक शेताला पाणी) या ब्रीदवाक्याअंतर्गत पाणी वापर कार्यक्षमता सुधारणे हे याचे उद्दिष्ट आहे."
+    },
+    "soil-health-card": {
+      "name": "मृदा आरोग्य कार्ड योजना (Soil Health Card)",
+      "benefits": "मोफत माती परीक्षण आणि आरोग्य कार्ड. खतांच्या वापराबाबत कस्टमाइज्ड शिफारसी.",
+      "description": "प्रत्येक शेतकऱ्याला मोफत माती परीक्षण आणि मृदा आरोग्य कार्ड प्रदान केले जाते. हे कार्ड उत्पादकता वाढवण्यासाठी आणि खतांचा खर्च कमी करण्यासाठी पोषक घटक आणि खतांबद्दल पीकनिहाय शिफारसी देते."
+    },
+    "mukhyamantri-krishak-sathi": {
+      "name": "मुख्यमंत्री कृषक साथी योजना",
+      "benefits": "शेतीतील अपघातांसाठी ₹5,000 ते ₹2,00,000 पर्यंत आर्थिक मदत.",
+      "description": "राजस्थान राज्याची योजना जी शेती कामादरम्यान अपघात, मृत्यू किंवा कायमचे अपंगत्व आल्यास शेतकरी आणि शेतमजुरांना ₹5,000 ते ₹2,00,00,000 ची आर्थिक मदत प्रदान करते."
+    },
+    "vishwakarma-kamgar-kalyan": {
+      "name": "विश्वकर्मा कामगार कल्याण योजना",
+      "benefits": "टूलकिटसाठी ₹5,000 + कौशल्य प्रशिक्षणासाठी ₹10,000.",
+      "description": "राजस्थानची योजना जी पारंपरिक व्यवसायांमध्ये गुंतलेले कारागीर, कामगार आणि लहान शेतकऱ्यांना टूलकिट खरेदीसाठी ₹5,000 आणि कौशल्य प्रशिक्षणासाठी ₹10,000 पर्यंत मदत देते."
+    },
+    "free-boring-tubewell": {
+      "name": "मोफत बोरिंग / कूपनलिका योजना",
+      "benefits": "ड्रिलिंग, केसिंग आणि पंप संचासह मोफत कूपनलिका (ट्यूबवेल) बसवणे.",
+      "description": "राजस्थान सरकार SC/ST आणि लहान/अल्पभूधारक शेतकऱ्यांना मोफत बोरिंग आणि कूपनलिका बसवून देते. सिंचनाच्या उद्देशाने ड्रिलिंग, केसिंग पाईप आणि पंप संचाचा खर्च यात समाविष्ट आहे."
+    },
+    "agri-equipment-subsidy": {
+      "name": "कृषी यंत्रसामग्री अनुदान योजना",
+      "benefits": "शेतीची यंत्रे आणि उपकरणांवर 40-50% अनुदान.",
+      "description": "राजस्थान सरकार शेतकऱ्यांना आधुनिक शेती पद्धती स्वीकारण्यास मदत करण्यासाठी ट्रॅक्टर, पॉवर टिलर, हार्वेस्टर आणि इतर कृषी उपकरणांच्या खरेदीवर 40-50% अनुदान प्रदान करते."
+    },
+    "tanka-nirman-yojana": {
+      "name": "टांका निर्माण योजना",
+      "benefits": "टांका (टाकी) बांधकामासाठी पूर्ण आर्थिक मदत (₹1,40,000 पर्यंत).",
+      "description": "राजस्थानच्या वाळवंटी भागामध्ये जमिनीखालील पाण्याचे साठवण टाके (टांका) बांधण्यासाठी आर्थिक मदत पुरवते. कोरड्या हंगामात सिंचन आणि पिण्यासाठी पावसाचे पाणी साठवण्यास शेतकऱ्यांना मदत करते."
+    },
+    "kisan-mitra-urja": {
+      "name": "किसान मित्र ऊर्जा योजना",
+      "benefits": "₹1,000/महिना वीज अनुदान (₹12,000/वर्ष).",
+      "description": "राजस्थानची योजना जी मीटर जोडणी असलेल्या कृषी ग्राहकांना दरमहा ₹1,000 वीज अनुदान देते. यामुळे सिंचन पंपांसाठी वापरल्या जाणाऱ्या विजेचा खर्च कमी होण्यास शेतकऱ्यांना मदत होते."
+    },
+    "enam": {
+      "name": "राष्ट्रीय कृषी बाजार (eNAM)",
+      "benefits": "ऑनलाइन ट्रेडिंग प्लॅटफॉर्म. चांगला भाव. पारदर्शक लिलाव. थेट पेमेंट.",
+      "description": "विविध राज्यांतील APMCs ना जोडणारे पॅन-इंडिया इलेक्ट्रॉनिक ट्रेडिंग पोर्टल. शेतकऱ्यांना त्यांचा शेतमाल देशभरातील खरेदीदारांना ऑनलाइन विकण्याची अनुमती देते, ज्यामुळे चांगला दर आणि पारदर्शक व्यवहार निश्चित होतात."
+    },
+    "pm-kusum-solar": {
+      "name": "PM-KUSUM सोलर पंप योजना",
+      "benefits": "सौर सिंचन पंपांवर 60% अनुदान + शेतकऱ्यांचा केवळ 10% थेट वाटा.",
+      "description": "स्वतंत्र सोलर कृषी पंप (3 HP ते 7.5 HP) बसवण्यासाठी किंवा पडीक शेतजमिनीवर सौर प्रकल्प उभारण्यासाठी 60% पर्यंत सरकारी अनुदान (30% केंद्र + 30% राजस्थान राज्य) सोबत 30% बँक कर्ज पुरवते."
+    },
+    "chiranjeevi-swasthya": {
+      "name": "मुख्यमंत्री आयुष्यमान आरोग्य (चिरंजीवी) योजना",
+      "benefits": "₹25 लाख/वर्ष पर्यंत कॅशलेस उपचार + ₹10 लाख अपघात विमा.",
+      "description": "राजस्थानची प्रमुख आरोग्य विमा योजना जी सूचीबद्ध सरकारी आणि खाजगी रुग्णालयांमध्ये प्रति कुटुंब प्रतिवर्षी ₹25 लाखांपर्यंत मोफत उपचार आणि ₹10 लाखांचे अपघाती विमा संरक्षण देते."
+    },
+    "pmay-gramin": {
+      "name": "PM आवास योजना - ग्रामीण (PMAY-G)",
+      "benefits": "₹1,20,000 घरकुल अनुदान + ₹12,000 शौचालय मदत + MGNREGA मजुरी.",
+      "description": "ग्रामीण भागातील घरहीन आणि कच्च्या/जुन्या घरांमध्ये राहणाऱ्या कुटुंबांना पक्के घर बांधण्यासाठी ₹1,20,000 (मैदानी भाग) ते ₹1,30,000 (डोंगराळ/दुर्गम भाग) ची मदत, शिवाय 90 दिवसांची MGNREGA मजुरी आणि शौचालयासाठी ₹12,000 देते."
+    },
+    "rajasthan-pension": {
+      "name": "राजस्थान सामाजिक सुरक्षा पेन्शन योजना",
+      "benefits": "₹1,150 ते ₹1,500 मासिक पेन्शन थेट बँक खात्यात.",
+      "description": "राजस्थानमधील ज्येष्ठ नागरिक (55+ महिला, 58+ पुरुष), विधवा/एकल महिला, दिव्यांग व्यक्ती आणि लहान/अल्पभूधारक वृद्ध शेतकऱ्यांसाठी दरमहा ₹1,150 ते ₹1,500 ची थेट पेन्शन मदत."
+    },
+    "lado-protsahan": {
+      "name": "राजस्थान लाडो प्रोत्साहन योजना",
+      "benefits": "मुलीच्या शिक्षण आणि जीवनाच्या 7 टप्प्यांवर ₹1,00,000 चा आर्थिक बाँड.",
+      "description": "राजस्थानमधील गरीब/पात्र कुटुंबात जन्मलेल्या प्रत्येक मुलीसाठी ₹1,00,00,000 चा बचत बाँड प्रदान करते, जो जन्मापासून ते इयत्ता 6 वी, 9 वी, 10 वी, 12 वी, पदवी आणि वयाच्या 21 व्या वर्षापर्यंत 7 हप्त्यांमध्ये दिला जातो."
+    },
+    "jan-aadhaar-card": {
+      "name": "राजस्थान जन आधार योजना",
+      "benefits": "राजस्थान राज्यातील सर्व DBT, अनुदाने आणि e-Mitra सेवांसाठी एकच कौटुंबिक कार्ड.",
+      "description": "राजस्थानच्या रहिवाशांसाठी अनिवार्य कौटुंबिक ओळखपत्र (\"एक नंबर, एक कार्ड, एक ओळख\") जे e-Mitra द्वारे थेट लाभ हस्तांतरण (DBT), आरोग्य विमा, पेन्शन, रेशन आणि कृषी अनुदाने सुलभ करते."
+    },
+    "gujarat-ikhedut-subsidy": {
+      "name": "गुजरात iKhedut कृषी यंत्रसामग्री आणि सिंचन अनुदान",
+      "benefits": "iKhedut द्वारे ट्रॅक्टर, यंत्रसामग्री आणि सूक्ष्म सिंचनावर 40-50% अनुदान.",
+      "description": "नोंदणीकृत गुजरात शेतकऱ्यांसाठी ट्रॅक्टर, पॉवर टिलर, रोटाव्हेटर, ठिबक/तुषार सिंचन, हरितगृह आणि साठवणूक संरचनेवर 40-50% आर्थिक अनुदान देणारी गुजरातची प्रमुख शेतकरी पोर्टल योजना."
+    },
+    "gujarat-mukhyamantri-kisan-sahay": {
+      "name": "गुजरात मुख्यमंत्री किसान सहाय योजना",
+      "benefits": "शून्य प्रीमियमवर ₹25,000/हेक्टर पर्यंत पीक भरपाई (4 हेक्टरसाठी कमाल ₹1,00,000).",
+      "description": "दुष्काळ, अतिवृष्टी किंवा अवकाळी पावसाचा सामना करणाऱ्या गुजरातच्या खरीप शेतकऱ्यांसाठी शून्य-प्रीमियम पीक नुकसान भरपाई योजना. 33-60% नुकसानीसाठी ₹20,000/हेक्टर आणि >60% नुकसानीसाठी ₹25,000/हेक्टर (कमाल 4 हेक्टरपर्यंत) प्रदान करते."
+    },
+    "maharashtra-namo-shetkari": {
+      "name": "महाराष्ट्र नमो शेतकरी महासन्मान निधी योजना",
+      "benefits": "राज्य सरकारकडून अतिरिक्त ₹6,000/वर्ष DBT (PM-KISAN सोबत एकूण ₹12,000/वर्ष).",
+      "description": "महाराष्ट्र सरकारकडून PM-KISAN पात्र शेतकऱ्यांना थेट ₹6,000 प्रतिवर्ष (₹2,000 च्या 3 समान हप्त्यांमध्ये) दिले जातात, ज्यामुळे एकूण वार्षिक थेट उत्पन्न मदत ₹12,000/वर्ष होते."
+    },
+    "maharashtra-mahadbt-krishi": {
+      "name": "महाराष्ट्र MahaDBT कृषी आणि शेततळे अनुदान",
+      "benefits": "सूक्ष्म सिंचन, शेततळी आणि यंत्रसामग्रीवर 50-80% DBT अनुदान.",
+      "description": "महाराष्ट्राचे सिंगल-विंडो कृषी DBT पोर्टल जे ठिबक/तुषार सिंचन, शेततळी (Shet Tale), पॉलीहाऊस, कृषी यंत्रसामग्री आणि सौर पंपांवर 50-80% अनुदान प्रदान करते."
+    },
+    "karnataka-raitha-shakti": {
+      "name": "कर्नाटक कृषी भाग्य आणि रैथा शक्ती योजना",
+      "benefits": "शेततळी, पॉलीथिन अस्तरीकरण, पंप संच आणि सूक्ष्म सिंचनावर 80-90% अनुदान.",
+      "description": "कोरडवाहू शेतकऱ्यांना पाऊस-आधारित शेततळी (Krishi Honda), डिझेल पंप संच आणि सूक्ष्म सिंचनासाठी 80-90% अनुदान, तसेच FRUITS शेतकरी पोर्टलद्वारे इंधन/यांत्रिकीकरण मदत."
+    },
+    "karnataka-yashasvini-health": {
+      "name": "कर्नाटक यशस्वीनी सहकारी शेतकरी आरोग्य योजना",
+      "benefits": "प्रति शेतकरी कुटुंब दरवर्षी ₹5,00,000 पर्यंत कॅशलेस वैद्यकीय व शस्त्रक्रिया संरक्षण.",
+      "description": "कर्नाटकातील ग्रामीण सहकारी संस्थांच्या शेतकरी सदस्यांसाठी नेटवर्क रुग्णालयांमध्ये प्रति कुटुंब प्रतिवर्ष ₹5,00,000 पर्यंत कॅशलेस आरोग्य आणि शस्त्रक्रिया विमा संरक्षण."
+    },
+    "mp-mukhyamantri-kisan-kalyan": {
+      "name": "मध्य प्रदेश मुख्यमंत्री किसान कल्याण योजना",
+      "benefits": "अतिरिक्त ₹6,000/वर्ष राज्य DBT (PM-KISAN सोबत एकूण ₹12,000/वर्ष).",
+      "description": "मध्य प्रदेशातील PM-KISAN लाभार्थ्यांना थेट राज्य सरकारकडून ₹2,000 च्या तीन हप्त्यांमध्ये ₹6,000 प्रतिवर्ष दिले जातात, ज्यामुळे शेतकऱ्यांना एकूण ₹12,000/वर्ष मदत मिळते."
+    },
+    "mp-krishi-yantra-anudan": {
+      "name": "मध्य प्रदेश e-कृषी यंत्र अनुदान योजना",
+      "benefits": "शेतीची यंत्रे आणि सिंचन उपकरणांवर 40-50% अनुदान.",
+      "description": "मध्य प्रदेशातील शेती यांत्रिकीकरण अनुदान योजना जी ऑनलाइन लॉटरीद्वारे सीड ड्रिल, रोटाव्हेटर, थ्रेशर, पॉवर वीडर, तुषार सिंचन आणि सिंचन पाईपलाईनवर 40-50% अनुदान देते."
+    },
+    "up-krishi-yantra-solar": {
+      "name": "उत्तर प्रदेश कृषी यंत्र आणि सोलर पंप अनुदान (UP Agriculture)",
+      "benefits": "कृषी यंत्रांवर 40-50% अनुदान + सोलर पंपांवर 60% अनुदान.",
+      "description": "उत्तर प्रदेशचे DBT कृषी पोर्टल वैयक्तिक कृषी यंत्रांवर 40-50% अनुदान, फार्म मशिनरी बँक/FPOs साठी 80% पर्यंत अनुदान आणि सौर सिंचन पंपांवर 60% अनुदान प्रदान करते."
+    },
+    "up-krishak-durghatna-kalyan": {
+      "name": "उत्तर प्रदेश मुख्यमंत्री कृषक दुर्घटना कल्याण योजना",
+      "benefits": "शेतकरी, बाटाईदार आणि मजुरांसाठी ₹5,00,000 पर्यंत अपघात भरपाई.",
+      "description": "18-70 वयोगटातील उत्तर प्रदेशातील शेतकरी, बाटाईदार (Sharecroppers) आणि शेतमजुरांचा अपघाती मृत्यू किंवा कायमचे अपंगत्व आल्यास त्यांच्या कुटुंबाला ₹5,00,000 पर्यंत आर्थिक भरपाई देणारे सामाजिक सुरक्षा कवच."
+    },
+    "punjab-crm-machinery": {
+      "name": "पंजाब पीक अवशेष व्यवस्थापन (CRM) यंत्रसामग्री अनुदान",
+      "benefits": "पराटी (तण) व्यवस्थापन यंत्रांवर 50% वैयक्तिक / 80% सहकारी अनुदान.",
+      "description": "पंजाबमधील वैयक्तिक शेतकऱ्यांना 50% आणि सहकारी संस्था/FPOs/पंचायतींना 80% अनुदान देऊन हॅपी सीडर, सुपर एसएमएस, स्मार्ट सीडर, मल्चर आणि बेलर्स खरेदी करून भाताचे तण न जाळता व्यवस्थापन करण्यास मदत केली जाते."
+    },
+    "punjab-free-power-tubewell": {
+      "name": "पंजाब मोफत कृषी कूपनलिका वीज आणि सूक्ष्म सिंचन",
+      "benefits": "मोफत कृषी कूपनलिका वीज + 80% पर्यंत सूक्ष्म सिंचन अनुदान.",
+      "description": "पंजाबमधील कृषी सिंचन कूपनलिका जोडण्यांसाठी 100% राज्य-अनुदानित वीज आणि ठिबक/तुषार पाणी बचत यंत्रणांवर 80% पर्यंत अनुदान प्रदान करते."
+    },
+    "tn-uzhavar-free-power": {
+      "name": "तामिळनाडू मोफत शेती वीज आणि 100% सूक्ष्म सिंचन अनुदान",
+      "benefits": "लहान/अल्पभूधारक शेतकऱ्यांसाठी मोफत शेती वीज + 100% ठिबक/तुषार अनुदान.",
+      "description": "तामिळनाडू सरकार उझवन / TNAgrisnet पोर्टलद्वारे लहान व अल्पभूधारक शेतकऱ्यांना मोफत कृषी वीज जोडणी (TANGEDCO) आणि ठिबक/तुषार सूक्ष्म सिंचनावर 100% अनुदान (इतर शेतकऱ्यांसाठी 75%) प्रदान करते."
+    },
+    "tn-kalaignar-agri-dev": {
+      "name": "तामिळनाडू कलाईग्नार सर्व ग्राम एकत्रित कृषी विकास (KAVIADP)",
+      "benefits": "जमीन पुनरुज्जीवन, फलोत्पादन किट, शेततळी आणि अनुदानित शेतीची औजारे.",
+      "description": "तामिळनाडूतील एकात्मिक ग्राम कृषी सहाय्य योजना जी पडिक जमिनीचा विकास, मोफत नारळ व फलोत्पादनाची रोपे, शेततळी, सौर पंप आणि अनुदानित पॉवर टिलर प्रदान करते."
+    },
+    "ap-annadata-sukhibhava": {
+      "name": "आंध्र प्रदेश अन्नादाता सुखीभव (शेतकरी गुंतवणूक मदत)",
+      "benefits": "DBT द्वारे ₹20,000/वर्ष पर्यंत एकत्रित गुंतवणूक मदत (राज्य + PM-KISAN).",
+      "description": "आंध्र प्रदेशातील पात्र जमीनधारक आणि कसत असलेल्या शेतकरी कुटुंबांना बियाणे, खते आणि पीक खर्चासाठी दरवर्षी ₹20,000 पर्यंत (PM-KISAN वाट्यासह) थेट आर्थिक मदत पुरवते."
+    },
+    "ap-free-crop-insurance": {
+      "name": "आंध्र प्रदेश पीक विमा आणि शून्य-व्याज पीक कर्ज",
+      "benefits": "e-Crop शी जोडलेले विमा संरक्षण + ₹1 लाखांपर्यंत वेळेवर कर्जावर 0% व्याज.",
+      "description": "रैथू भरोसा केंद्रां (RBKs) द्वारे आंध्र प्रदेशातील शेतकऱ्यांना e-Crop शी जोडलेले पीक विमा संरक्षण आणि वेळेवर परतफेड केलेल्या ₹1,00,000 पर्यंतच्या पीक कर्जावर शून्य-व्याज परतावा प्रदान केला जातो."
+    },
+    "wb-krishak-bandhu": {
+      "name": "पश्चिम बंगाल कृषक बंधू (नतून) योजना",
+      "benefits": "₹4,000–₹10,000/वर्ष थेट रोख मदत + ₹2,00,000 मुदतीचा जीवन विमा.",
+      "description": "पश्चिम बंगालची प्रमुख योजना जी नोंदणीकृत 18-60 वयोगटातील शेतकऱ्यांना खरीप आणि रब्बी हंगामात दरवर्षी ₹10,000 (>=1 एकरसाठी) किंवा ₹4,00,00 (1 एकरपेक्षा कमीसाठी) आणि मृत्यू झाल्यास ₹2,00,000 चे विमा संरक्षण देते."
+    },
+    "wb-bangla-shasya-bima": {
+      "name": "पश्चिम बंगाल बांग्ला सस्य विमा (BSB) मोफत पीक विमा",
+      "benefits": "शेतकऱ्यांसाठी शून्य प्रीमियम — खरीप आणि रब्बी पिकांसाठी 100% राज्य-पेड पीक विमा.",
+      "description": "100% राज्य-अनुदानित पीक विमा योजना जिथे पश्चिम बंगाल सरकार भात, बटाटा, मोहरी आणि डाळींसह अधिसूचित खरीप आणि रब्बी पिकांसाठी शेतकऱ्यांचा संपूर्ण प्रीमियम स्वतः भरते."
+    }
   },
-  "soil-health-card": {
-    "name": "સોઇલ હેલ્થ કાર્ડ યોજના",
-    "benefits": "મફત જમીન પરીક્ષણ અને હેલ્થ કાર્ડ. પાક મુજબ ખાતરની ભલામણ.",
-    "description": "દરેક ખેડૂતને મફત માટી પરીક્ષણ અને પોષક તત્વોની ભલામણ સાથે સોઇલ હેલ્થ કાર્ડ આપે છે."
+  "kn": {
+    "pm-kisan": {
+      "name": "PM-KISAN ಸಮ್ಮಾನ್ ನಿಧಿ",
+      "benefits": "ವರ್ಷಕ್ಕೆ ₹ 6,000 (₹ 2,000 ರ 3 ಕಂತುಗಳಲ್ಲಿ) ನೇರವಾಗಿ ಬ್ಯಾಂಕ್ ಖಾತೆಗೆ ಜಮಾ",
+      "description": "ಈ ಯೋಜನೆಯಡಿ, ಅರ್ಹ ರೈತ ಕುಟುಂಬಗಳು ವರ್ಷಕ್ಕೆ ₹ 6,000 ವನ್ನು ತಲಾ ₹ 2,000 ರ ಮೂರು ಸಮಾನ ಕಂತುಗಳಲ್ಲಿ ನೇರವಾಗಿ ತಮ್ಮ ಬ್ಯಾಂಕ್ ಖಾತೆಗಳಿಗೆ ಪಡೆಯುತ್ತಾರೆ. ಎಲ್ಲಾ ಜಮೀನು ಹೊಂದಿರುವ ರೈತ ಕುಟುಂಬಗಳು ಇದಕ್ಕೆ ಅರ್ಹರಾಗಿರುತ್ತಾರೆ."
+    },
+    "pm-fasal-bima": {
+      "name": "PM ಫಸಲ್ ಬಿಮಾ ಯೋಜನೆ",
+      "benefits": "ಕಡಿಮೆ ಕಂತಿನಲ್ಲಿ ಬೆಳೆ ವಿಮೆ (ಖರೀಫ್‌ಗೆ 2%, ರಬಿಗೆ 1.5%). ಬೆಳೆ ನಷ್ಟಕ್ಕೆ ಪೂರ್ಣ ಪರಿಹಾರ.",
+      "description": "ನೈಸರ್ಗಿಕ ವಿಕೋಪಗಳು, ಕೀಟಗಳು ಮತ್ತು ರೋಗಗಳಿಂದ ಉಂಟಾಗುವ ಬೆಳೆ ನಷ್ಟದ ವಿರುದ್ಧ ರಕ್ಷಣೆ ನೀಡುವ ಸಮಗ್ರ ಬೆಳೆ ವಿಮೆ ಯೋಜನೆ. ರೈತರು ನಾಮಮಾತ್ರದ ಕಂತನ್ನು ಪಾವತಿಸುತ್ತಾರೆ — ಖಾರಿಫ್ ಬೆಳೆಗಳಿಗೆ 2% ಮತ್ತು ರಬಿ ಬೆಳೆಗಳಿಗೆ 1.5%."
+    },
+    "kisan-credit-card": {
+      "name": "ಕಿಸಾನ್ ಕ್ರೆಡಿಟ್ ಕಾರ್ಡ್ (KCC)",
+      "benefits": "4% ಬಡ್ಡಿದರದಲ್ಲಿ ₹ 3 ಲಕ್ಷದವರೆಗೆ ಸಾಲ. ₹ 1.6 ಲಕ್ಷದವರೆಗೆ ಯಾವುದೇ ಭದ್ರತೆ (ಕೊಲ್ಯಾಟರಲ್) ಇಲ್ಲ.",
+      "description": "ರೈತರಿಗೆ ರಿಯಾಯಿತಿ ಬಡ್ಡಿದರದಲ್ಲಿ (ಸಮಯಕ್ಕೆ ಸರಿಯಾಗಿ ಮರುಪಾವತಿಸಿದರೆ ವರ್ಷಕ್ಕೆ 4%) ಅಲ್ಪಾವಧಿ ಸಾಲವನ್ನು ಒದಗಿಸುತ್ತದೆ. ಬೆಳೆ ಉತ್ಪಾದನೆ, ಕೊಯ್ಲೋತ್ತರ ವೆಚ್ಚಗಳು ಮತ್ತು ಕೃಷಿ ನಿರ್ವಹಣೆಗಾಗಿ ₹ 3 ಲಕ್ಷದವರೆಗೆ ಸಾಲದ ಮಿತಿ ಇರುತ್ತದೆ."
+    },
+    "pm-krishi-sinchai": {
+      "name": "PM ಕೃಷಿ ಸಿಂಚಾಯಿ ಯೋಜನೆ",
+      "benefits": "ಸೂಕ್ಷ್ಮ ನೀರಾವರಿಗಾಗಿ ಸಣ್ಣ/ಅಂಚಿನ ರೈತರಿಗೆ 55% ಮತ್ತು ಇತರರಿಗೆ 45% ಸಬ್ಸಿಡಿ.",
+      "description": "ಹನಿ ಮತ್ತು ಸಿಂಪಡಣೆ (ಸ್ಪ್ರಿಂಕ್ಲರ್) ನೀರಾವರಿ ಸೇರಿದಂತೆ ಸೂಕ್ಷ್ಮ ನೀರಾವರಿ ವ್ಯವಸ್ಥೆಗಳಿಗೆ ಸಬ್ಸಿಡಿ ನೀಡುತ್ತದೆ. \"ಹರ್ ಖೇತ್ ಕೋ ಪಾನಿ\" (ಪ್ರತಿಯೊಂದು ಹೊಲಕ್ಕೂ ನೀರು) ಎಂಬ ಧ್ಯೇಯವಾಕ್ಯದೊಂದಿಗೆ ನೀರಿನ ಬಳಕೆಯ ದಕ್ಷತೆಯನ್ನು ಸುಧಾರಿಸುವ ಗುರಿಯನ್ನು ಹೊಂದಿದೆ."
+    },
+    "soil-health-card": {
+      "name": "ಮಣ್ಣಿನ ಆರೋಗ್ಯ ಕಾರ್ಡ್ (ಸಾಯಿಲ್ ಹೆಲ್ತ್ ಕಾರ್ಡ್) ಯೋಜನೆ",
+      "benefits": "ಉಚಿತ ಮಣ್ಣು ಪರೀಕ್ಷೆ ಮತ್ತು ಆರೋಗ್ಯ ಕಾರ್ಡ್. ಅಗತ್ಯಕ್ಕೆ ತಕ್ಕಂತೆ ಗೊಬ್ಬರ ಬಳಕೆಯ ಶಿಫಾರಸುಗಳು.",
+      "description": "ಪ್ರತಿಯೊಬ್ಬ ರೈತನಿಗೂ ಉಚಿತ ಮಣ್ಣು ಪರೀಕ್ಷೆ ಮತ್ತು ಮಣ್ಣಿನ ಆರೋಗ್ಯ ಕಾರ್ಡ್ ಅನ್ನು ಒದಗಿಸುತ್ತದೆ. ಈ ಕಾರ್ಡ್ ಉತ್ಪಾದಕತೆಯನ್ನು ಹೆಚ್ಚಿಸಲು ಮತ್ತು ವೆಚ್ಚವನ್ನು ಕಡಿಮೆ ಮಾಡಲು ಬೆಳೆವಾರು ಪೋಷಕಾಂಶಗಳು ಮತ್ತು ರಸಗೊಬ್ಬರಗಳ ಶಿಫಾರಸುಗಳನ್ನು ಒಳಗೊಂಡಿರುತ್ತದೆ."
+    },
+    "mukhyamantri-krishak-sathi": {
+      "name": "ಮುಖ್ಯಮಂತ್ರಿ ಕೃಷಕ್ ಸಾಥಿ ಯೋಜನೆ",
+      "benefits": "ಕೃಷಿ ಅಪಘಾತಗಳಿಗೆ ₹ 5,000 ದಿಂದ ₹ 2,00,000 ವರೆಗೆ ಪರಿಹಾರ.",
+      "description": "ಕೃಷಿ ಚಟುವಟಿಕೆಗಳ ಸಮಯದಲ್ಲಿ ಅಪಘಾತ, ಸಾವು ಅಥವಾ ಕಾಯಂ ಅಂಗವಿಕಲತೆ ಸಂಭವಿಸಿದಲ್ಲಿ ರೈತರು ಮತ್ತು ಕೃಷಿ ಕಾರ್ಮಿಕರಿಗೆ ₹ 5,000 ದಿಂದ ₹ 2,00,000 ವರೆಗೆ ಆರ್ಥಿಕ ನೆರವು ನೀಡುವ ರಾಜಸ್ಥಾನ ರಾಜ್ಯದ ಯೋಜನೆ."
+    },
+    "vishwakarma-kamgar-kalyan": {
+      "name": "ವಿಶ್ವಕರ್ಮ ಕಾಮಗಾರ್ ಕಲ್ಯಾಣ ಯೋಜನೆ",
+      "benefits": "ಟೂಲ್‌ಕಿಟ್‌ಗಳಿಗೆ ₹ 5,000 + ಕೌಶಲ್ಯ ತರಬೇತಿಗೆ ₹ 10,000.",
+      "description": "ಸಾಂಪ್ರದಾಯಿಕ ಕಸುಬುಗಳಲ್ಲಿ ತೊಡಗಿಸಿಕೊಂಡಿರುವ ಕುಶಲಕರ್ಮಿಗಳು, ಕಲಾಕಾರರು ಮತ್ತು ಸಣ್ಣ ರೈತರಿಗೆ ಟೂಲ್‌ಕಿಟ್‌ಗಳ ಖರೀದಿಗೆ ₹ 5,000 ಮತ್ತು ಕೌಶಲ್ಯ ತರಬೇತಿಗೆ ₹ 10,000 ವರೆಗೆ ನೀಡುವ ರಾಜಸ್ಥಾನದ ಯೋಜನೆ."
+    },
+    "free-boring-tubewell": {
+      "name": "ಉಚಿತ ಬೋರ್‌ವೆಲ್ / ಟ್ಯೂಬ್‌ವೆಲ್ ಯೋಜನೆ",
+      "benefits": "ಕೊರೆಯುವಿಕೆ, ಕೇಸಿಂಗ್ ಮತ್ತು ಪಂಪ್ ಸೆಟ್ ಸೇರಿದಂತೆ ಉಚಿತ ಟ್ಯೂಬ್‌ವೆಲ್ ಅಳವಡಿಕೆ.",
+      "description": "ರಾಜಸ್ಥಾನ ಸರ್ಕಾರವು SC/ST ಮತ್ತು ಸಣ್ಣ/ಅಂಚಿನ ರೈತರಿಗೆ ಉಚಿತ ಬೋರ್‌ವೆಲ್ ಮತ್ತು ಟ್ಯೂಬ್‌ವೆಲ್ ಅಳವಡಿಕೆಯನ್ನು ಒದಗಿಸುತ್ತದೆ. ನೀರಾವರಿ ಉದ್ದೇಶಗಳಿಗಾಗಿ ಕೊರೆಯುವಿಕೆ, ಕೇಸಿಂಗ್ ಪೈಪ್ ಮತ್ತು ಪಂಪ್ ಸೆಟ್ ವೆಚ್ಚವನ್ನು ಇದು ಭರಿಸುತ್ತದೆ."
+    },
+    "agri-equipment-subsidy": {
+      "name": "ಕೃಷಿ ಉಪಕರಣ ಸಬ್ಸಿಡಿ ಯೋಜನೆ",
+      "benefits": "ಕೃಷಿ ಯಂತ್ರೋಪಕರಣಗಳು ಮತ್ತು ಉಪಕರಣಗಳ ಮೇಲೆ 40-50% ಸಬ್ಸಿಡಿ.",
+      "description": "ರೈತರು ತಮ್ಮ ಕೃಷಿ ಪದ್ಧತಿಯನ್ನು ಆಧುನಿಕಗೊಳಿಸಲು ನೆರವಾಗಲು ಟ್ರ್ಯಾಕ್ಟರ್‌ಗಳು, ಪವರ್ ಟಿಲ್ಲರ್‌ಗಳು, ಹಾರ್ವೆಸ್ಟರ್‌ಗಳು ಮತ್ತು ಇತರ ಕೃಷಿ ಉಪಕರಣಗಳ ಖರೀದಿಗೆ ರಾಜಸ್ಥಾನ ಸರ್ಕಾರವು 40-50% ಸಬ್ಸಿಡಿಯನ್ನು ನೀಡುತ್ತದೆ."
+    },
+    "tanka-nirman-yojana": {
+      "name": "ಟಾಂಕಾ ನಿರ್ಮಾಣ್ ಯೋಜನೆ",
+      "benefits": "ಟಾಂಕಾ ನಿರ್ಮಾಣಕ್ಕಾಗಿ ಪೂರ್ಣ ಆರ್ಥಿಕ ನೆರವು (₹ 1,40,000 ವರೆಗೆ).",
+      "description": "ರಾಜಸ್ಥಾನದ ಮರುಭೂಮಿ ಪ್ರದೇಶಗಳಲ್ಲಿ ಅಂತರ್ಜಲ ಕೊಯ್ಲು ತೊಟ್ಟಿಗಳನ್ನು (ಟಾಂಕಾಗಳನ್ನು) ನಿರ್ಮಿಸಲು ಆರ್ಥಿಕ ನೆರವು ನೀಡುತ್ತದೆ. ಒಣ ಋತುಗಳಲ್ಲಿ ನೀರಾವರಿ ಮತ್ತು ಕುಡಿಯಲು ಮಳೆನೀರು ಸಂಗ್ರಹಿಸಲು ಇದು ರೈತರಿಗೆ ಸಹಾಯ ಮಾಡುತ್ತದೆ."
+    },
+    "kisan-mitra-urja": {
+      "name": "ಕಿಸಾನ್ ಮಿತ್ರ ಉರ್ಜಾ ಯೋಜನೆ",
+      "benefits": "ತಿಂಗಳಿಗೆ ₹ 1,000 ವಿದ್ಯುತ್ ಸಬ್ಸಿಡಿ (ವರ್ಷಕ್ಕೆ ₹ 12,000).",
+      "description": "ಮೀಟರ್ ಹೊಂದಿರುವ ಕೃಷಿ ಗ್ರಾಹಕರಿಗೆ ತಿಂಗಳಿಗೆ ₹ 1,000 ವಿದ್ಯುತ್ ಸಬ್ಸಿಡಿ ನೀಡುವ ರಾಜಸ್ಥಾನದ ಯೋಜನೆ. ನೀರಾವರಿ ಪಂಪ್‌ಗಳಿಗೆ ಬಳಸುವ ವಿದ್ಯುತ್ ವೆಚ್ಚವನ್ನು ಕಡಿಮೆ ಮಾಡಲು ಇದು ರೈತರಿಗೆ ಸಹಾಯ ಮಾಡುತ್ತದೆ."
+    },
+    "enam": {
+      "name": "ರಾಷ್ಟ್ರೀಯ ಕೃಷಿ ಮಾರುಕಟ್ಟೆ (eNAM)",
+      "benefits": "ಆನ್‌ಲೈನ್ ವ್ಯಾಪಾರ ವೇದಿಕೆ. ಉತ್ತಮ ಬೆಲೆಗಳು. ಪಾರದರ್ಶಕ ಹರಾಜು. ನೇರ ಪಾವತಿ.",
+      "description": "ವಿವಿಧ ರಾಜ್ಯಗಳ APMC ಗಳನ್ನು ಸಂಪರ್ಕಿಸುವ ಅಖಿಲ ಭಾರತ ಎಲೆಕ್ಟ್ರಾನಿಕ್ ವ್ಯಾಪಾರ ಪೋರ್ಟಲ್. ರೈತರು ತಮ್ಮ ಉತ್ಪನ್ನಗಳನ್ನು ದೇಶದಾದ್ಯಂತ ಖರೀದಿದಾರರಿಗೆ ಆನ್‌ಲೈನ್‌ನಲ್ಲಿ ಮಾರಾಟ ಮಾಡಲು ಅನುಮತಿಸುತ್ತದೆ, ಉತ್ತಮ ಬೆಲೆ ಶೋಧನೆ ಮತ್ತು ಪಾರದರ್ಶಕ ವಹಿವಾಟುಗಳನ್ನು ಖಾತ್ರಿಪಡಿಸುತ್ತದೆ."
+    },
+    "pm-kusum-solar": {
+      "name": "PM-KUSUM ಸೋಲಾರ್ ಪಂಪ್ ಯೋಜನೆ",
+      "benefits": "ಸೌರ ನೀರಾವರಿ ಪಂಪ್‌ಗಳ ಮೇಲೆ 60% ಸಬ್ಸಿಡಿ + ರೈತರ ಆರಂಭಿಕ ವಂತಿಗೆ ಕೇವಲ 10%.",
+      "description": "ಸ್ವತಂತ್ರ ಸೌರ ಕೃಷಿ ಪಂಪ್‌ಗಳನ್ನು (3 HP ಯಿಂದ 7.5 HP) ಅಳವಡಿಸಲು ಅಥವಾ ಬಂಜರು ಕೃಷಿ ಭೂಮಿಯಲ್ಲಿ ಸೌರ ಸ್ಥಾವರಗಳನ್ನು ಸ್ಥಾಪಿಸಲು 60% ವರೆಗೆ ಸರ್ಕಾರಿ ಸಬ್ಸಿಡಿ (30% ಕೇಂದ್ರ + 30% ರಾಜಸ್ಥಾನ ರಾಜ್ಯ) ಮತ್ತು 30% ಬ್ಯಾಂಕ್ ಸಾಲವನ್ನು ಒದಗಿಸುತ್ತದೆ."
+    },
+    "chiranjeevi-swasthya": {
+      "name": "ಮುಖ್ಯಮಂತ್ರಿ ಆಯುಷ್ಮಾನ್ ಆರೋಗ್ಯ (ಚಿರಂಜೀವಿ) ಯೋಜನೆ",
+      "benefits": "ವರ್ಷಕ್ಕೆ ₹ 25 ಲಕ್ಷದವರೆಗೆ ನಗದು ರಹಿತ ಚಿಕಿತ್ಸೆ + ₹ 10 ಲಕ್ಷ ಅಪಘಾತ ವಿಮೆ.",
+      "description": "ನೋಂದಾಯಿತ ಸರ್ಕಾರಿ ಮತ್ತು ಖಾಸಗಿ ಆಸ್ಪತ್ರೆಗಳಲ್ಲಿ ಪ್ರತಿ ಕುಟುಂಬಕ್ಕೆ ವರ್ಷಕ್ಕೆ ₹ 25 ಲಕ್ಷದವರೆಗೆ ನಗದು ರಹಿತ ವೈದ್ಯಕೀಯ ಚಿಕಿತ್ಸೆ ಮತ್ತು ₹ 10 ಲಕ್ಷ ಅಪಘಾತ ವಿಮಾ ರಕ್ಷಣೆಯನ್ನು ಒದಗಿಸುವ ರಾಜಸ್ಥಾನದ ಪ್ರಮುಖ ಆರೋಗ್ಯ ವಿಮಾ ಯೋಜನೆ."
+    },
+    "pmay-gramin": {
+      "name": "PM ಆವಾಸ್ ಯೋಜನೆ - ಗ್ರಾಮೀಣ (PMAY-G)",
+      "benefits": "₹ 1,20,000 ಗೃಹ ನಿರ್ಮಾಣ ಅನುದಾನ + ₹ 12,000 ಶೌಚಾಲಯ ನೆರವು + MGNREGA ಕೂಲಿ.",
+      "description": "ಗ್ರಾಮೀಣ ವಸತಿ ರಹಿತ ಕುಟುಂಬಗಳಿಗೆ ಮತ್ತು ಕಚ್ಚಾ/ಶಿಥಿಲಗೊಂಡ ಮನೆಗಳಲ್ಲಿ ವಾಸಿಸುವವರಿಗೆ ಪಕ್ಕಾ ಮನೆ ನಿರ್ಮಿಸಲು ₹ 1,20,000 (ಮೈದಾನ ಪ್ರದೇಶಗಳು) ದಿಂದ ₹ 1,30,000 (ಪಹಾಡಿ/ಕಠಿಣ ಪ್ರದೇಶಗಳು) ಆರ್ಥಿಕ ನೆರವು, ಜೊತೆಗೆ 90 ದಿನಗಳ MGNREGA ಶ್ರಮದ ಕೂಲಿ ಮತ್ತು ಶೌಚಾಲಯ ನಿರ್ಮಾಣಕ್ಕಾಗಿ ₹ 12,000 ಒದಗಿಸುತ್ತದೆ."
+    },
+    "rajasthan-pension": {
+      "name": "ರಾಜಸ್ಥಾನ ಸಾಮಾಜಿಕ ಭದ್ರತಾ ಪಿಂಚಣಿ ಯೋಜನೆ",
+      "benefits": "ತಿಂಗಳಿಗೆ ₹ 1,150 ರಿಂದ ₹ 1,500 ಮಾಸಿಕ ಪಿಂಚಣಿ ನೇರವಾಗಿ ಬ್ಯಾಂಕ್ ಖಾತೆಗೆ.",
+      "description": "ರಾಜಸ್ಥಾನದ ಹಿರಿಯ ನಾಗರಿಕರಿಗೆ (55+ ಮಹಿಳೆಯರು, 58+ ಪುರುಷರು), ವಿಧವೆಯರು/ಒಂಟಿ ಮಹಿಳೆಯರು, ವಿಕಲಚೇತನರು ಮತ್ತು ಸಣ್ಣ/ಅಂಚಿನ ಹಿರಿಯ ರೈತರಿಗೆ ತಿಂಗಳಿಗೆ ₹ 1,150 ರಿಂದ ₹ 1,500 ಮಾಸಿಕ ನೇರ ಲಭ್ಯತೆಯ ಪಿಂಚಣಿ."
+    },
+    "lado-protsahan": {
+      "name": "ರಾಜಸ್ಥಾನ ಲಾಡೋ ಪ್ರೋತ್ಸಾಹನ್ ಯೋಜನೆ",
+      "benefits": "ಹೆಣ್ಣು ಮಗುವಿನ 7 ಶಿಕ್ಷಣ ಮತ್ತು ಜೀವನದ ಮೈಲಿಗಲ್ಲುಗಳಲ್ಲಿ ₹ 1,00,00,000 ಆರ್ಥಿಕ ಬಾಂಡ್.",
+      "description": "ರಾಜಸ್ಥಾನದ ಬಡ/ಅರ್ಹ ಕುಟುಂಬದಲ್ಲಿ ಜನಿಸಿದ ಪ್ರತಿಯೊಂದು ಹೆಣ್ಣು ಮಗುವಿಗೆ ₹ 1,00,00,000 ಉಳಿತಾಯ ಬಾಂಡ್ ಒದಗಿಸುತ್ತದೆ, ಇದನ್ನು ಜನನದಿಂದ 6, 9, 10, 12 ನೇ ತರಗತಿ, ಪದವಿ ಮತ್ತು 21 ನೇ ವಯಸ್ಸಿನವರೆಗೆ 7 ಮೈಲಿಗಲ್ಲುಗಳಲ್ಲಿ ನೀಡಲಾಗುತ್ತದೆ."
+    },
+    "jan-aadhaar-card": {
+      "name": "ರಾಜಸ್ಥಾನ ಜನ ಆಧಾರ ಯೋಜನೆ",
+      "benefits": "ಎಲ್ಲಾ ರಾಜಸ್ಥಾನ ರಾಜ್ಯದ DBT, ಸಬ್ಸಿಡಿಗಳು ಮತ್ತು ಇ-ಮಿತ್ರ ಸೇವೆಗಳನ್ನು ಪಡೆಯಲು ಏಕೈಕ ಕುಟುಂಬ ಕಾರ್ಡ್.",
+      "description": "ರಾಜಸ್ಥಾನ ನಿವಾಸಿಗಳಿಗೆ ಕಡ್ಡಾಯ ಕುಟುಂಬ ಗುರುತಿನ ಚೀಟಿ (\"ಒಂದು ಸಂಖ್ಯೆ, ಒಂದು ಕಾರ್ಡ್, ಒಂದು ಗುರುತು\") ಇದು ಇ-ಮಿತ್ರ ಮೂಲಕ ನೇರ ನಗದು ವರ್ಗಾವಣೆ (DBT), ಆರೋಗ್ಯ ವಿಮೆ, ಪಿಂಚಣಿ, ಪಡಿತರ ಮತ್ತು ಕೃಷಿ ಸಬ್ಸಿಡಿಗಳನ್ನು ಸರಳಗೊಳಿಸುತ್ತದೆ."
+    },
+    "gujarat-ikhedut-subsidy": {
+      "name": "ಗುಜರಾತ್ iKhedut ಕೃಷಿ ಯಂತ್ರೋಪಕರಣ ಮತ್ತು ನೀರಾವರಿ ಸಬ್ಸಿಡಿ",
+      "benefits": "iKhedut ಮೂಲಕ ಟ್ರ್ಯಾಕ್ಟರ್‌ಗಳು, ಯಂತ್ರೋಪಕರಣಗಳು ಮತ್ತು ಸೂಕ್ಷ್ಮ ನೀರಾವರಿ ಮೇಲೆ 40-50% ಸಬ್ಸಿಡಿ.",
+      "description": "ನೋಂದಾಯಿತ ಗುಜರಾತ್ ರೈತರಿಗೆ ಟ್ರ್ಯಾಕ್ಟರ್‌ಗಳು, ಪವರ್ ಟಿಲ್ಲರ್‌ಗಳು, ರೋಟವೇಟರ್‌ಗಳು, ಹನಿ/ಸಿಂಪಡಣೆ ನೀರಾವರಿ, ಹಸಿರುಮನೆಗಳು ಮತ್ತು ಸಂಗ್ರಹಣಾ ರಚನೆಗಳ ಮೇಲೆ 40-50% ಆರ್ಥಿಕ ಸಬ್ಸಿಡಿಯನ್ನು ಒದಗಿಸುವ ಗುಜರಾತ್‌ನ ಪ್ರಮುಖ ರೈತ ಪೋರ್ಟಲ್ ಯೋಜನೆ."
+    },
+    "gujarat-mukhyamantri-kisan-sahay": {
+      "name": "ಗುಜರಾತ್ ಮುಖ್ಯಮಂತ್ರಿ ಕಿಸಾನ್ સહાય ಯೋಜನೆ",
+      "benefits": "ಹೆಕ್ಟೇರ್‌ಗೆ ₹ 25,000 ವರೆಗೆ ಶೂನ್ಯ ಪ್ರೀಮಿಯಂ ಬೆಳೆ ಪರಿಹಾರ (4 ಹೆಕ್ಟೇರ್‌ಗೆ ಗರಿಷ್ಠ ₹ 1,00,000).",
+      "description": "ಬರ, ಅತಿಯಾದ ಮಳೆ ಅಥವಾ ಅಕಾಲಿಕ ಮಳೆಯನ್ನು ಎದುರಿಸುತ್ತಿರುವ ಗುಜರಾತ್ ಖಾರಿಫ್ ರೈತರಿಗಾಗಿ ಶೂನ್ಯ-ಪ್ರೀಮಿಯಂ ರಾಜ್ಯ ಬೆಳೆ ನಷ್ಟ ಪರಿಹಾರ ಯೋಜನೆ. 33-60% ನಷ್ಟಕ್ಕೆ ₹ 20,000/ಹೆಕ್ಟೇರ್ ಮತ್ತು >60% ಬೆಳೆ ನಷ್ಟಕ್ಕೆ ₹ 25,000/ಹೆಕ್ಟೇರ್ ನೀಡುತ್ತದೆ (4 ಹೆಕ್ಟೇರ್‌ವರೆಗೆ)."
+    },
+    "maharashtra-namo-shetkari": {
+      "name": "ಮಹಾರಾಷ್ಟ್ರ ನಮೋ ಶೇತ್ಕರಿ ಮಹಾಸಮ್ಮಾನ್ ನಿಧಿ ಯೋಜನೆ",
+      "benefits": "ಹೆಚ್ಚುವರಿ ₹ 6,000/ವರ್ಷ ರಾಜ್ಯ DBT ಟಾಪ್-ಅಪ್ (PM-KISAN ನೊಂದಿಗೆ ಒಟ್ಟು ₹ 12,000/ವರ್ಷ).",
+      "description": "ಮಹಾರಾಷ್ಟ್ರ ಸರ್ಕಾರದಿಂದ PM-KISAN ಅರ್ಹ ರೈತರಿಗೆ ನೇರವಾಗಿ ವರ್ಷಕ್ಕೆ ಹೆಚ್ಚುವರಿಯಾಗಿ ₹ 6,000 (₹ 2,000 ರ 3 ಸಮಾನ ಕಂತುಗಳಲ್ಲಿ) ಒದಗಿಸುತ್ತದೆ, ಇದು ಒಟ್ಟು ವಾರ್ಷಿಕ ನೇರ ಆದಾಯದ ನೆರವನ್ನು ₹ 12,000/ವರ್ಷಕ್ಕೆ ಕೊಂಡೊಯ್ಯುತ್ತದೆ."
+    },
+    "maharashtra-mahadbt-krishi": {
+      "name": "ಮಹಾರಾಷ್ಟ್ರ MahaDBT ಕೃಷಿ ಮತ್ತು ಕೃಷಿ ಹೊಂಡ ಸಬ್ಸಿಡಿ",
+      "benefits": "ಸೂಕ್ಷ್ಮ ನೀರಾವರಿ, ಕೃಷಿ ಹೊಂಡಗಳು ಮತ್ತು ಯಂತ್ರೋಪಕರಣಗಳ ಮೇಲೆ 50-80% DBT ಸಬ್ಸಿಡಿ.",
+      "description": "ಹನಿ/ಸಿಂಪಡಣೆ ನೀರಾವರಿ, ಕೃಷಿ ಹೊಂಡಗಳು (ಶೇತ್ ತಳೆ), ಪಾಲಿಹೌಸ್‌ಗಳು, ಕೃಷಿ ಯಂತ್ರೋಪಕರಣಗಳು ಮತ್ತು ಸೌರ ಪಂಪ್‌ಗಳ ಮೇಲೆ 50-80% ಸಬ್ಸಿಡಿಯನ್ನು ಒದಗಿಸುವ ಏಕ-ಗವಾಕ್ಷಿ ಮಹಾರಾಷ್ಟ್ರ ಕೃಷಿ DBT ಪೋರ್ಟಲ್."
+    },
+    "karnataka-raitha-shakti": {
+      "name": "ಕರ್ನಾಟಕ ಕೃಷಿ ಭಾಗ್ಯ ಮತ್ತು ರೈತ ಶಕ್ತಿ ಯೋಜನೆ",
+      "benefits": "ಕೃಷಿ ಹೊಂಡ, ಪಾಲಿಥಿನ್ ಹೊದಿಕೆ, ಪಂಪ್ ಸೆಟ್ ಮತ್ತು ಸೂಕ್ಷ್ಮ ನೀರಾವರಿಗೆ 80-90% ಸಬ್ಸಿಡಿ.",
+      "description": "ಮಳೆ ಆಶ್ರಿತ ಕೃಷಿ ಹೊಂಡಗಳು (ಕೃಷಿ ಹೊಂಡ), ಡೀಸಲ್ ಪಂಪ್ ಸೆಟ್‌ಗಳು ಮತ್ತು ಸೂಕ್ಷ್ಮ ನೀರಾವರಿಗೆ 80-90% ಸಬ್ಸಿಡಿ ನೀಡುವ ಕರ್ನಾಟಕ ಒಣಭೂಮಿ ರೈತರ ಬೆಂಬಲ ಯೋಜನೆ, ಜೊತೆಗೆ FRUITS ರೈತ ಪೋರ್ಟಲ್ ಮೂಲಕ ನೋಂದಾಯಿಸಿಕೊಂಡವರಿಗೆ ಇಂಧನ/ಯಾಂತ್ರೀಕರಣ ನೆರವು ನೀಡಲಾಗುತ್ತದೆ."
+    },
+    "karnataka-yashasvini-health": {
+      "name": "ಕರ್ನಾಟಕ ಯಶಸ್ವಿನಿ ಸಹಕಾರಿ ರೈತ ಆರೋಗ್ಯ ಯೋಜನೆ",
+      "benefits": "ಪ್ರತಿ ರೈತ ಕುಟುಂಬಕ್ಕೆ ವರ್ಷಕ್ಕೆ ₹ 5,00,000 ವರೆಗೆ ನಗದು ರಹಿತ ವೈದ್ಯಕೀಯ ಮತ್ತು ಶಸ್ತ್ರಚಿಕಿತ್ಸಾ ರಕ್ಷಣೆ.",
+      "description": "ಕರ್ನಾಟಕದ ಗ್ರಾಮೀಣ ಸಹಕಾರ ಸಂಘದ ರೈತ ಸದಸ್ಯರಿಗೆ ನೆಟ್‌ವರ್ಕ್ ಆಸ್ಪತ್ರೆಗಳಲ್ಲಿ ಪ್ರತಿ ಕುಟುಂಬಕ್ಕೆ ವರ್ಷಕ್ಕೆ ₹ 5,00,000 ವರೆಗೆ ನಗದು ರಹಿತ ಆರೋಗ್ಯ ಮತ್ತು ಶಸ್ತ್ರಚಿಕಿತ್ಸಾ ವಿಮಾ ರಕ್ಷಣೆ."
+    },
+    "mp-mukhyamantri-kisan-kalyan": {
+      "name": "MP ಮುಖ್ಯಮಂತ್ರಿ ಕಿಸಾನ್ ಕಲ್ಯಾಣ ಯೋಜನೆ",
+      "benefits": "ಹೆಚ್ಚುವರಿ ₹ 6,000/ವರ್ಷ ರಾಜ್ಯ DBT (PM-KISAN ನೊಂದಿಗೆ ಒಟ್ಟು ₹ 12,000/ವರ್ಷ).",
+      "description": "ಮಧ್ಯಪ್ರದೇಶದ PM-KISAN ಫಲಾನುಭವಿಗಳಿಗೆ ಮಧ್ಯಪ್ರದೇಶ ಸರ್ಕಾರದಿಂದ ನೇರವಾಗಿ ₹ 2,000 ರ ಮೂರು ಕಂತುಗಳಲ್ಲಿ ವರ್ಷಕ್ಕೆ ₹ 6,000 ನೀಡುತ್ತದೆ, ಇದರಿಂದ ರೈತರಿಗೆ ಒಟ್ಟು ₹ 12,000/ವರ್ಷ ಆದಾಯ ಬೆಂಬಲ ಸಿಗುತ್ತದೆ."
+    },
+    "mp-krishi-yantra-anudan": {
+      "name": "MP ಇ-ಕೃಷಿ ಯಂತ್ರ ಅನುದಾನ ಯೋಜನೆ",
+      "benefits": "ಕೃಷಿ ಯಂತ್ರೋಪಕರಣಗಳು ಮತ್ತು ನೀರಾವರಿ ಉಪಕರಣಗಳ ಮೇಲೆ 40-50% ಸಬ್ಸಿಡಿ.",
+      "description": "ಆನ್‌ಲೈನ್ ಲಾಟರಿ ಮೂಲಕ ಬೀಜ ಬಿತ್ತನೆ ಯಂತ್ರಗಳು (ಸೀಡ್ ಡ್ರಿಲ್), ರೋಟವೇಟರ್‌ಗಳು, ಥ್ರೆಷರ್‌ಗಳು, ಪವರ್ ವೀಡರ್‌ಗಳು, ಸ್ಪ್ರಿಂಕ್ಲರ್‌ಗಳು ಮತ್ತು ನೀರಾವರಿ ಪೈಪ್‌ಲೈನ್‌ಗಳ ಮೇಲೆ 40-50% ಆರ್ಥಿಕ ಅನುದಾನವನ್ನು ಒದಗಿಸುವ ಮಧ್ಯಪ್ರದೇಶದ ಕೃಷಿ ಯಾಂತ್ರೀಕರಣ ಸಬ್ಸಿಡಿ ಯೋಜನೆ."
+    },
+    "up-krishi-yantra-solar": {
+      "name": "UP ಕೃಷಿ ಯಂತ್ರ ಮತ್ತು ಸೋಲಾರ್ ಪಂಪ್ ಸಬ್ಸಿಡಿ (UP Agriculture)",
+      "benefits": "ಕೃಷಿ ಯಂತ್ರೋಪಕರಣಗಳ ಮೇಲೆ 40-50% ಸಬ್ಸಿಡಿ + ಸೋಲಾರ್ ಪಂಪ್‌ಗಳ ಮೇಲೆ 60% ಸಬ್ಸಿಡಿ.",
+      "description": "ವೈಯಕ್ತಿಕ ಕೃಷಿ ಯಂತ್ರೋಪಕರಣಗಳ ಮೇಲೆ 40-50% ಸಬ್ಸಿಡಿ, ಕೃಷಿ ಯಂತ್ರೋಪಕರಣ ಬ್ಯಾಂಕ್‌ಗಳು/FPO ಗಳಿಗೆ 80% ವರೆಗೆ ಸಬ್ಸಿಡಿ ಮತ್ತು ಸೌರ ನೀರಾವರಿ ಪಂಪ್‌ಗಳ ಮೇಲೆ 60% ಸಬ್ಸಿಡಿಯನ್ನು ಒದಗಿಸುವ ಉತ್ತರ ಪ್ರದೇಶ DBT ಕೃಷಿ ಪೋರ್ಟಲ್."
+    },
+    "up-krishak-durghatna-kalyan": {
+      "name": "UP ಮುಖ್ಯಮಂತ್ರಿ ಕೃಷಕ್ ದುರ್ಘಟನಾ ಕಲ್ಯಾಣ ಯೋಜನೆ",
+      "benefits": "ರೈತರು, ಪಾಲುದಾರರು (ಬಟಾಯಿದಾರರು) ಮತ್ತು ಕಾರ್ಮಿಕರಿಗೆ ₹ 5,00,000 ವರೆಗೆ ಅಪಘಾತ ಪರಿಹಾರ.",
+      "description": "ಆಕಸ್ಮಿಕ ಸಾವು ಅಥವಾ ಕಾಯಂ ಅಂಗವಿಕಲತೆಯ ಸಂದರ್ಭದಲ್ಲಿ 18-70 ವರ್ಷ ವಯಸ್ಸಿನ ಉತ್ತರ ಪ್ರದೇಶದ ರೈತರು, ಪಾಲುದಾರರು (ಬಟಾಯಿದಾರರು) ಮತ್ತು ಕೃಷಿ ಕಾರ್ಮಿಕರ ಕುಟುಂಬಗಳಿಗೆ ₹ 5,00,000 ವರೆಗೆ ಆರ್ಥಿಕ ಪರಿಹಾರವನ್ನು ಒದಗಿಸುವ ಸಾಮಾಜಿಕ ಭದ್ರತಾ ಅಪಘಾತ ರಕ್ಷಣೆ."
+    },
+    "punjab-crm-machinery": {
+      "name": "ಪಂಜಾಬ್ ಬೆಳೆ ತ್ಯಾಜ್ಯ ನಿರ್ವಹಣೆ (CRM) ಯಂತ್ರೋಪಕರಣ ಸಬ್ಸಿಡಿ",
+      "benefits": "ಹುಲ್ಲು ನಿರ್ವಹಣೆ ಯಂತ್ರೋಪಕರಣಗಳ ಮೇಲೆ 50% ವೈಯಕ್ತಿಕ / 80% ಸಹಕಾರಿ ಸಬ್ಸಿಡಿ.",
+      "description": "ಭತ್ತದ ಹುಲ್ಲನ್ನು ಸುಡದೆ ನಿರ್ವಹಿಸಲು ಹ್ಯಾಪಿ ಸೀಡರ್, ಸೂಪರ್ SMS, ಸ್ಮಾರ್ಟ್ ಸೀಡರ್, ಮಲ್ಚರ್ ಮತ್ತು ಬೇಲರ್‌ಗಳನ್ನು ಖರೀದಿಸಲು ಪಂಜಾಬ್‌ನ ವೈಯಕ್ತಿಕ ರೈತರಿಗೆ 50% ಸಬ್ಸಿಡಿ ಮತ್ತು ಸಹಕಾರ ಸಂಘಗಳು/FPO ಗಳು/ಪಂಚಾಯತ್‌ಗಳಿಗೆ 80% ಸಬ್ಸಿಡಿಯನ್ನು ಒದಗಿಸುತ್ತದೆ."
+    },
+    "punjab-free-power-tubewell": {
+      "name": "ಪಂಜಾಬ್ ಉಚಿತ ಕೃಷಿ ಟ್ಯೂಬ್‌ವೆಲ್ ವಿದ್ಯುತ್ ಮತ್ತು ಸೂಕ್ಷ್ಮ ನೀರಾವರಿ",
+      "benefits": "ಉಚಿತ ಕೃಷಿ ಟ್ಯೂಬ್‌ವೆಲ್ ವಿದ್ಯುತ್ + 80% ವರೆಗೆ ಸೂಕ್ಷ್ಮ ನೀರಾವರಿ ಸಬ್ಸಿಡಿ.",
+      "description": "ಪಂಜಾಬ್‌ನಲ್ಲಿ ಕೃಷಿ ನೀರಾವರಿ ಟ್ಯೂಬ್‌ವೆಲ್ ಸಂಪರ್ಕಗಳಿಗೆ 100% ರಾಜ್ಯ ಸಬ್ಸಿಡಿಯುಕ್ತ ವಿದ್ಯುತ್ ಜೊತೆಗೆ ಹನಿ/ಸಿಂಪಡಣೆ ನೀರು ಉಳಿತಾಯ ವ್ಯವಸ್ಥೆಗಳ ಮೇಲೆ 80% ವರೆಗೆ ಸಬ್ಸಿಡಿಯನ್ನು ಒದಗಿಸುತ್ತದೆ."
+    },
+    "tn-uzhavar-free-power": {
+      "name": "ತಮಿಳುನಾಡು ಉಚಿತ ಕೃಷಿ ವಿದ್ಯುತ್ ಮತ್ತು 100% ಸೂಕ್ಷ್ಮ ನೀರಾವರಿ ಸಬ್ಸಿಡಿ",
+      "benefits": "ಉಚಿತ ಕೃಷಿ ವಿದ್ಯುತ್ + ಸಣ್ಣ/ಅಂಚಿನ ರೈತರಿಗೆ 100% ಹನಿ/ಸಿಂಪಡಣೆ ಸಬ್ಸಿಡಿ.",
+      "description": "ತಮಿಳುನಾಡು ಸರ್ಕಾರವು ಉಳವನ್ / TNAgrisnet ಪೋರ್ಟಲ್ ಮೂಲಕ ಸಣ್ಣ ಮತ್ತು ಅಂಚಿನ ರೈತರಿಗೆ ಉಚಿತ ಕೃಷಿ ವಿದ್ಯುತ್ ಸಂಪರ್ಕಗಳನ್ನು (TANGEDCO) ಮತ್ತು ಹನಿ/ಸಿಂಪಡಣೆ ಸೂಕ್ಷ್ಮ ನೀರಾವರಿ ಮೇಲೆ 100% ಸಬ್ಸಿಡಿಯನ್ನು (ಇತರ ರೈತರಿಗೆ 75%) ಒದಗಿಸುತ್ತದೆ."
+    },
+    "tn-kalaignar-agri-dev": {
+      "name": "ತಮಿಳುನಾಡು ಪವಿತ್ರ ಕಲೈಂಜರ್ ಎಲ್ಲಾ ಗ್ರಾಮ ಸಮಗ್ರ ಕೃಷಿ ಅಭಿವೃದ್ಧಿ (KAVIADP)",
+      "benefits": "ಭೂಮಿ ಪುನರುಜ್ಜೀವನ, ತೋಟಗಾರಿಕೆ ಕಿಟ್‌ಗಳು, ಕೃಷಿ ಹೊಂಡಗಳು ಮತ್ತು ಸಬ್ಸಿಡಿಯುಕ್ತ ಕೃಷಿ ಉಪಕರಣಗಳು.",
+      "description": "ಬಂಜರು ಭೂಮಿ ಸುಧಾರಣೆ, ಉಚಿತ ತೆಂಗಿನಕಾಯಿ ಮತ್ತು ತೋಟಗಾರಿಕೆ ಸಸಿಗಳು, ಕೃಷಿ ಹೊಂಡಗಳು, ಸೌರ ಪಂಪ್‌ಗಳು ಮತ್ತು ಸಬ್ಸಿಡಿಯುಕ್ತ ಪವರ್ ಟಿಲ್ಲರ್‌ಗಳನ್ನು ಒದಗಿಸುವ ತಮಿಳುನಾಡಿನ ಸಮಗ್ರ ಗ್ರಾಮೀಣ ಕೃಷಿ ಬೆಂಬಲ ಯೋಜನೆ."
+    },
+    "ap-annadata-sukhibhava": {
+      "name": "ಆಂಧ್ರಪ್ರದೇಶ ಅನ್ನದಾತ ಸುಖೀಭವ (ರೈತ ಹೂಡಿಕೆ ಬೆಂಬಲ)",
+      "benefits": "DBT ಮೂಲಕ ಒಟ್ಟು ₹ 20,000/ವರ್ಷದವರೆಗೆ ಹೂಡಿಕೆ ಬೆಂಬಲ (ರಾಜ್ಯ + PM-KISAN).",
+      "description": "ಆಂಧ್ರಪ್ರದೇಶದ ಅರ್ಹ ಭೂಮಾಲೀಕ ಮತ್ತು ಗುತ್ತಿಗೆ ರೈತ ಕುಟುಂಬಗಳಿಗೆ ಬೀಜಗಳು, ರಸಗೊಬ್ಬರಗಳು ಮತ್ತು ಬೆಳೆ ಹೂಡಿಕೆ ವೆಚ್ಚಗಳಿಗಾಗಿ ವರ್ಷಕ್ಕೆ ₹ 20,000 ವರೆಗೆ (PM-KISAN ಪಾಲು ಸೇರಿದಂತೆ) ನೇರ ವಾರ್ಷಿಕ ಆರ್ಥಿಕ ಹೂಡಿಕೆ ಬೆಂಬಲವನ್ನು ಒದಗಿಸುತ್ತದೆ."
+    },
+    "ap-free-crop-insurance": {
+      "name": "ಆಂಧ್ರಪ್ರದೇಶ ಉಚಿತ ಬೆಳೆ ವಿಮೆ ಮತ್ತು ಶೂನ್ಯ-ಬಡ್ಡಿ ಬೆಳೆ ಸಾಲ",
+      "benefits": "e-Crop ಲಿಂಕ್ ಮಾಡಲಾದ ವಿಮಾ ರಕ್ಷಣೆ + ಸಮಯಕ್ಕೆ ಮರುಪಾವತಿಸಿದ ₹ 1 ಲಕ್ಷದವರೆಗಿನ ಸಾಲದ ಮೇಲೆ 0% ಬಡ್ಡಿ.",
+      "description": "ಆಂಧ್ರಪ್ರದೇಶದ ರೈತರಿಗೆ ರೈತು ಭರವಸಾ ಕೇಂದ್ರಗಳ (RBK) ಮೂಲಕ e-Crop ಲಿಂಕ್ ಮಾಡಲಾದ ಬೆಳೆ ವಿಮಾ ರಕ್ಷಣೆ ಮತ್ತು ಸಮಯಕ್ಕೆ ಸರಿಯಾಗಿ ಮರುಪಾವತಿಸಲಾದ ₹ 1,00,000 ವರೆಗಿನ ಬೆಳೆ ಸಾಲಗಳ ಮೇಲೆ ಶೂನ್ಯ-ಬಡ್ಡಿ ಮರುಪಾವತಿಯನ್ನು ಒದಗಿಸುತ್ತದೆ."
+    },
+    "wb-krishak-bandhu": {
+      "name": "ಪಶ್ಚಿಮ ಬಂಗಾಳ ಕೃಷಕ್ ಬಂಧು (ನತುನ್) ಯೋಜನೆ",
+      "benefits": "₹ 4,000–₹ 10,000/ವರ್ಷ ನೇರ ನಗದು ಬೆಂಬಲ + ₹ 2,00,000 ಜೀವ ವಿಮಾ ರಕ್ಷಣೆ.",
+      "description": "18-60 ವರ್ಷ ವಯಸ್ಸಿನ ನೋಂದಾಯಿತ ರೈತರಿಗೆ ಎರಡು ಋತುಗಳ (ಖಾರಿಫ್ ಮತ್ತು ರಬಿ) ಕಂತುಗಳಲ್ಲಿ ₹ 10,000/ವರ್ಷ (>=1 ಎಕರೆಗೆ) ಅಥವಾ ₹ 4,00,000/ವರ್ಷ (<1 ಎಕರೆಗೆ), ಜೊತೆಗೆ ₹ 2,00,000 ಮರಣ ಪರಿಹಾರವನ್ನು ಒದಗಿಸುವ ಪಶ್ಚಿಮ ಬಂಗಾಳದ ಪ್ರಮುಖ ಯೋಜನೆ."
+    },
+    "wb-bangla-shasya-bima": {
+      "name": "ಪಶ್ಚಿಮ ಬಂಗಾಳ ಬಾಂಗ್ಲಾ ಶಸ್ಯ ಬಿಮಾ (BSB) ಉಚಿತ ಬೆಳೆ ವಿಮೆ",
+      "benefits": "ರೈತರಿಗೆ ಶೂನ್ಯ ಪ್ರೀಮಿಯಂ — ಖಾರಿಫ್ ಮತ್ತು ರಬಿ ಬೆಳೆಗಳಿಗೆ 100% ರಾಜ್ಯವೇ ಪಾವತಿಸುವ ಬೆಳೆ ವಿಮೆ.",
+      "description": "ಭತ್ತ, ಆಲೂಗಡ್ಡೆ, ಸಾಸಿವೆ ಮತ್ತು ಬೇಳೆಕಾಳುಗಳು ಸೇರಿದಂತೆ ಅಧಿಸೂಚಿತ ಖಾರಿಫ್ ಮತ್ತು ರಬಿ ಬೆಳೆಗಳಿಗೆ ಪಶ್ಚಿಮ ಬಂಗಾಳ ಸರ್ಕಾರವು ಸಂಪೂರ್ಣ ರೈತರ ಪ್ರೀಮಿಯಂ ಅನ್ನು ಪಾವತಿಸುವ 100% ರಾಜ್ಯ ಅನುದಾನಿತ ಬೆಳೆ ವಿಮೆ ಯೋಜನೆ."
+    }
   },
-  "mukhyamantri-krishak-sathi": {
-    "name": "મુખ્યમંત્રી કૃષક સાથી યોજના",
-    "benefits": "ખેતી અકસ્માત માટે ₹5,000 થી ₹2,00,000 સુધીનું વળતર.",
-    "description": "રાજસ્થાનમાં ખેતીકામ દરમિયાન અકસ્માત, મૃત્યુ કે અપંગતાની સ્થિતિમાં ખેડૂતો અને ખેતમજૂરોને આર્થિક સહાય."
+  "ta": {
+    "pm-kisan": {
+      "name": "PM-KISAN சம்மான் நிதி",
+      "benefits": "ஆண்டுக்கு ₹ 6,000 (₹ 2,000 வீதம் 3 தவணைகளில்) நேரடியாக வங்கிக் கணக்கிற்கு",
+      "description": "இத்திட்டத்தின் கீழ், தகுதியான விவசாயி குடும்பங்களுக்கு ஆண்டுக்கு ₹ 6,000 தலா ₹ 2,000 வீதம் மூன்று சம தவணைகளில் நேரடியாக அவர்களின் வங்கிக் கணக்குகளில் வரவு வைக்கப்படுகிறது. நிலம் வைத்துள்ள அனைத்து விவசாயி குடும்பங்களும் தகுதியுடையவர்கள்."
+    },
+    "pm-fasal-bima": {
+      "name": "PM பாசல் பீமா யோஜனா",
+      "benefits": "குறைந்த பிரீமியத்துடன் பயிர்க் காப்பீடு (खरीஃப் 2%, ரபி 1.5%). பயிர் இழப்பிற்கு முழு இழப்பீடு.",
+      "description": "இயற்கை பேரழிவுகள், பூச்சிகள் மற்றும் நோய்களால் ஏற்படும் பயிர் இழப்புகளுக்கு காப்பீடு வழங்கும் விரிவான பயிர் காப்பீட்டுத் திட்டம். விவசாயிகள் பெயரளவிலான பிரீமியத்தைச் செலுத்துகிறார்கள் - खरीஃப் பயிர்களுக்கு 2%, ரபி பயிர்களுக்கு 1.5%."
+    },
+    "kisan-credit-card": {
+      "name": "கிசான் கிரெடிட் கார்டு (KCC)",
+      "benefits": "4% வட்டியில் ₹ 3 லட்சம் வரை கடன். ₹ 1.6 லட்சம் வரை பிணையம் (Collateral) தேவையில்லை.",
+      "description": "மானிய வட்டி விகிதங்களில் (காலத்தே திருப்பிச் செலுத்தினால் ஆண்டுக்கு 4%) விவசாயிகளுக்கு குறுகிய காலக் கடன் வழங்குகிறது. பயிர் உற்பத்தி, அறுவடைக்குப் பிந்தைய செலவுகள் மற்றும் பண்ணைப் பராமரிப்புக்காக ₹ 3 லட்சம் வரை கடன் வரம்பு."
+    },
+    "pm-krishi-sinchai": {
+      "name": "PM கிருஷி சிஞ்சாய் யோஜனா",
+      "benefits": "நுண் நீர்ப்பாசனத்திற்கு சிறு/குறு விவசாயிகளுக்கு 55% மானியம், மற்றவர்களுக்கு 45%.",
+      "description": "\"ஹர் கிதே கொ பானி\" (ஒவ்வொரு துறைக்கும் நீர்) என்ற முழக்கத்தின் கீழ் நீர்ப்பாசனத் திறன் பயன்பாட்டை மேம்படுத்துவதை நோக்கமாகக் கொண்டு, சொட்டு நீர் மற்றும் தெளிப்பு நீர் பாசன முறை உள்ளிட்ட நுண் நீர்ப்பாசன அமைப்புகளுக்கு மானியம் வழங்குகிறது."
+    },
+    "soil-health-card": {
+      "name": "மண் ஆரோக்கிய அட்டைத் திட்டம்",
+      "benefits": "இலவச மண் பரிசோதனை மற்றும் ஆரோக்கிய அட்டை. தனிப்பயனாக்கப்பட்ட உரப் பரிந்துரைகள்.",
+      "description": "ஒவ்வொரு விவசாயிக்கும் இலவச மண் பரிசோதனை மற்றும் மண் ஆரோக்கிய அட்டை வழங்கப்படுகிறது. உற்பத்தித் திறனை மேம்படுத்தவும் மற்றும் உள்ளீட்டுச் செலவுகளைக் குறைக்கவும் ஊட்டச்சத்துக்கள் மற்றும் உரங்கள் குறித்த பயிர் வாரியான பரிந்துரைகளை அட்டை கொண்டுள்ளது."
+    },
+    "mukhyamantri-krishak-sathi": {
+      "name": "முக்யமந்திரி கிருஷக் சாத்தி யோஜனா",
+      "benefits": "விவசாய விபத்துகளுக்கு ₹ 5,000 முதல் ₹ 2,00,000 வரை இழப்பீடு.",
+      "description": "ராஜஸ்தான் மாநிலத் திட்டமாகும், இது விவசாய நடவடிக்கைகளின் போது விபத்து, மரணம் அல்லது நிரந்தர இயலாமை ஏற்பட்டால் விவசாயிகளுக்கு ₹ 5,000 முதல் ₹ 2,00,000 வரை நிதி உதவி வழங்குகிறது."
+    },
+    "vishwakarma-kamgar-kalyan": {
+      "name": "விஸ்வகர்மா காம்கார் கல்யாண் யோஜனா",
+      "benefits": "கருவிகேட் தொகுப்பிற்கு ₹ 5,000 + திறன் பயிற்சிக்காக ₹ 10,000.",
+      "description": "பாரம்பரிய தொழில்களில் ஈடுபட்டுள்ள கைவினைஞர்கள், கலைஞர்கள் மற்றும் சிறு விவசாயிகளுக்கு கருவிகேட் தொகுப்புகள் வாங்க ₹ 5,000 மற்றும் திறன் பயிற்சிக்காக ₹ 10,000 வரை வழங்கும் ராஜஸ்தான் திட்டம்."
+    },
+    "free-boring-tubewell": {
+      "name": "இலவச போரிங் / குழாய்க்கிணறு திட்டம்",
+      "benefits": "துளையிடுதல், கேசிங் மற்றும் பம்ப் செட் உள்ளிட்ட இலவச குழாய்க்கிணறு நிறுவுதல்.",
+      "description": "ராஜஸ்தான் அரசு எஸ்சி/எஸ்டி மற்றும் சிறு/குறு விவசாயிகளுக்கு இலவச போரிங் மற்றும் குழாய்க்கிணறு அமைத்துத் தருகிறது. நீர்ப்பாசன நோக்கங்களுக்காக துளையிடுதல், கேசிங் பைப் மற்றும் பம்ப் செட் செலவுகளை உள்ளடக்கியது."
+    },
+    "agri-equipment-subsidy": {
+      "name": "விவசாய உபகரணங்கள் மானியத் திட்டம்",
+      "benefits": "விவசாய இயந்திரங்கள் மற்றும் உபகரணங்களுக்கு 40-50% மானியம்.",
+      "description": "விவசாயிகள் தங்கள் விவசாய முறைகளை நவீனமயமாக்க உதவும் வகையில் ராஜஸ்தான் அரசு டிராக்டர்கள், பவர் டில்லர்கள், ஹார்வெஸ்டர்கள் மற்றும் பிற விவசாய உபகரணங்களை வாங்குவதற்கு 40-50% மானியம் வழங்குகிறது."
+    },
+    "tanka-nirman-yojana": {
+      "name": "டங்கா நிர்மாண் யோஜனா",
+      "benefits": "டங்கா கட்டுமானத்திற்கான முழு நிதி உதவி (₹ 1,40,000 வரை).",
+      "description": "ராஜஸ்தானின் பாலைவனப் பகுதிகளில் நிலத்தடி மழைநீர் சேகரிப்பு தொட்டிகள் (டங்காக்கள்) கட்டுவதற்கு நிதி உதவி வழங்குகிறது. வறண்ட காலங்களில் நீர்ப்பாசனம் மற்றும் குடிநீருக்காக மழைநீரை சேமிக்க விவசாயிகளுக்கு உதவுகிறது."
+    },
+    "kisan-mitra-urja": {
+      "name": "கிசான் மித்ரா உர்ஜா யோஜனா",
+      "benefits": "₹ 1,000/மாதம் மின்சார மானியம் (ஆண்டுக்கு ₹ 12,000).",
+      "description": "மீட்டரிடப்பட்ட விவசாய நுகர்வோருக்கு மாதத்திற்கு ₹ 1,000 மின்சார மானியம் வழங்கும் ராஜஸ்தான் திட்டம். நீர்ப்பாசன பம்புகளுக்குப் பயன்படுத்தப்படும் மின்சாரத்தின் செலவைக் குறைக்க விவசாயிகளுக்கு உதவுகிறது."
+    },
+    "enam": {
+      "name": "தேசிய விவசாயச் சந்தை (eNAM)",
+      "benefits": "ஆன்லைன் வர்த்தக தளம். சிறந்த விலைகள். வெளிப்படையான ஏலம். நேரடிப் பணம் செலுத்துதல்.",
+      "description": "மாநிலங்கள் முழுவதும் ஏபிஎம்சி-க்களை இணைக்கும் அகில இந்திய மின்னணு வர்த்தக போர்ட்டல். விவசாயிகள் தங்கள் விளைபொருட்களை நாடு முழுவதும் உள்ள வாங்குபவர்களுக்கு ஆன்லைனில் விற்க அனுமதிக்கிறது, சிறந்த விலை கண்டறிதல் மற்றும் வெளிப்படையான பரிவர்த்தனைகளை உறுதி செய்கிறது."
+    },
+    "pm-kusum-solar": {
+      "name": "PM-KUSUM சோலார் பம்ப் யோஜனா",
+      "benefits": "சூரிய சக்தி நீர்ப்பாசன பம்புகளுக்கு 60% மானியம் + விவசாயியின் பங்களிப்பு 10% மட்டுமே.",
+      "description": "தனித்து நிற்கும் சூரிய சக்தி விவசாய பம்புகளை (3 ஹெச்பி முதல் 7.5 ஹெச்பி வரை) நிறுவுவதற்கு அல்லது தரிசு விவசாய நிலங்களில் சோலார் ஆலைகளை அமைப்பதற்கு 60% வரை அரசு மானியம் (30% மத்திய அரசு + 30% ராஜஸ்தான் மாநில அரசு) மற்றும் 30% வங்கி கடன் வழங்குகிறது."
+    },
+    "chiranjeevi-swasthya": {
+      "name": "முக்யமந்திரி ஆயுஷ்மான் ஆரோக்கியா (சிரஞ்சீவி) யோஜனா",
+      "benefits": "ஆண்டுக்கு ₹ 25 லட்சம் வரை பணமில்லா (Cashless) சிகிச்சை + ₹ 10 லட்சம் விபத்துக் காப்பீடு.",
+      "description": "அங்கீகரிக்கப்பட்ட அரசு மற்றும் தனியார் மருத்துவமனைகளில் குடும்பத்திற்கு ஆண்டுக்கு ₹ 25 லட்சம் வரை பணமில்லா மருத்துவ சிகிச்சையும், ₹ 10 லட்சம் விபத்து காப்பீட்டு பாதுகாப்பையும் வழங்கும் ராஜஸ்தானின் முதன்மை மருத்துவ காப்பீட்டுத் திட்டம்."
+    },
+    "pmay-gramin": {
+      "name": "PM ஆவாஸ் யோஜனா - கிராமின் (PMAY-G)",
+      "benefits": "₹ 1,20,000 வீட்டு உதவித் தொகை + ₹ 12,000 கழிப்பறை உதவி + MGNREGA ஊதியம்.",
+      "description": "கிராமப்புற வீடற்ற குடும்பங்களுக்கும், கச்சா/பழுதடைந்த வீடுகளில் வசிப்பவர்களுக்கும் पक्का வீடு கட்ட ₹ 1,20,000 (சமவெளிப் பகுதிகள்) முதல் ₹ 1,30,000 (மலைப்பாங்கான/கடினமான பகுதிகள்) வரை நிதி உதவி வழங்குகிறது, மேலும் 90 நாட்கள் MGNREGA உழைப்பாளி ஊதியம் மற்றும் கழிப்பறை கட்ட ₹ 12,000 வழங்குகிறது."
+    },
+    "rajasthan-pension": {
+      "name": "ராஜஸ்தான் சமூகப் பாதுகாப்பு ஓய்வூதியத் திட்டம்",
+      "benefits": "₹ 1,150 முதல் ₹ 1,500 வரை மாத ஓய்வூதியம் நேரடியாக வங்கிக் கணக்கில்.",
+      "description": "ராஜஸ்தான் மூத்த குடிமக்கள் (55+ பெண்கள், 58+ ஆண்கள்), விதவைகள்/தனித்த பெண்கள், மாற்றுத்திறனாளிகள் மற்றும் சிறு/குறு முதிய விவசாயிகளுக்கு மாதத்திற்கு ₹ 1,150 முதல் ₹ 1,500 வரை நேரடிப் பயன் ஓய்வூதியம் வழங்கப்படுகிறது."
+    },
+    "lado-protsahan": {
+      "name": "ராஜஸ்தான் லடோ புரோத்சஹான் யோஜனா",
+      "benefits": "பெண் குழந்தைக்கு 7 கல்வி & வாழ்க்கை மைல்கற்கள் மூலம் ₹ 1,00,000 நிதிப் பத்திரம்.",
+      "description": "ராஜஸ்தானில் உள்ள ஏழை/தகுதியான குடும்பத்தில் பிறக்கும் ஒவ்வொரு பெண் குழந்தைக்கும் ₹ 1,00,000 சேமிப்புப் பத்திரம் வழங்கப்படுகிறது, இது பிறப்பு முதல் 6, 9, 10, 12 ஆம் வகுப்பு, பட்டப்படிப்பு மற்றும் 21 வயது வரை 7 மைல்கற்களாக வழங்கப்படுகிறது."
+    },
+    "jan-aadhaar-card": {
+      "name": "ராஜஸ்தான் ஜன் ஆதார் யோஜனா",
+      "benefits": "அனைத்து ராஜஸ்தான் மாநில DBT, மானியங்கள் மற்றும் இ-மித்ரா சேவைகளைத் திறக்கும் ஒற்றைக் குடும்ப அட்டை.",
+      "description": "இ-மித்ரா மூலம் நேரடிப் பயனாளர் பரிமாற்றங்கள் (DBT), மருத்துவ காப்பீடு, ஓய்வூதியங்கள், ரேஷன் மற்றும் விவசாய மானியங்களை எளிதாக்கும் ராஜஸ்தான் குடியிருப்பாளர்களுக்கான கட்டாய குடும்ப அடையாள அட்டை (\"ஒரு எண், ஒரு அட்டை, ஒரு அடையாளம்\")."
+    },
+    "gujarat-ikhedut-subsidy": {
+      "name": "குஜராத் iKhedut விவசாய இயந்திரங்கள் மற்றும் நீர்ப்பாசன மானியம்",
+      "benefits": "iKhedut மூலம் டிராக்டர்கள், இயந்திரங்கள் மற்றும் நுண் நீர்ப்பாசனத்திற்கு 40-50% மானியம்.",
+      "description": "பதிவுசெய்யப்பட்ட குஜராத் விவசாயிகளுக்கு டிராக்டர்கள், பவர் டில்லர்கள், ரோட்டவேட்டர்கள், சொட்டுநீர்/தெளிப்பு நீர் பாசனம், பசுமை இல்லங்கள் மற்றும் சேமிப்பு கட்டமைப்புகளுக்கு 40-50% நிதி மானியம் வழங்கும் குஜராத்தின் முதன்மை விவசாயி போர்டல் திட்டம்."
+    },
+    "gujarat-mukhyamantri-kisan-sahay": {
+      "name": "குஜராத் முக்யமந்திரி கிசான் சகாய யோஜனா",
+      "benefits": "பூஜ்ஜிய பிரீமியத்துடன் ஹெக்டேருக்கு ₹ 25,000 வரை பயிர் நிவாரணம் (4 ஹெக்டேருக்கு அதிகபட்சம் ₹ 1,00,000).",
+      "description": "வறட்சி, அதிகப்படியான மழை அல்லது பருவமழை பொய்த்துப் போவதை எதிர்கொள்ளும் குஜராத் खरीஃப் விவசாயிகளுக்கான பூஜ்ஜிய-பிரீமியம் மாநில பயிர் இழப்பீட்டுத் திட்டம். 33-60% இழப்புக்கு ஹெக்டேருக்கு ₹ 20,000 மற்றும் >60% பயிர் இழப்புக்கு ஹெக்டேருக்கு ₹ 25,000 (4 ஹெக்டேர் வரை) வழங்குகிறது."
+    },
+    "maharashtra-namo-shetkari": {
+      "name": "மகாராஷ்டிரா நமோ ஷேத்காரி மகாசம்மான் நிதி யோஜனா",
+      "benefits": "கூடுதல் ₹ 6,000/ஆண்டு மாநில DBT டாப்-அப் (PM-KISAN உடன் சேர்த்து மொத்தம் ₹ 12,000/ஆண்டு).",
+      "description": "மகாராஷ்டிரா அரசிலிருந்து PM-KISAN தகுதியான விவசாயிகளுக்கு நேரடியாக கூடுதல் ₹ 6,000 ஆண்டுக்கு (₹ 2,000 இன் 3 சம தவணைகளில்) வழங்குகிறது, இதன் மூலம் மொத்த ஆண்டு நேரடி வருமான ஆதரவு ₹ 12,000/ஆண்டு ஆகிறது."
+    },
+    "maharashtra-mahadbt-krishi": {
+      "name": "மகாராஷ்டிரா MahaDBT விவசாய மற்றும் பண்ணைக் குட்டை மானியம்",
+      "benefits": "நுண் நீர்ப்பாசனம், பண்ணைக் குட்டைகள் மற்றும் இயந்திரங்களுக்கு 50-80% DBT மானியம்.",
+      "description": "சொட்டு நீர்/தெளிப்பு நீர் பாசனம், பண்ணைக் குட்டைகள் (ஷெட் டேல்), பாலிஹவுஸ்கள், விவசாய இயந்திரங்கள் மற்றும் சூரிய சக்தி பம்புகளுக்கு 50% முதல் 80% வரை மானியம் வழங்கும் ஒற்றைச் சாளர மகாராஷ்டிரா விவசாய DBT போர்டல்."
+    },
+    "karnataka-raitha-shakti": {
+      "name": "கர்நாடகா கிருஷி பாக்யா & ரய்தா சக்தி திட்டம்",
+      "benefits": "பண்ணைக் குட்டைகள், பாலிதீன் லைனிங், பம்ப் செட்டுகள் & நுண் நீர்ப்பாசனத்திற்கு 80-90% மானியம்.",
+      "description": "மழைப்பயிர் பண்ணைக் குட்டைகள் (கிருஷி ஹோண்டா), டீசல் பம்ப் செட்டுகள் மற்றும் நுண் நீர்ப்பாசனத்திற்கு 80-90% மானியம் வழங்கும் கர்நாடக வறண்ட நில விவசாயி ஆதரவு, மேலும் FRUITS விவசாயி போர்டல் மூலம் பதிவு செய்யப்பட்ட எரிபொருள்/இயந்திரமயமாக்கல் உதவி."
+    },
+    "karnataka-yashasvini-health": {
+      "name": "கர்நாடகா யஷஸ்வினி கூட்டுறவு விவசாயி சுகாதாரத் திட்டம்",
+      "benefits": "விவசாயி குடும்பத்திற்கு ஆண்டுக்கு ₹ 5,00,000 வரை பணமில்லா மருத்துவ & அறுவை சிகிச்சை பாதுகாப்பு.",
+      "description": "கர்நாடகாவில் உள்ள ஊரக கூட்டுறவு சங்க விவசாய உறுப்பினர்களுக்கு நெட்வொர்க் மருத்துவமனைகளில் குடும்பத்திற்கு ஆண்டுக்கு ₹ 5,00,000 வரை பணமில்லா சுகாதாரம் மற்றும் அறுவை சிகிச்சை காப்பீட்டு பாதுகாப்பு."
+    },
+    "mp-mukhyamantri-kisan-kalyan": {
+      "name": "மத்தியப் பிரதேச முக்யமந்திரி கிசான் கல்யாண் யோஜனா",
+      "benefits": "கூடுதல் ₹ 6,000/ஆண்டு மாநில DBT (PM-KISAN உடன் சேர்த்து மொத்தம் ₹ 12,000/ஆண்டு).",
+      "description": "மத்தியப் பிரதேசத்தில் உள்ள PM-KISAN பயனாளிகளுக்கு மத்தியப் பிரதேச அரசிலிருந்து நேரடியாக ₹ 2,000 இன் மூன்று தவணைகளில் ஆண்டுக்கு ₹ 6,000 வழங்குகிறது, இது விவசாயிகளுக்கு ₹ 12,000/ஆண்டு ஒருங்கிணைந்த வருமான ஆதரவை அளிக்கிறது."
+    },
+    "mp-krishi-yantra-anudan": {
+      "name": "மத்தியப் பிரதேச இ-கிருஷி யந்திர அனுதான் யோஜனா",
+      "benefits": "விவசாய இயந்திரங்கள் மற்றும் நீர்ப்பாசன உபகரணங்களுக்கு 40-50% மானியம்.",
+      "description": "ஆன்லைன் லாட்டரி மூலம் விதைக்கருவிகள், ரோட்டவேட்டர்கள், த்ரெஷர்கள், பவர் வீடர்கள், தெளிப்பான்கள் மற்றும் நீர்ப்பாசன குழாய்களுக்கு 40-50% நிதி உதவி வழங்கும் மத்தியப் பிரதேச பண்ணை இயந்திரமயமாக்கல் மானியத் திட்டம்."
+    },
+    "up-krishi-yantra-solar": {
+      "name": "உத்தரப் பிரதேச கிருஷி யந்திர & சோலார் பம்ப் மானியம் (UP விவசாயம்)",
+      "benefits": "விவசாய இயந்திரங்களுக்கு 40-50% மானியம் + சோலார் பம்புகளுக்கு 60% மானியம்.",
+      "description": "தனிநபர் பண்ணை இயந்திரங்களுக்கு 40-50% மானியம், பண்ணை இயந்திர வங்கிகள்/FPO-க்களுக்கு 80% வரை மற்றும் சூரிய சக்தி நீர்ப்பாசன பம்புகளுக்கு 60% மானியம் வழங்கும் உத்தரப் பிரதேச DBT விவசாய போர்டல்."
+    },
+    "up-krishak-durghatna-kalyan": {
+      "name": "உத்தரப் பிரதேச முக்யமந்திரி கிருஷக் துர்கட்னா கல்யாண் யோஜனா",
+      "benefits": "விவசாயிகள், குத்தகைதாரர்கள் மற்றும் தொழிலாளர்களுக்கு ₹ 5,00,000 வரை விபத்து இழப்பீடு.",
+      "description": "விபத்து மரணம் அல்லது நிரந்தர இயலாமை ஏற்பட்டால் உத்தரப் பிரதேச விவசாயிகள், குத்தகைதாரர்கள் (பட்டாதாரர்கள்) மற்றும் 18-70 வயதுடைய விவசாயத் தொழிலாளர்களின் குடும்பங்களுக்கு ₹ 5,00,000 வரை நிதி இழப்பீடு வழங்கும் சமூகப் பாதுகாப்பு விபத்து பாதுகாப்பு."
+    },
+    "punjab-crm-machinery": {
+      "name": "பஞ்சாப் பயிர் எச்ச மேலாண்மை (CRM) இயந்திர மானியம்",
+      "benefits": " வைக்கோல் மேலாண்மை இயந்திரங்களுக்கு தனிநபருக்கு 50% / கூட்டுறவு சங்கங்களுக்கு 80% மானியம்.",
+      "description": "எரிக்காமல் வைக்கோலை நிர்வகிக்க ஹேப்பி சீடர், சூப்பர் எஸ்எம்எஸ், ஸ்மார்ட் சீடர், மல்ச்சர் மற்றும் பேலர்களை வாங்க தனிநபர் பஞ்சாப் விவசாயிகளுக்கு 50% மானியமும், கூட்டுறவு சங்கங்கள்/FPO-க்கள்/பஞ்சாயத்துகளுக்கு 80% மானியமும் வழங்குகிறது."
+    },
+    "punjab-free-power-tubewell": {
+      "name": "பஞ்சாப் இலவச விவசாய குழாய்க்கிணறு மின்சாரம் & நுண் நீர்ப்பாசனம்",
+      "benefits": "இலவச விவசாய குழாய்க்கிணறு மின்சாரம் + நுண் நீர்ப்பாசனத்திற்கு 80% வரை மானியம்.",
+      "description": "பஞ்சாபில் விவசாய நீர்ப்பாசன குழாய்க்கிணறு இணைப்புகளுக்கு 100% மாநில மானியத்துடன் கூடிய மின்சாரம் மற்றும் சொட்டு நீர்/தெளிப்பு நீர் சேமிப்பு அமைப்புகளுக்கு 80% வரை மானியம் வழங்குகிறது."
+    },
+    "tn-uzhavar-free-power": {
+      "name": "தமிழ்நாடு இலவச விவசாய மின்சாரம் & 100% நுண் நீர்ப்பாசன மானியம்",
+      "benefits": "இலவச விவசாய மின்சாரம் + சிறு/குறு விவசாயிகளுக்கு 100% சொட்டு நீர்/தெளிப்பு நீர் மானியம்.",
+      "description": "உழவன் / TNAgrisnet போர்டல் மூலம் தமிழ்நாடு இலவச விவசாய மின் இணைப்புகளை (TANGEDCO) மற்றும் சிறு & குறு விவசாயிகளுக்கு சொட்டு நீர்/தெளிப்பு நீர் நுண் நீர்ப்பாசனத்திற்கு 100% மானியமும் (மற்ற விவசாயிகளுக்கு 75%) வழங்குகிறது."
+    },
+    "tn-kalaignar-agri-dev": {
+      "name": "தமிழ்நாடு கலைஞர் அனைத்து கிராம ஒருங்கிணைந்த வேளாண் வளர்ச்சித் திட்டம் (KAVIADP)",
+      "benefits": "நிலத்தை மீட்டெடுத்தல், தோட்டக்கலை கருவிகள், பண்ணைக் குட்டைகள் & மானிய விலையில் விவசாயக் கருவிகள்.",
+      "description": "தரிசு நிலங்களை மீட்டெடுத்தல், இலவச தேங்காய் & தோட்டக்கலை நாற்றுகள், பண்ணைக் குட்டைகள், சோலார் பம்புகள் மற்றும் மானிய விலையில் பவர் டில்லர்களை வழங்கும் தமிழ்நாட்டின் ஒருங்கிணைந்த கிராம விவசாய ஆதரவு."
+    },
+    "ap-annadata-sukhibhava": {
+      "name": "ஆந்திரப் பிரதேசம் அன்னதாத சுகிபவா (விவசாய முதலீட்டு ஆதரவு)",
+      "benefits": "DBT மூலம் ஆண்டுக்கு ₹ 20,000 வரை ஒருங்கிணைந்த முதலீட்டு ஆதரவு (மாநிலம் + PM-KISAN).",
+      "description": "விதை, உரங்கள் மற்றும் பயிர் உள்ளீட்டுச் செலவுகளுக்காக ஆந்திரப் பிரதேசத்தில் உள்ள தகுதியான நிலம் மற்றும் குத்தகை விவசாயி குடும்பங்களுக்கு ஆண்டுக்கு ₹ 20,000 வரை (PM-KISAN பங்கு உட்பட) நேரடி ஆண்டு நிதி முதலீட்டு ஆதரவை வழங்குகிறது."
+    },
+    "ap-free-crop-insurance": {
+      "name": "ஆந்திரப் பிரதேசம் பயிர்க் காப்பீடு & வட்டி இல்லாத பயிர்க்கடன்",
+      "benefits": "இ-பயிர் இணைக்கப்பட்ட காப்பீட்டுப் பாதுகாப்பு + ₹ 1 லட்சம் வரை சரியான நேரத்தில் கடன்களுக்கு 0% வட்டி.",
+      "description": "Rythu Bharosa Kendras (RBKs) மூலம் ஆந்திரப் பிரதேச விவசாயிகளுக்கு இ-பயிர் இணைக்கப்பட்ட பயிர் காப்பீட்டு பாதுகாப்பு மற்றும் சரியான நேரத்தில் திருப்பிச் செலுத்தப்படும் ₹ 1,00,000 வரையிலான பயிர்க்கடன்களுக்கு வட்டி இல்லாத திருப்பிச் செலுத்துதலை வழங்குகிறது."
+    },
+    "wb-krishak-bandhu": {
+      "name": "மேற்கு வங்க கிரிஷக் பந்து (நதுன்) திட்டம்",
+      "benefits": "₹ 4,000–₹ 10,000/ஆண்டு நேரடி ரொக்க ஆதரவு + ₹ 2,00,000 உயிர்காப்பீட்டுப் பாதுகாப்பு.",
+      "description": "18-60 வயதுடைய பதிவு செய்யப்பட்ட விவசாயிகளுக்கு இரண்டு பருவகால खरीஃப் & ரபி தவணைகளில் ₹ 10,000/ஆண்டு (>=1 ஏக்கருக்கு) அல்லது ₹ 4,000/ஆண்டு (<1 ஏக்கருக்கு) வழங்கும் மேற்கு வங்கத்தின் முதன்மைத் திட்டம், மற்றும் ₹ 2,00,000 மரண உதவித் தொகை."
+    },
+    "wb-bangla-shasya-bima": {
+      "name": "மேற்கு வங்க பங்களா சஸ்யா பீமா (BSB) இலவச பயிர்க் காப்பீடு",
+      "benefits": "பூஜ்ஜிய விவசாயி பிரீமியம் — खरीஃப் & ரபி பயிர்களுக்கு 100% மாநில அரசு செலுத்தும் பயிர்க் காப்பீடு.",
+      "description": "நெல், உருளைக்கிழங்கு, கடுகு மற்றும் பருப்பு வகைகள் உள்ளிட்ட அறிவிக்கப்பட்ட खरीஃப் மற்றும் ரபி பயிர்களுக்கு முழு விவசாயி பிரீமியத்தையும் மேற்கு வங்க அரசு செலுத்தும் 100% மாநிலத்தால் நிதியளிக்கப்பட்ட பயிர் காப்பீட்டுத் திட்டம்."
+    }
   },
-  "vishwakarma-kamgar-kalyan": {
-    "name": "વિશ્વકર્મા કામગાર કલ્યાણ યોજના",
-    "benefits": "ટૂલકિટ માટે ₹5,000 + કૌશલ્ય તાલીમ માટે ₹10,000.",
-    "description": "પરંપરાગત વ્યવસાયમાં જોડાયેલા કારીગરો અને નાના ખેડૂતોને ટૂલકિટ અને તાલીમ માટે સહાય."
+  "te": {
+    "pm-kisan": {
+      "name": "PM-KISAN సమ్మాన్ నిధి",
+      "benefits": "సంవత్సరానికి రూ. 6,000 (రూ. 2,000 చొప్పున 3 విడతలుగా) నేరుగా బ్యాంకు ఖాతాలోకి",
+      "description": "ఈ పథకం కింద అర్హులైన రైతు కుటుంబాలకు సంవత్సరానికి రూ. 6,000 చొప్పున మూడు సమాన విడతలలో రూ. 2,000 చొప్పున నేరుగా వారి బ్యాంకు ఖాతాలలో జమ చేయబడతాయి. భూమి ఉన్న రైతు కుటుంబాలన్నీ అర్హులు."
+    },
+    "pm-fasal-bima": {
+      "name": "PM ఫసల్ బీమా యోజన",
+      "benefits": "తక్కువ ప్రీమియంతో పంట బీమా (ఖరీఫ్ 2%, రబీ 1.5%). పంట నష్టానికి పూర్తి క్లెయిమ్.",
+      "description": "సహజ విపత్తులు, పురుగులు మరియు వ్యాధుల వల్ల జరిగే పంట నష్టం నుండి రక్షణ కల్పించే సమగ్ర పంట బీమా పథకం. రైతులు నామమాత్రపు ప్రీమియం చెల్లిస్తారు - ఖరీఫ్ పంటలకు 2%, రబీ పంటలకు 1.5%."
+    },
+    "kisan-credit-card": {
+      "name": "కిసాన్ క్రెడిట్ కార్డ్ (KCC)",
+      "benefits": "4% వడ్డీతో రూ. 3 లక్షల వరకు రుణం. రూ. 1.6 లక్షల వరకు ఎలాంటి తనఖా అవసరం లేదు.",
+      "description": "సబ్సిడీ వడ్డీ రేట్లతో (కాలానికి చెల్లిస్తే సంవత్సరానికి 4%) రైతులకు స్వల్పకాలిక రుణాలు అందిస్తుంది. పంట ఉత్పత్తి, కోత అనంతర ఖర్చులు మరియు వ్యవసాయ నిర్వహణ కోసం రూ. 3 లక్షల వరకు రుడ పరిమితి."
+    },
+    "pm-krishi-sinchai": {
+      "name": "PM కృషి సించాయి యోజన",
+      "benefits": "సూక్ష్మ సేద్యంపై చిన్న/సన్నకారు రైతులకు 55%, ఇతరులకు 45% సబ్సిడీ.",
+      "description": "బిందు మరియు తుంపర సేద్యంతో సహా సూక్ష్మ సేద్య వ్యవస్థల కోసం సబ్సిడీలను అందిస్తుంది. \"హర్ ఖేత్ కో పానీ\" (ప్రతి పొలానికి నీరు) నినాదం కింద నీటి వినియోగ సామర్థ్యాన్ని మెరుగుపరచడం దీని లక్ష్యం."
+    },
+    "soil-health-card": {
+      "name": "మట్టి ఆరోగ్య కార్డు పథకం (Soil Health Card Scheme)",
+      "benefits": "ఉచిత నేల పరీక్ష మరియు ఆరోగ్య కార్డు. అనుకూలీకరించిన ఎరువుల సిఫార్సులు.",
+      "description": "ప్రతి రైతుకు ఉచిత నేల పరీక్ష మరియు నేల ఆరోగ్య కార్డును అందిస్తుంది. ఈ కార్డు ఉత్పాదకతను మెరుగుపరచడానికి మరియు ఇన్‌పుట్ ఖర్చులను తగ్గించడానికి పోషకాలు మరియు ఎరువులపై పంటల వారీగా సిఫార్సులను కలిగి ఉంటుంది."
+    },
+    "mukhyamantri-krishak-sathi": {
+      "name": "ముఖ్యమంత్రి కృషక్ సాథీ యోజన",
+      "benefits": "వ్యవసాయ ప్రమాదాలకు రూ. 5,000 నుండి రూ. 2,00,000 వరకు పరిహారం.",
+      "description": "వ్యవసాయ కార్యకలాపాల సమయంలో ప్రమాదం, మరణం లేదా శాశ్వత వైకల్యం సంభవించినప్పుడు రైతులకు మరియు వ్యవసాయ కూలీలకు రూ. 5,000 నుండి రూ. 2,00,000 వరకు ఆర్థిక సహాయం అందించే రాజస్థాన్ రాష్ట్ర పథకం."
+    },
+    "vishwakarma-kamgar-kalyan": {
+      "name": "విశ్వకర్మ కామ్‌గర్ కల్యాణ్ యోజన",
+      "benefits": "టూల్ కిట్ల కోసం రూ. 5,000 + నైపుణ్య శిక్షణ కోసం రూ. 10,000.",
+      "description": "సాంప్రదాయ వృత్తులలో నిమగ్నమైన కళాకారులు, చేతివృత్తులవారు మరియు చిన్న రైతులకు టూల్ కిట్‌ల కొనుగోలు కోసం రూ. 5,000 మరియు నైపుణ్య శిక్షణ కోసం రూ. 10,000 వరకు అందించే రాజస్థాన్ పథకం."
+    },
+    "free-boring-tubewell": {
+      "name": "ఉచిత బోరింగ్ / ట్యూబ్‌వెల్ పథకం",
+      "benefits": "డ్రిల్లింగ్, కేసింగ్ మరియు పంప్ సెట్‌తో సహా ఉచిత ట్యూబ్‌వెల్ ఇన్‌స్టాలేషన్.",
+      "description": "రాజస్థాన్ ప్రభుత్వం ఎస్సీ/ఎస్టీ మరియు చిన్న/సన్నకారు రైతులకు ఉచిత బోరింగ్ మరియు ట్యూబ్‌వెల్ ఏర్పాటును అందిస్తుంది. సేద్యపు అవసరాల కోసం డ్రిల్లింగ్, కేసింగ్ పైప్ మరియు పంప్ సెట్ ఖర్చులను భరిస్తుంది."
+    },
+    "agri-equipment-subsidy": {
+      "name": "వ్యవసాయ పరికరాల సబ్సిడీ పథకం",
+      "benefits": "వ్యవసాయ యంత్రాలు మరియు పరికరాలపై 40-50% సబ్సిడీ.",
+      "description": "రైతులు తమ వ్యవసాయ పద్ధతులను ఆధునీకరించడంలో సహాయపడటానికి ట్రాక్టర్లు, పవర్ టిల్లర్లు, హార్వెస్టర్లు మరియు ఇతర వ్యవసాయ పరికరాల కొనుగోలుపై రాజస్థాన్ 40-50% సబ్సిడీని అందిస్తుంది."
+    },
+    "tanka-nirman-yojana": {
+      "name": "టాంకా నిర్మాణ యోజన",
+      "benefits": "టాంకా నిర్మాణానికి పూర్తి ఆర్థిక సహాయం (రూ. 1,40,000 వరకు).",
+      "description": "రాజస్థాన్ ఎడారి ప్రాంతాలలో భూగర్భ నీటి సేకరణ ట్యాంకుల (టాంకák) నిర్మాణానికి ఆర్థిక సహాయం అందిస్తుంది. పొడి కాలంలో వ్యవసాయానికి మరియు త్రాగునీటి కోసం వర్షపు నీటిని నిల్వ చేయడానికి రైతులకు సహాయపడుతుంది."
+    },
+    "kisan-mitra-urja": {
+      "name": "కిసాన్ మిత్ర ఊర్జా యోజన",
+      "benefits": "నెలకు రూ. 1,000 విద్యుత్ సబ్సిడీ (సంవత్సరానికి రూ. 12,000).",
+      "description": "మీటర్డ్ వ్యవసాయ వినియోగదారులకు నెలకు రూ. 1,000 విద్యుత్ సబ్సిడీని అందించే రాజస్థాన్ పథకం. వ్యవసాయ పంపులకు ఉపయోగించే విద్యుత్ ఖర్చును తగ్గించుకోవడానికి రైతులకు సహాయపడుతుంది."
+    },
+    "enam": {
+      "name": "జాతీయ వ్యవసాయ మార్కెట్ (eNAM)",
+      "benefits": "ఆన్‌లైన్ ట్రేడింగ్ ప్లాట్‌ఫారమ్. మెరుగైన ధరలు. పారదర్శక బిడ్డింగ్. ప్రత్యక్ష చెల్లింపు.",
+      "description": "రాష్ట్రాలవారీగా APMCలను అనుసంధానించే పాన్-ఇండియా ఎలక్ట్రానిక్ ట్రేడింగ్ పోర్టల్. మెరుగైన ధరల ఆవిష్కరణ మరియు పారదర్శక లావాదేవీలను నిర్ధారిస్తూ, దేశవ్యాప్తంగా ఉన్న కొనుగోలుదారులకు రైతులు తమ ఉత్పత్తులను ఆన్‌లైన్‌లో విక్రయించడానికి అనుమతిస్తుంది."
+    },
+    "pm-kusum-solar": {
+      "name": "PM-KUSUM సోలార్ పంప్ యోజన",
+      "benefits": "సోలార్ సేద్యపు పంపులపై 60% సబ్సిడీ + కేవలం 10% మాత్రమే ముందుగా రైతు వాటా.",
+      "description": "స్టాండ్‌అలోన్ సోలార్ అగ్రికల్చర్ పంప్‌లను (3 HP నుండి 7.5 HP) అమర్చడానికి లేదా బీడు భూమిలో సోలార్ ప్లాంట్‌లను ఏర్పాటు చేయడానికి 60% ప్రభుత్వ సబ్సిడీ (30% కేంద్రం + 30% రాజస్థాన్ రాష్ట్రం) మరియు 30% బ్యాంక్ లోన్‌ను అందిస్తుంది."
+    },
+    "chiranjeevi-swasthya": {
+      "name": "ముఖ్యమంత్రి ఆయుష్మాన్ ఆరోగ్య (చిరంజీవి) యోజన",
+      "benefits": "సంవత్సరానికి రూ. 25 లక్షల వరకు క్యాష్‌లెస్ చికిత్స + రూ. 10 లక్షల ప్రమాద బీమా.",
+      "description": "అధీకృత ప్రభుత్వ మరియు ప్రైవేట్ ఆసుపత్రులలో కుటుంబానికి సంవత్సరానికి రూ. 25 లక్షల వరకు క్యాష్‌లెస్ వైద్య చికిత్స మరియు రూ. 10 లక్షల ప్రమాద బీమా కవరేజీని అందించే రాజస్థాన్ ప్రధాన ఆరోగ్య బీమా పథకం."
+    },
+    "pmay-gramin": {
+      "name": "PM ఆవాస్ యోజన - గ్రామీణ (PMAY-G)",
+      "benefits": "రూ. 1,20,000 గృహ నిర్మాణ గ్రాంట్ + రూ. 12,000 టాయిలెట్ సహాయం + MGNREGA వేతనాలు.",
+      "description": "గ్రామీణ నిరాశ్రయులైన కుటుంబాలకు మరియు పూరి గుడిసెలు/శిథిలావస్థలో ఉన్న ఇళ్లలో నివసించే వారికి పక్కా ఇల్లు నిర్మించుకోవడానికి మైదాన ప్రాంతాలలో రూ. 1,20,000 నుండి కొండ/కష్టతరమైన ప్రాంతాలలో రూ. 1,30,000 వరకు ఆర్థిక సహాయం, అలాగే 90 రోజుల MGNREGA కూలీ వేతనాలు మరియు టాయిలెట్ నిర్మాణానికి రూ. 12,000 అందిస్తుంది."
+    },
+    "rajasthan-pension": {
+      "name": "రాజస్థాన్ సామాజిక భద్రతా పింఛను పథకం",
+      "benefits": "నేరుగా బ్యాంకు ఖాతాలో నెలవారీ పింఛను రూ. 1,150 నుండి రూ. 1,500.",
+      "description": "రాజస్థాన్ సీనియర్ సిటిజన్లు (55+ మహిళలు, 58+ పురుషులు), విధవలు/ఏకైక మహిళలు, దివ్యాంగులు మరియు చిన్న/సన్నకారు వృద్ధ రైతుల కోసం నెలకు రూ. 1,150 నుండి రూ. 1,500 వరకు నెలవారీ ప్రత్యక్ష ప్రయోజన పింఛను."
+    },
+    "lado-protsahan": {
+      "name": "రాజస్థాన్ లాడో ప్రోత్సాహన్ యోజన",
+      "benefits": "బాలికల కోసం విద్య & జీవిత మైలురాళ్లపై 7 విడతలుగా రూ. 1,00,000 ఆర్థిక బాండ్.",
+      "description": "రాజస్థాన్‌లోని పేద/అర్హత కలిగిన కుటుంబంలో జన్మించిన ప్రతి ఆడపిల్లకు రూ. 1,00,000 సేవింగ్స్ బాండ్‌ను అందిస్తుంది. ఇది పుట్టుక నుండి 6, 9, 10, 12 తరగతులు, గ్రాడ్యుయేషన్ మరియు 21 సంవత్సరాల వయస్సు వరకు 7 మైలురాళ్లలో పంపిణీ చేయబడుతుంది."
+    },
+    "jan-aadhaar-card": {
+      "name": "రాజస్థాన్ జన్ ఆధార్ యోజన",
+      "benefits": "రాజస్థాన్ రాష్ట్ర DBT, సబ్సిడీలు మరియు ఇ-మిత్ర సేవలను అందించే ఏకైక కుటుంబ కార్డు.",
+      "description": "రాజస్థాన్ నివాసితుల కోసం తప్పనిసరి కుటుంబ గుర్తింపు కార్డు (\"ఒక నంబర్, ఒక కార్డు, ఒక గుర్తింపు\"). ఇది ఇ-మిత్ర ద్వారా ప్రత్యక్ష ప్రయోజన బదిలీలు (DBT), ఆరోగ్య బీమా, పెన్షన్లు, రేషన్ మరియు వ్యవసాయ సబ్సిడీలను సులభతరం చేస్తుంది."
+    },
+    "gujarat-ikhedut-subsidy": {
+      "name": "గుజరాత్ ఐ-ఖేడుట్ అగ్రికల్చర్ మెషినరీ & ఇరిగేషన్ సబ్సిడీ",
+      "benefits": "iKhedut ద్వారా ట్రాక్టర్లు, యంత్రాలు మరియు సూక్ష్మ సేద్యంపై 40-50% సబ్సిడీ.",
+      "description": "నమోదిత గుజరాత్ రైతులకు ట్రాక్టర్లు, పవర్ టిల్లర్లు, రోటవేటర్లు, డ్రిప్/స్ప్రింక్లర్ ఇరిగేషన్, గ్రీన్‌హౌస్‌లు మరియు నిల్వ నిర్మాణాలపై 40-50% ఆర్థిక సబ్సిడీని అందించే గుజరాత్ ప్రధాన రైతు పోర్టల్ పథకం."
+    },
+    "gujarat-mukhyamantri-kisan-sahay": {
+      "name": "గుజరాత్ ముఖ్యమంత్రి కిసాన్ సహాయ్ యోజన",
+      "benefits": "జీరో ప్రీమియంతో హెక్టార్‌కు రూ. 25,000 వరకు పంట నష్టపరిహారం (4 హెక్టార్లకు గరిష్టంగా రూ. 1,00,000).",
+      "description": "కరువు, అధిక వర్షాలు లేదా అసమయ వర్షాలను ఎదుర్కొంటున్న గుజరాత్ ఖరీఫ్ రైతుల కోసం జీరో-ప్రీమియం రాష్ట్ర పంట నష్టపరిహార పథకం. 33-60% నష్టానికి హెక్టార్‌కు ₹20,000 మరియు >60% పంట నష్టానికి హెక్టార్‌కు ₹25,000 (4 హెక్టార్ల వరకు) అందిస్తుంది."
+    },
+    "maharashtra-namo-shetkari": {
+      "name": "మహారాష్ట్ర నమో షెత్కారి మహాసన్మాన్ నిధి యోజన",
+      "benefits": "అదనపు రాష్ట్ర DBT టాప్-అప్ రూ. 6,000/సంవత్సరానికి (PM-KISAN తో కలిపి మొత్తం రూ. 12,000/సంవత్సరానికి).",
+      "description": "మహారాష్ట్ర ప్రభుత్వం నుండి PM-KISAN అర్హత గల రైతులకు నేరుగా అదనంగా సంవత్సరానికి ₹6,000 (₹2,000 చొప్పున 3 సమాన విడతలలో) అందిస్తుంది. దీనితో మొత్తం వార్షిక ప్రత్యక్ష ఆదాయ మద్దతు సంవత్సరానికి ₹12,000కి చేరుకుంటుంది."
+    },
+    "maharashtra-mahadbt-krishi": {
+      "name": "మహారాష్ట్ర మహాDBT కృషి & ఫారం పాండ్ సబ్సిడీ",
+      "benefits": "సూక్ష్మ సేద్యం, వ్యవసాయ కుంటలు మరియు యంత్రాలపై 50-80% DBT సబ్సిడీ.",
+      "description": "బిందు/తుంపర సేద్యం, వ్యవసాయ కుంటలు (షెత్ తలే), పాలీహౌస్‌లు, వ్యవసాయ యంత్రాలు మరియు సోలార్ పంపులపై 50% నుండి 80% సబ్సిడీని అందించే సింగిల్-విండో మహారాష్ట్ర వ్యవసాయ DBT పోర్టల్."
+    },
+    "karnataka-raitha-shakti": {
+      "name": "కర్ణాటక కృషి భాగ్య & రైతు శక్తి పథకం",
+      "benefits": "వ్యవసాయ కుంటలు, పాలిథీన్ లైనింగ్, పంప్ సెట్లు & సూక్ష్మ సేద్యంపై 80-90% సబ్సిడీ.",
+      "description": "వర్షాధార వ్యవసాయ కుంటలు (కృషి హొండ), డీజిల్ పంప్ సెట్లు మరియు సూక్ష్మ సేద్యం కోసం 80-90% సబ్సిడీని అందించే కర్ణాటక మెట్ట ప్రాంత రైతు మద్దతు పథకం. FRUITS రైతు పోర్టల్ ద్వారా ఇంధన/యాంత్రికరణ సహాయం నమోదు చేయబడుతుంది."
+    },
+    "karnataka-yashasvini-health": {
+      "name": "కర్ణాటక యశస్విని సహకార రైతు ఆరోగ్య పథకం",
+      "benefits": "రైతు కుటుంబానికి సంవత్సరానికి రూ. 5,00,000 వరకు క్యాష్‌లెస్ వైద్య & శస్త్రచికిత్స కవరేజ్.",
+      "description": "కర్ణాటకలోని నెట్‌వర్క్ ఆసుపత్రులలో గ్రామీణ సహకార సంఘ రైతు సభ్యుల కోసం కుటుంబానికి సంవత్సరానికి ₹5,00,000 వరకు క్యాష్‌లెస్ హెల్త్‌కేర్ మరియు సర్జికల్ ఇన్సూరెన్స్ కవరేజ్."
+    },
+    "mp-mukhyamantri-kisan-kalyan": {
+      "name": "ఎంపీ ముఖ్యమంత్రి కిసాన్ కళ్యాణ్ యోజన",
+      "benefits": "అదనపు రాష్ట్ర DBT రూ. 6,000/సంవత్సరానికి (PM-KISAN తో కలిపి మొత్తం రూ. 12,000/సంవత్సరానికి).",
+      "description": "మధ్యప్రదేశ్‌లోని PM-KISAN లబ్ధిదారులకు మధ్యప్రదేశ్ ప్రభుత్వం నుండి నేరుగా రూ. 2,000 చొప్పున మూడు విడతలలో సంవత్సరానికి రూ. 6,000 అందిస్తుంది. దీని ద్వారా రైతులకు సంవత్సరానికి రూ. 12,000 సంయుక్త ఆదాయ మద్దతు లభిస్తుంది."
+    },
+    "mp-krishi-yantra-anudan": {
+      "name": "ఎంపీ ఇ-కృషి యంత్ర అనుదాన్ యోజన",
+      "benefits": "వ్యవసాయ యంత్రాలు మరియు సేద్యపు పరికరాలపై 40-50% సబ్సిడీ.",
+      "description": "ఆన్‌లైన్ లాటరీ ద్వారా సీడ్ డ్రిల్స్, రోటవేటర్లు, త్రెషర్లు, పవర్ వీడర్లు, స్ప్రింక్లర్లు మరియు ఇరిగేషన్ పైప్‌లైన్‌లపై 40-50% ఆర్థిక గ్రాంట్‌ను అందించే మధ్యప్రదేశ్ వ్యవసాయ యాంత్రికరణ సబ్సిడీ పథకం."
+    },
+    "up-krishi-yantra-solar": {
+      "name": "యూపీ కృషి యంత్ర & సోలార్ పంప్ సబ్సిడీ (యూపీ అగ్రికల్చర్)",
+      "benefits": "వ్యవసాయ యంత్రాలపై 40-50% సబ్సిడీ + సోలార్ పంపులపై 60% సబ్సిడీ.",
+      "description": "వ్యవసాయ యంత్రాలపై 40-50% సబ్సిడీ, ఫామ్ మెషినరీ బ్యాంకులు/FPOలకు 80% వరకు మరియు సోలార్ ఇరిగేషన్ పంపులపై 60% సబ్సిడీని అందించే ఉత్తర ప్రదేశ్ DBT వ్యవసాయ పోర్టల్."
+    },
+    "up-krishak-durghatna-kalyan": {
+      "name": "యూపీ ముఖ్యమంత్రి కృషక్ దుర్ఘటన కళ్యాణ్ యోజన",
+      "benefits": "రైతులు, కౌలుదారులు & కూలీల కోసం రూ. 5,00,000 వరకు ప్రమాద పరిహారం.",
+      "description": "ప్రమాదవశాత్తు మరణం లేదా శాశ్వత వైకల్యం సంభవించినప్పుడు ఉత్తర ప్రదేశ్ రైతులు, కౌలుదారులు (బటైదార్లు) మరియు 18-70 సంవత్సరాల వయస్సు గల వ్యవసాయ కూలీల కుటుంబాలకు రూ. 5,00,000 వరకు ఆర్థిక పరిహారం అందించే సామాజిక భద్రతా ప్రమాద బీమా."
+    },
+    "punjab-crm-machinery": {
+      "name": "పంజాబ్ క్రాప్ రెసిడ్యూ మేనేజ్‌మెంట్ (CRM) మెషినరీ సబ్సిడీ",
+      "benefits": "గడ్డి నిర్వహణ యంత్రాలపై వ్యక్తిగత రైతులకు 50% / సహకార సంఘాలకు 80% సబ్సిడీ.",
+      "description": "వరి గడ్డిని కాల్చకుండా నిర్వహించడానికి హ్యాపీ సీడర్, సూపర్ ఎస్‌ఎంఎస్, స్మార్ట్ సీడర్, మల్చర్ మరియు బేలర్‌లను కొనుగోలు చేయడానికి పంజాబ్ వ్యక్తిగత రైతులకు 50% సబ్సిడీ మరియు సహకార సంఘాలు/FPOలు/పంచాయతీలకు 80% సబ్సిడీని అందిస్తుంది."
+    },
+    "punjab-free-power-tubewell": {
+      "name": "పంజాబ్ ఉచిత వ్యవసాయ ట్యూబ్‌వెల్ విద్యుత్ & సూక్ష్మ సేద్యం",
+      "benefits": "ఉచిత వ్యవసాయ ట్యూబ్‌వెల్ విద్యుత్ + సూక్ష్మ సేద్యంపై 80% వరకు సబ్సిడీ.",
+      "description": "పంజాబ్‌లోని వ్యవసాయ సేద్యపు ట్యూబ్‌వెల్ కనెక్షన్‌ల కోసం 100% రాష్ట్ర సబ్సిడీతో కూడిన విద్యుత్‌ను మరియు బిందు/తుంపర నీటి ఆదా వ్యవస్థలపై 80% వరకు సబ్సిడీని అందిస్తుంది."
+    },
+    "tn-uzhavar-free-power": {
+      "name": "తమిళనాడు ఉచిత వ్యవసాయ విద్యుత్ & 100% సూక్ష్మ సేద్య సబ్సిడీ",
+      "benefits": "చిన్న/సన్నకారు రైతులకు ఉచిత వ్యవసాయ విద్యుత్ + 100% డ్రిప్/స్ప్రింక్లర్ సబ్సిడీ.",
+      "description": "ఉழவன் / TNAgrisnet పోర్టల్ ద్వారా తమిళనాడు ఉచిత వ్యవసాయ విద్యుత్ కనెక్షన్‌లు (TANGEDCO) మరియు చిన్న & సన్నకారు రైతులకు బిందు/తుంపర సూక్ష్మ సేద్యంపై 100% సబ్సిడీని (ఇతర రైతులకు 75%) అందిస్తుంది."
+    },
+    "tn-kalaignar-agri-dev": {
+      "name": "తమిళనాడు కళైజ్ఞర్ ఆల్ విలేజ్ ఇంటిగ్రేటెడ్ అగ్రి డెవలప్‌మెంట్ (KAVIADP)",
+      "benefits": "భూమి పునరుద్ధరణ, ఉద్యానవన కిట్లు, వ్యవసాయ కుంటలు & సబ్సిడీ వ్యవసాయ పరికరాలు.",
+      "description": "తమిళనాడులో సమగ్ర గ్రామీణ వ్యవసాయ మద్దతు కింద బీడు భూముల పునరుద్ధరణ, ఉచిత కొబ్బరి & ఉద్యానవన మొక్కలు, వ్యవసాయ కుంటలు, సోలార్ పంపులు మరియు సబ్సిడీ పవర్ టిల్లర్లు అందించబడతాయి."
+    },
+    "ap-annadata-sukhibhava": {
+      "name": "ఆంధ్రప్రదేశ్ అన్నదాత సుఖీభవ (రైతు పెట్టుబడి మద్దతు)",
+      "benefits": "DBT ద్వారా గరిష్టంగా రూ. 20,000/సంవత్సరానికి సంయుక్త పెట్టుబడి మద్దతు (రాష్ట్రం + PM-KISAN).",
+      "description": "ఆంధ్రప్రదేశ్‌లోని అర్హత కలిగిన భూమి ఉన్న మరియు కౌలు రైతు కుటుంబాలకు విత్తనాలు, ఎరువులు మరియు పంట ఇన్‌పుట్ ఖర్చుల కోసం సంవత్సరానికి రూ. 20,000 వరకు (PM-KISAN వాటాతో సహా) ప్రత్యక్ష వార్షిక ఆర్థిక పెట్టుబడి మద్దతును అందిస్తుంది."
+    },
+    "ap-free-crop-insurance": {
+      "name": "ఆంధ్రప్రదేశ్ పంట బీమా & సున్నా వడ్డీ పంట రుణం",
+      "benefits": "ఇ-క్రాప్ లિંక్డ్ బీమా రక్షణ + రూ. 1 లక్ష వరకు సమయానికి చెల్లించే రుణాలపై 0% వడ్డీ.",
+      "description": "రైతు భరోసా కేంద్రాల (RBKs) ద్వారా ఆంధ్రప్రదేశ్ రైతులకు ఇ-క్రాప్ లింక్డ్ పంట బీమా కవరేజ్ మరియు సమయానికి చెల్లించే రూ. 1,00,000 వరకు పంట రుణాలపై సున్నా వడ్డీ రీయింబర్స్‌మెంట్‌ను అందిస్తుంది."
+    },
+    "wb-krishak-bandhu": {
+      "name": "పశ్చిమ బెంగాల్ కృషక్ బంధు (నటున్) పథకం",
+      "benefits": "రూ. 4,000–రూ. 10,000/సంవత్సరానికి ప్రత్యక్ష నగదు మద్దతు + రూ. 2,00,000 జీవిత బీమా కవరేజ్.",
+      "description": "పశ్చిమ బెంగాల్ ప్రధాన పథకం కింద సంవత్సరానికి రూ. 10,000 (>=1 ఎకరం ఉంటే) లేదా రూ. 4,000 (<1 ఎకరం ఉంటే) రెండు ఖరీఫ్ & రబీ సీజనల్ విడతలుగా అందిస్తారు. అలాగే 18-60 సంవత్సరాల వయస్సు గల నమోదిత రైతులకు రూ. 2,00,000 మరణ ప్రయోజనం లభిస్తుంది."
+    },
+    "wb-bangla-shasya-bima": {
+      "name": "పశ్చిమ బెంగాల్ బాంగ్లా శస్య బీమా (BSB) ఉచిత పంట బీమా",
+      "benefits": "జీరో రైతు ప్రీమియం — ఖరీఫ్ & రబీ పంటలకు 100% రాష్ట్ర ప్రభుత్వంచే చెల్లించబడే పంట బీమా.",
+      "description": "వరి, బంగాళదుంప, ఆవాలు మరియు పప్పుధాన్యాలతో సహా నోటిఫై చేయబడిన ఖరీఫ్ మరియు రబీ పంటలకు రైతుల తరపున పూర్తి ప్రీమియంను పశ్చిమ బెంగాల్ ప్రభుత్వమే చెల్లించే 100% రాష్ట్ర ప్రభుత్వ నిధులతో కూడిన పంట బీమా పథకం."
+    }
   },
-  "free-boring-tubewell": {
-    "name": "મફત બોરિંગ / ટ્યુબવેલ યોજના",
-    "benefits": "ડ્રિલિંગ, કેસિંગ અને પંપ સેટ સહિત મફત ટ્યુબવેલ સ્થાપના.",
-    "description": "રાજસ્થાનના SC/ST અને નાના/સીમાંત ખેડૂતોને સિંચાઈ માટે મફત બોરિંગ અને ટ્યુબવેલની સુવિધા."
-  },
-  "agri-equipment-subsidy": {
-    "name": "કૃષિ ઉપકરણ સબસિડી યોજના",
-    "benefits": "કૃષિ મશીનરી અને સાધનો પર 40-50% સબસિડી.",
-    "description": "ટ્રેક્ટર, પાવર ટિલર, હાર્વેસ્ટર અને અન્ય ખેતીના સાધનો ખરીદવા માટે રાજસ્થાન સરકારની સબસિડી."
-  },
-  "tanka-nirman-yojana": {
-    "name": "ટાંકા નિર્માણ યોજના",
-    "benefits": "ટાંકા નિર્માણ માટે પૂર્ણ આર્થિક સહાય (₹1,40,000 સુધી).",
-    "description": "રાજસ્થાનના રણ વિસ્તારોમાં વરસાદી પાણીના સંગ્રહ માટે ભૂગર્ભ ટાંકા બનાવવા આર્થિક સહાય."
-  },
-  "kisan-mitra-urja": {
-    "name": "કિસાન મિત્ર ઊર્જા યોજના",
-    "benefits": "દર મહિને ₹1,000 વીજળી બિલ સબસિડી (₹12,000/વર્ષ).",
-    "description": "રાજસ્થાનના મીટરવાળા કૃષિ વીજ ગ્રાહકોને સિંચાઈ પંપના વીજળી ખર્ચમાં રાહત."
-  },
-  "enam": {
-    "name": "રાષ્ટ્રીય કૃષિ બજાર (eNAM)",
-    "benefits": "ઓનલાઇન વેપાર પ્લેટફોર્મ. સારા ભાવ અને સીધી ચુકવણી.",
-    "description": "દેશભરની મંડીઓને જોડતું ઓનલાઇન ટ્રેડિંગ પોર્ટલ જ્યાં ખેડૂતો સીધો પાક વેચી શકે છે."
-  },
-  "pm-kusum-solar": {
-    "name": "PM-KUSUM સોલર પંપ યોજના",
-    "benefits": "સોલર સિંચાઈ પંપ પર 60% સબસિડી + ખેડૂતનો માત્ર 10% ફાળો.",
-    "description": "ખેતી માટે 3 HP થી 7.5 HP સોલર પંપ લગાવવા માટે 60% સરકારી સબસિડી અને 30% બેંક લોન."
-  },
-  "chiranjeevi-swasthya": {
-    "name": "મુખ્યમંત્રી આયુષ્માન આરોગ્ય (ચિરંજીવી) યોજના",
-    "benefits": "દર વર્ષે ₹25 લાખ સુધી કેશલેસ સારવાર + ₹10 લાખ અકસ્માત વીમો.",
-    "description": "રાજસ્થાનના પરિવારો માટે સરકારી અને ખાનગી હોસ્પિટલોમાં ₹25 લાખ સુધી મફત સારવાર."
-  },
-  "pmay-gramin": {
-    "name": "પ્રધાનમંત્રી આવાસ યોજના - ગ્રામીણ (PMAY-G)",
-    "benefits": "પાકા ઘર માટે ₹1,20,000 સહાય + ₹12,000 શૌચાલય + મનરેગા વેતન.",
-    "description": "ગ્રામીણ બેઘર અને કાચા મકાનમાં રહેતા પરિવારોને પાકું ઘર બનાવવા આર્થિક સહાય."
-  },
-  "rajasthan-pension": {
-    "name": "રાજસ્થાન સામાજિક સુરક્ષા પેન્શન યોજના",
-    "benefits": "દર મહિને ₹1,150 થી ₹1,500 સીધા બેંક ખાતામાં પેન્શન.",
-    "description": "વૃદ્ધો, વિધવા બહેનો અને દિવ્યાંગ વ્યક્તિઓ માટે રાજસ્થાન સરકારની માસિક પેન્શન યોજના."
-  },
-  "lado-protsahan": {
-    "name": "રાજસ્થાન લાડો પ્રોત્સાહન યોજના",
-    "benefits": "દીકરીના જન્મ અને શિક્ષણ માટે 7 હપ્તામાં કુલ ₹1,00,000 નો બોન્ડ.",
-    "description": "રાજસ્થાનમાં પાત્ર પરિવારમાં દીકરીના જન્મથી ગ્રેજ્યુએશન સુધી કુલ ₹1 લાખની આર્થિક સહાય."
-  },
-  "jan-aadhaar-card": {
-    "name": "રાજસ્થાન જન આધાર યોજના",
-    "benefits": "એક કાર્ડથી રાજસ્થાનની તમામ સબસિડી, પેન્શન અને ઈ-મિત્ર સેવાઓ.",
-    "description": "રાજસ્થાનના પરિવારો માટે ફરજિયાત ઓળખ કાર્ડ જે તમામ DBT અને સરકારી લાભો સાથે જોડાયેલ છે."
-  }
-};
-
-export const SCHEME_PA_TRANSLATIONS: Record<string, LocalizedSchemeText> = {
-  "pm-kisan": {
-    "name": "PM-KISAN ਸਨਮਾਨ ਨਿਧੀ",
-    "benefits": "ਸਾਲਾਨਾ ₹6,000 (₹2,000 ਦੀਆਂ 3 ਕਿਸ਼ਤਾਂ) ਸਿੱਧੇ ਬੈਂਕ ਖਾਤੇ ਵਿੱਚ",
-    "description": "ਇਸ ਸਕੀਮ ਤਹਿਤ ਯੋਗ ਕਿਸਾਨ ਪਰਿਵਾਰਾਂ ਨੂੰ ਹਰ ਸਾਲ ₹6,000, ₹2,000 ਦੀਆਂ ਤਿੰਨ ਬਰਾਬਰ ਕਿਸ਼ਤਾਂ ਵਿੱਚ, ਸਿੱਧੇ ਉਨ੍ਹਾਂ ਦੇ ਬੈਂਕ ਖਾਤਿਆਂ ਵਿੱਚ ਮਿਲਦੇ ਹਨ। ਜ਼ਮੀਨ ਦੇ ਮਾਲਕ ਸਾਰੇ ਕਿਸਾਨ ਪਰਿਵਾਰ ਇਸ ਯੋਗ ਹਨ।"
-  },
-  "pm-fasal-bima": {
-    "name": "PM ਫਸਲ ਬੀਮਾ ਯੋਜਨਾ",
-    "benefits": "ਘੱਟ ਪ੍ਰੀਮੀਅਮ 'ਤੇ ਫਸਲ ਦਾ ਬੀਮਾ (ਖ਼ਰੀਫ਼ ਲਈ 2%, ਰਾਬੀ ਲਈ 1.5%)। ਫਸਲ ਦੇ ਨੁਕਸਾਨ 'ਤੇ ਪੂਰਾ ਦਾਅਵਾ।",
-    "description": "ਕੁਦਰਤੀ ਆਫ਼ਤਾਂ, ਕੀੜਿਆਂ ਅਤੇ ਬਿਮਾਰੀਆਂ ਕਾਰਨ ਫਸਲ ਦੇ ਨੁਕਸਾਨ ਵਿਰੁੱਧ ਕਵਰੇਜ ਪ੍ਰਦਾਨ ਕਰਨ ਵਾਲੀ ਵਿਆਪਕ ਫਸਲ ਬੀਮਾ ਯੋਜਨਾ। ਕਿਸਾਨ ਨਾਮਾਤਰ ਪ੍ਰੀਮੀਅਮ ਅਦਾ ਕਰਦੇ ਹਨ - ਖ਼ਰੀਫ਼ ਲਈ 2%, ਰਾਬੀ ਫਸਲਾਂ ਲਈ 1.5%।"
-  },
-  "kisan-credit-card": {
-    "name": "ਕਿਸਾਨ ਕ੍ਰੈਡਿਟ ਕਾਰਡ (KCC)",
-    "benefits": "4% ਵਿਆਜ 'ਤੇ ₹3 ਲੱਖ ਤੱਕ ਦਾ ਕਰਜ਼ਾ। ₹1.6 ਲੱਖ ਤੱਕ ਕੋਈ জামਾਨਤ ਨਹੀਂ।",
-    "description": "ਸਬਸਿਡੀ ਵਾਲੀਆਂ ਵਿਆਜ ਦਰਾਂ (ਸਮੇਂ ਸਿਰ ਅਦਾਇਗੀ ਨਾਲ 4% ਪ੍ਰਤੀ ਸਾਲ) 'ਤੇ ਕਿਸਾਨਾਂ ਨੂੰ ਛੋਟੇ ਸਮੇਂ ਦਾ ਕਰਜ਼ਾ ਪ੍ਰਦਾਨ ਕਰਦਾ ਹੈ। ਫਸਲ ਦੀ ਪੈਦਾਵਾਰ, ਵਾਢੀ ਤੋਂ ਬਾਅਦ ਦੇ ਖਰਚਿਆਂ ਅਤੇ ਖੇਤ ਦੀ ਸਾਂਭ-ਸੰਭਾਲ ਲਈ ₹3 ਲੱਖ ਤੱਕ ਦੀ ਕ੍ਰੈਡਿਟ ਸੀਮਾ।"
-  },
-  "pm-krishi-sinchai": {
-    "name": "PM ਕ੍ਰਿਸ਼ੀ ਸਿंचाई ਯੋਜਨਾ",
-    "benefits": "ਸੂਖਮ ਸਿੰਚਾਈ 'ਤੇ ਛੋਟੇ/ਸੀਮਾਂਤ ਕਿਸਾਨਾਂ ਲਈ 55% ਸਬਸਿਡੀ, ਦੂਜਿਆਂ ਲਈ 45%",
-    "description": "ਡ੍ਰਿਪ ਅਤੇ ਸਪ੍ਰਿੰਕਲਰ ਸਿੰਚਾਈ ਸਮੇਤ ਸੂਖਮ ਸਿੰਚਾਈ ਪ੍ਰਣਾਲੀਆਂ ਲਈ ਸਬਸਿਡੀ ਪ੍ਰਦਾਨ ਕਰਦਾ ਹੈ। \"ਹਰ ਖੇਤ ਕੋ ਪਾਨੀ\" ਦੇ ਨਾਰੇ ਤਹਿਤ ਪਾਣੀ ਦੀ ਵਰਤੋਂ ਦੀ ਕੁਸ਼ਲਤਾ ਨੂੰ ਸੁਧਾਰਨਾ ਹੈ।"
-  },
-  "soil-health-card": {
-    "name": "ਮਿੱਟੀ ਸਿਹਤ ਕਾਰਡ ਯੋਜਨਾ",
-    "benefits": "ਮੁਫ਼ਤ ਮਿੱਟੀ ਦੀ ਜਾਂਚ ਅਤੇ ਸਿਹਤ ਕਾਰਡ। ਅਨੁਕੂਲਿਤ ਖਾਦ ਦੀਆਂ ਸਿਫ਼ਾਰਸ਼ਾਂ।",
-    "description": "ਹਰ ਕਿਸਾਨ ਨੂੰ ਮੁਫ਼ਤ ਮਿੱਟੀ ਦੀ ਜਾਂਚ ਅਤੇ ਮਿੱਟੀ ਸਿਹਤ ਕਾਰਡ ਪ੍ਰਦਾਨ ਕਰਦਾ ਹੈ। ਉਤਪਾਦਕਤਾ ਨੂੰ ਸੁਧਾਰਨ ਅਤੇ ਇਨਪੁਟ ਲਾਗਤਾਂ ਨੂੰ ਘਟਾਉਣ ਲਈ ਕਾਰਡ 'ਤੇ ਪੌਸ਼ਟਿਕ ਤੱਤਾਂ ਅਤੇ ਖਾਦਾਂ ਬਾਰੇ ਫਸਲ-ਵਾਰ ਸਿਫ਼ਾਰਸ਼ਾਂ ਹੁੰਦੀਆਂ ਹਨ।"
-  },
-  "mukhyamantri-krishak-sathi": {
-    "name": "ਮੁੱਖ ਮੰਤਰੀ ਕ੍ਰਿਸ਼ਕ ਸਾਥੀ ਯੋਜਨਾ",
-    "benefits": "ਖੇਤੀਬਾੜੀ ਹਾਦਸਿਆਂ ਲਈ ₹5,000 ਤੋਂ ₹2,00,000 ਤੱਕ ਦਾ ਮੁਆਵਜ਼ਾ।",
-    "description": "ਰਾਜਸਥਾਨ ਰਾਜ ਦੀ ਸਕੀਮ ਜੋ ਖੇਤੀਬਾੜੀ ਗਤੀਵਿਧੀਆਂ ਦੌਰਾਨ ਹਾਦਸੇ, ਮੌਤ, ਜਾਂ ਸਥਾਈ ਅਪਾਹਜਤਾ ਦੀ ਸਥਿਤੀ ਵਿੱਚ ਕਿਸਾਨਾਂ ਅਤੇ ਖੇਤੀ ਮਜ਼ਦੂਰਾਂ ਨੂੰ ₹5,000 ਤੋਂ ₹2,00,000 ਤੱਕ ਦੀ ਵਿੱਤੀ ਸਹਾਇਤਾ ਪ੍ਰਦਾਨ ਕਰਦੀ ਹੈ।"
-  },
-  "vishwakarma-kamgar-kalyan": {
-    "name": "ਵਿਸ਼ਵਕਰਮਾ ਕਾਮਗਾਰ ਕਲਿਆਣ ਯੋਜਨਾ",
-    "benefits": "ਟੂਲਕਿੱਟਾਂ ਲਈ ₹5,000 + ਹੁਨਰ ਸਿਖਲਾਈ ਲਈ ₹10,000",
-    "description": "ਰਾਜਸਥਾਨ ਦੀ ਯੋਜਨਾ ਜੋ ਰਵਾਇਤੀ ਕਿੱਤਿਆਂ ਵਿੱਚ ਸ਼ਾਮਲ ਕਾਰੀਗਰਾਂ, ਦਸਤਕਾਰਾਂ ਅਤੇ ਛੋਟੇ ਕਿਸਾਨਾਂ ਨੂੰ ਟੂਲਕਿੱਟਾਂ ਦੀ ਖਰੀਦ ਲਈ ₹5,000 ਅਤੇ ਹੁਨਰ ਸਿਖਲਾਈ ਲਈ ₹10,000 ਤੱਕ ਪ੍ਰਦਾਨ ਕਰਦੀ ਹੈ।"
-  },
-  "free-boring-tubewell": {
-    "name": "ਮੁਫ਼ਤ ਬੋਰਿੰਗ / ਟਿਊਬਵੈੱਲ ਯੋਜਨਾ",
-    "benefits": "ਡ੍ਰਿਲਿੰਗ, ਕੇਸਿੰਗ ਅਤੇ ਪੰਪ ਸੈੱਟ ਸਮੇਤ ਮੁਫ਼ਤ ਟਿਊਬਵੈੱਲ ਇੰਸਟਾਲੇਸ਼ਨ।",
-    "description": "ਰਾਜਸਥਾਨ ਸਰਕਾਰ ਐਸ.ਸੀ./ਐਸ.ਟੀ. ਅਤੇ ਛੋਟੇ/ਸੀਮਾਂਤ ਕਿਸਾਨਾਂ ਨੂੰ ਮੁਫ਼ਤ ਬੋਰਿੰਗ ਅਤੇ ਟਿਊਬਵੈੱਲ ਇੰਸਟਾਲੇਸ਼ਨ ਪ੍ਰਦਾਨ ਕਰਦੀ ਹੈ। ਸਿੰਚਾਈ ਦੇ ਉਦੇਸ਼ਾਂ ਲਈ ਡ੍ਰਿਲਿੰਗ, ਕੇਸਿੰਗ ਪਾਈਪ ਅਤੇ ਪੰਪ ਸੈੱਟ ਦੇ ਖਰਚਿਆਂ ਨੂੰ ਕਵਰ ਕਰਦਾ ਹੈ।"
-  },
-  "agri-equipment-subsidy": {
-    "name": "ਖੇਤੀਬਾੜੀ ਉਪਕਰਣ ਸਬਸਿਡੀ ਯੋਜਨਾ",
-    "benefits": "ਖੇਤੀਬਾੜੀ ਮਸ਼ੀਨਰੀ ਅਤੇ ਉਪਕਰਣਾਂ 'ਤੇ 40-50% ਸਬਸਿਡੀ।",
-    "description": "ਰਾਜਸਥਾਨ ਕਿਸਾਨਾਂ ਨੂੰ ਉਨ੍ਹਾਂ ਦੇ ਖੇਤੀ ਤਰੀਕਿਆਂ ਨੂੰ ਆਧੁਨਿਕ ਬਣਾਉਣ ਵਿੱਚ ਮਦਦ ਕਰਨ ਲਈ ਟਰੈਕਟਰਾਂ, ਪਾਵਰ ਟਿੱਲਰਾਂ, ਹਾਰਵੈਸਟਰਾਂ ਅਤੇ ਹੋਰ ਖੇਤੀਬਾੜੀ ਉਪਕਰਣਾਂ ਦੀ ਖਰੀਦ 'ਤੇ 40-50% ਸਬਸਿਡੀ ਪ੍ਰਦਾਨ ਕਰਦਾ ਹੈ।"
-  },
-  "tanka-nirman-yojana": {
-    "name": "ਟੰਕਾ ਨਿਰਮਾਣ ਯੋਜਨਾ",
-    "benefits": "ਟੰਕਾ ਉਸਾਰੀ ਲਈ ਪੂਰੀ ਵਿੱਤੀ ਸਹਾਇਤਾ (₹1,40,000 ਤੱਕ)।",
-    "description": "ਰਾਜਸਥਾਨ ਦੇ ਮਾਰੂਥਲੀ ਖੇਤਰਾਂ ਵਿੱਚ ਭੂਮੀਗਤ ਪਾਣੀ ਸੰਭਾਲਣ ਵਾਲੀਆਂ ਟੈਂਕੀਆਂ (ਟੰਕਾ) ਦੀ ਉਸਾਰੀ ਲਈ ਵਿੱਤੀ ਸਹਾਇਤਾ ਪ੍ਰਦਾਨ ਕਰਦੀ ਹੈ। ਕਿਸਾਨਾਂ ਨੂੰ ਖੁਸ਼ਕ ਮੌਸਮ ਦੌਰਾਨ ਸਿੰਚਾਈ ਅਤੇ ਪੀਣ ਲਈ ਮੀਂਹ ਦੇ ਪਾਣੀ ਨੂੰ ਸਟੋਰ ਕਰਨ ਵਿੱਚ ਮਦਦ ਕਰਦਾ ਹੈ।"
-  },
-  "kisan-mitra-urja": {
-    "name": "ਕਿਸਾਨ ਮਿੱਤਰ ਊਰਜਾ ਯੋਜਨਾ",
-    "benefits": "₹1,000/ਮਹੀਨਾ ਬਿਜਲੀ ਸਬਸਿਡੀ (₹12,000/ਸਾਲ)।",
-    "description": "ਰਾਜਸਥਾਨ ਦੀ ਯੋਜਨਾ ਜੋ ਮੀਟਰ ਵਾਲੇ ਖੇਤੀਬਾੜੀ ਖਪਤਕਾਰਾਂ ਨੂੰ ₹1,000 ਪ੍ਰਤੀ ਮਹੀਨਾ ਬਿਜਲੀ ਸਬਸਿਡੀ ਪ੍ਰਦਾਨ ਕਰਦੀ ਹੈ। ਕਿਸਾਨਾਂ ਨੂੰ ਸਿੰਚਾਈ ਪੰਪਾਂ ਲਈ ਵਰਤੀ ਜਾਣ ਵਾਲੀ ਬਿਜਲੀ ਦੀ ਲਾਗਤ ਨੂੰ ਘਟਾਉਣ ਵਿੱਚ ਮਦਦ ਕਰਦੀ ਹੈ।"
-  },
-  "enam": {
-    "name": "ਰਾਸ਼ਟਰੀ ਖੇਤੀਬਾੜੀ ਬਾਜ਼ਾਰ (eNAM)",
-    "benefits": "ਆਨਲਾਈਨ ਵਪਾਰ ਪਲੇਟਫਾਰਮ। ਬਿਹਤਰ ਕੀਮਤਾਂ। ਪਾਰਦਰਸ਼ੀ ਬੋਲੀ। ਸਿੱਧੀ ਅਦਾਇਗੀ।",
-    "description": "ਰਾਜਾਂ ਵਿੱਚ APMC ਨੂੰ ਜੋੜਨ ਵਾਲਾ ਪੈਨ-ਇੰਡੀਆ ਇਲੈਕਟ੍ਰਾਨਿਕ ਵਪਾਰ ਪੋਰਟਲ। ਕਿਸਾਨਾਂ ਨੂੰ ਦੇਸ਼ ਭਰ ਦੇ ਖਰੀਦਦਾਰਾਂ ਨੂੰ ਆਪਣੀ ਉਪਜ ਆਨਲਾਈਨ ਵੇਚਣ ਦੀ ਆਗਿਆ ਦਿੰਦਾ ਹੈ, ਜਿਸ ਨਾਲ ਬਿਹਤਰ ਕੀਮਤ ਦੀ ਖੋਜ ਅਤੇ ਪਾਰਦਰਸ਼ੀ ਲੈਣ-ਦੇਣ ਯਕੀਨੀ ਹੁੰਦਾ ਹੈ।"
-  },
-  "pm-kusum-solar": {
-    "name": "PM-KUSUM ਸੋਲਰ ਪੰಂਪ ਯੋਜਨਾ",
-    "benefits": "ਸੋਲਰ ਸਿੰਚਾਈ ਪੰਪਾਂ 'ਤੇ 60% ਸਬਸਿਡੀ + ਸਿਰਫ਼ 10% ਪਹਿਲਾਂ ਤੋਂ ਕਿਸਾਨ ਦਾ ਯੋਗਦਾਨ।",
-    "description": "ਸਟੈਂਡਅalone ਸੋਲਰ ਐਗਰੀਕਲਚਰ ਪੰਪਾਂ (3 HP ਤੋਂ 7.5 HP) ਨੂੰ ਸਥਾਪਤ ਕਰਨ ਜਾਂ ਬੰਜਰ ਫਾਰਮ ਦੀ ਜ਼ਮੀਨ 'ਤੇ ਸੋਲਰ ਪਲਾਂਟ ਲਗਾਉਣ ਲਈ 60% ਤੱਕ ਸਰਕਾਰੀ ਸਬਸਿਡੀ (30% ਕੇਂਦਰੀ + 30% ਰਾਜਸਥਾਨ ਰਾਜ) ਪਲੱਸ 30% ਬੈਂਕ ਕਰਜ਼ਾ ਪ੍ਰਦਾਨ ਕਰਦਾ ਹੈ।"
-  },
-  "chiranjeevi-swasthya": {
-    "name": "ਮੁੱਖ ਮੰਤਰੀ ਆਯੁਸ਼ਮਾਨ ਆਰੋਗਿਆ (ਚਿਰੰਜੀਵੀ) ਯੋਜਨਾ",
-    "benefits": "₹25 ਲੱਖ/ਸਾਲ ਤੱਕ ਦਾ ਕੈਸ਼ਲੈੱਸ ਇਲਾਜ + ₹10 ਲੱਖ ਦਾ ਹਾਦਸਾ ਬੀਮਾ।",
-    "description": "ਸੂਚੀਬੱਧ ਸਰਕਾਰੀ ਅਤੇ ਪ੍ਰਾਈਵੇਟ ਹਸਪਤਾਲਾਂ ਵਿੱਚ ਪ੍ਰਤੀ ਪਰਿਵਾਰ ਪ੍ਰਤੀ ਸਾਲ ₹25 ਲੱਖ ਤੱਕ ਦਾ ਕੈਸ਼ਲੈੱਸ ਡਾਕਟਰੀ ਇਲਾਜ ਅਤੇ ₹10 ਲੱਖ ਦਾ ਹਾਦਸਾ ਬੀਮਾ ਕਵਰ ਦੀ ਪੇਸ਼ਕਸ਼ ਕਰਨ ਵਾਲੀ ਰਾਜਸਥਾਨ ਦੀ ਪ੍ਰਮੁੱਖ ਸਿਹਤ ਬੀਮਾ ਯੋਜਨਾ।"
-  },
-  "pmay-gramin": {
-    "name": "PM ਆਵਾਸ ਯੋਜਨਾ - ਗ੍ਰਾਮੀਣ (PMAY-G)",
-    "benefits": "₹1,20,000 ਹਾਊਸਿੰਗ ਗ੍ਰਾਂਟ + ₹12,000 ਟਾਇਲਟ ਸਹਾਇਤਾ + MGNREGA ਉਜਰਤਾਂ।",
-    "description": "ਪੇਂਡੂ ਬੇਘਰ ਪਰਿਵਾਰਾਂ ਅਤੇ ਕੱਚੇ/ਖਸਤਾ ਹਾਲ ਘਰਾਂ ਵਿੱਚ ਰਹਿਣ ਵਾਲਿਆਂ ਨੂੰ ਪੱਕਾ ਘਰ ਬਣਾਉਣ ਲਈ ₹1,20,000 (ਮੈਦਾਨੀ ਖੇਤਰਾਂ) ਤੋਂ ₹1,30,000 (ਪਹਾੜੀ/ਔਖੇ ਖੇਤਰਾਂ) ਦੀ ਵਿੱਤੀ ਸਹਾਇਤਾ, ਨਾਲ ਹੀ MGNREGA ਦੀਆਂ 90 ਦਿਨਾਂ ਦੀਆਂ ਮਜ਼ਦੂਰੀਆਂ ਅਤੇ ਟਾਇਲਟ ਬਣਾਉਣ ਲਈ ₹12,000 ਪ੍ਰਦਾਨ ਕਰਦਾ ਹੈ।"
-  },
-  "rajasthan-pension": {
-    "name": "ਰਾਜਸਥਾਨ ਸਮਾਜਿਕ ਸੁਰੱਖਿਆ ਪੈਨਸ਼ਨ ਯੋਜਨਾ",
-    "benefits": "ਸਿੱਧੇ ਬੈਂਕ ਖਾਤੇ ਵਿੱਚ ₹1,150 ਤੋਂ ₹1,500 ਮਾਸਿਕ ਪੈਨਸ਼ਨ।",
-    "description": "ਰਾਜਸਥਾਨ ਦੇ ਸੀਨੀਅਰ ਸਿਟੀਜ਼ਨਾਂ (55+ ਔਰਤਾਂ, 58+ ਪੁਰਸ਼), ਵਿਧਵਾਵਾਂ/ਕੁਆਰੀਆਂ ਔਰਤਾਂ, ਅਪਾਹਜ ਵਿਅਕਤੀਆਂ, ਅਤੇ ਛੋਟੇ/ਸੀਮਾਂਤ ਬਜ਼ੁਰਗ ਕਿਸਾਨਾਂ ਲਈ ਪ੍ਰਤੀ ਮਹੀਨਾ ₹1,150 ਤੋਂ ₹1,500 ਦੀ ਮਾਸਿਕ ਸਿੱਧੀ-ਲਾਭ ਪੈਨਸ਼ਨ।"
-  },
-  "lado-protsahan": {
-    "name": "ਰਾਜਸਥਾਨ ਲਾਡੋ ਪ੍ਰੋਤਸਾਹਨ ਯੋਜਨਾ",
-    "benefits": "ਬੱਚੀ ਲਈ 7 ਸਿੱਖਿਆ ਅਤੇ ਜੀਵਨ ਮੀਲਪੱਥਰਾਂ ਵਿੱਚ ₹1,00,000 ਦਾ ਵਿੱਤੀ ਬਾਂਡ।",
-    "description": "ਰਾਜਸਥਾਨ ਵਿੱਚ ਕਿਸੇ ਗਰੀਬ/ਯੋਗ ਪਰਿਵਾਰ ਵਿੱਚ ਪੈਦਾ ਹੋਈ ਹਰ ਬੱਚੀ ਲਈ ₹1,00,000 ਦਾ ਬਚਤ ਬਾਂਡ ਪ੍ਰਦਾਨ ਕਰਦਾ ਹੈ, ਜੋ ਜਨਮ ਤੋਂ ਲੈ ਕੇ 6ਵੀਂ, 9ਵੀਂ, 10ਵੀਂ, 12ਵੀਂ, ਗ੍ਰੈਜੂਏਸ਼ਨ ਅਤੇ 21 ਸਾਲ ਦੀ ਉਮਰ ਤੱਕ 7 ਮੀਲਪੱਥਰਾਂ ਵਿੱਚ ਵੰਡਿਆ ਜਾਂਦਾ ਹੈ।"
-  },
-  "jan-aadhaar-card": {
-    "name": "ਰਾਜਸਥਾਨ ਜਨ ਆਧਾਰ ਯੋਜਨਾ",
-    "benefits": "ਸਿੰਗਲ ਫੈਮਲੀ ਕਾਰਡ ਜੋ ਰਾਜਸਥਾਨ ਰਾਜ ਦੇ ਸਾਰੇ DBT, ਸਬਸਿਡੀਆਂ ਅਤੇ ඊ-ਮਿੱਤਰਾ ਸੇਵਾਵਾਂ ਨੂੰ ਅਨਲੌਕ ਕਰਦਾ ਹੈ।",
-    "description": "ਰਾਜਸਥਾਨ ਦੇ ਨਿਵਾਸੀਆਂ ਲਈ ਲਾਜ਼ਮੀ ਪਰਿਵਾਰਕ ਪਛਾਣ ਪੱਤਰ (\"ਇੱਕ ਨੰਬਰ, ਇੱਕ ਕਾਰਡ, ਇੱਕ ਪਛਾਣ\") ਜੋ ਈ-ਮਿੱਤਰਾ ਰਾਹੀਂ ਸਿੱਧੀ ਲਾਭ ਟ੍ਰਾਂਸਫਰ (DBT), ਸਿਹਤ ਬੀਮਾ, ਪੈਨਸ਼ਨ, ਰਾਸ਼ਨ ਅਤੇ ਖੇਤੀਬਾੜੀ ਸਬਸਿਡੀਆਂ ਨੂੰ ਆਸਾਨ ਬਣਾਉਂਦਾ ਹੈ।"
-  }
-};
-
-export const SCHEME_UR_TRANSLATIONS: Record<string, LocalizedSchemeText> = {
-  "pm-kisan": {
-    "name": "پی ایم کسان سمان ندھی",
-    "benefits": "سالانہ 6,000 روپے (2,000 روپے کی 3 قسطیں) براہ راست بینک اکاؤنٹ میں",
-    "description": "اس اسکیم کے تحت اہل کسان خاندانوں کو سالانہ 6,000 روپے 2,000 روپے کی تین مساوی قسطوں میں براہ راست ان کے بینک اکاؤنٹس میں دیے جاتے ہیں۔ زمین کے مالک تمام کسان خاندان اس کے اہل ہیں۔"
-  },
-  "pm-fasal-bima": {
-    "name": "پی ایم فصل بیمہ یوجਨਾ",
-    "benefits": "کم پریمیم کے ساتھ فصل کی بیمہ (خریف کے لیے 2%, ربیع کے لیے 1.5%)۔ فصل کے نقصان پر پورا دعویٰ۔",
-    "description": "قدرتی آفات، کیڑوں اور بیماریوں کی وجہ سے فصل کے نقصان کے خلاف کوریج فراہم کرنے والی جامع فصل بیمہ اسکیم۔ کسان معمولی پریمیم ادا کرتے ہیں - خریف کے لیے 2%، ربیع کی فصلوں کے لیے 1.5%۔"
-  },
-  "kisan-credit-card": {
-    "name": "کسان کریڈٹ کارڈ (کے سی سی)",
-    "benefits": "4% شرح سود پر 3 لاکھ روپے تک کا قرض۔ 1.6 لاکھ روپے تک کوئی ضمانت نہیں۔",
-    "description": "کسانوں کو سبسڈی والے شرح سود (بروقت ادائیگی کے ساتھ 4% سالانہ) پر مختصر مدت کا قرض فراہم کرتا ہے۔ فصل کی پیداوار، کٹائی کے بعد کے اخراجات اور فارم کی دیکھ بھال کے لیے 3 لاکھ روپے تک کی کریڈٹ حد۔"
-  },
-  "pm-krishi-sinchai": {
-    "name": "پی ایم کرشی سنچائی یوجਨਾ",
-    "benefits": "مائক্রো آبپاشی پر چھوٹے/پسماندہ کسانوں کے لیے 55% سبسڈی، دوسروں کے لیے 45%۔",
-    "description": "ڈراپ اور اسپرنکلر آبپاشی سمیت مائیکرو آبپاشی کے نظام کے لیے سبسڈی فراہم کرتا ہے۔ \"ہر کھیت کو پانی\" کے نعرے کے تحت پانی کے استعمال کی کارکردگی کو بہتر بنانا ہے۔"
-  },
-  "soil-health-card": {
-    "name": "سوئل ہیلتھ کارڈ یوجਨਾ",
-    "benefits": "مفت مٹی کی جانچ اور ہیلتھ کارڈ۔ حسب ضرورت کھاد کی سفارشات۔",
-    "description": "ہر کسان کو مفت مٹی کی جانچ اور سوئل ہیلتھ کارڈ فراہم کرتا ہے۔ پیداواری صلاحیت کو بہتر بنانے اور لاگت کو کم کرنے کے لیے کارڈ پر فصل کے حساب سے غذائی اجزاء اور کھادوں کی سفارشات درج ہوتی ہیں۔"
-  },
-  "mukhyamantri-krishak-sathi": {
-    "name": "مکھیہ منتری کرشک ساتھی یوجਨਾ",
-    "benefits": "زرعی حادثات کے لیے 5,000 روپے سے 2,00,000 روپے تک کا معاوضہ۔",
-    "description": "راجستھान کی ریاستی اسکیم جو زرعی سرگرمیوں کے دوران حادثے، موت، یا مستقل معذوری کی صورت میں کسانوں اور زرعی مزدوروں کو 5,000 روپے سے 2,00,000 روپے تک کی مالی اعانت فراہم کرتی ہے۔"
-  },
-  "vishwakarma-kamgar-kalyan": {
-    "name": "विश्वकर्मा कामगार कल्याण योजना",
-    "benefits": "ٹول کٹس کے لیے 5,000 روپے + ہنر کی تربیت کے لیے 10,000 روپے",
-    "description": "راجستھان کی اسکیم جو روایتی پیشوں سے وابستہ کاریگروں، دستکاروں اور چھوٹے کسانوں کو ٹول کٹس کی خریداری کے لیے 5,000 روپے اور ہنر کی تربیت کے لیے 10,000 روپے تک فراہم کرتی ہے۔"
-  },
-  "free-boring-tubewell": {
-    "name": "مفت بورنگ / ٹیوب ویل یوجਨਾ",
-    "benefits": "ڈرلنگ، کیسنگ اور پمپ سیٹ سمیت مفت ٹیوب ویل کی تنصیب۔",
-    "description": "راجستھان حکومت ایس سی/ایس ٹی اور چھوٹے/پسماندہ کسانوں کو مفت بورنگ اور ٹیوب ویل کی تنصیب فراہم کرتی ہے۔ آبپاشی کے مقاصد کے لیے ڈرلنگ، کیسنگ پائپ اور پمپ سیٹ کے اخراجات کو پورا کرتی ہے۔"
-  },
-  "agri-equipment-subsidy": {
-    "name": "زرعی آلات کی سبسڈی اسکیم",
-    "benefits": "زرعی مشینری اور آلات پر 40-50% سبسڈی۔",
-    "description": "راجستھان کسانوں کو جدید طریقہ ہائے کاشت اپنانے میں مدد کے لیے ٹریکٹر، پاور ٹیلر، ہارویسٹر اور دیگر زرعی آلات کی خریداری پر 40-50% سبسڈی فراہم کرتا ہے۔"
-  },
-  "tanka-nirman-yojana": {
-    "name": "ٹنکا نرمان یوجਨਾ",
-    "benefits": "ٹنکا کی تعمیر کے لیے مکمل مالی امداد (1,40,000 روپے تک)۔",
-    "description": "راجستھان کے صحرائی علاقوں میں زیر زمین پانی ذخیرہ کرنے والے ٹینکوں (ٹنکا) کی تعمیر کے لیے مالی امداد فراہم کرتی ہے۔ کسانوں کو خشک موسم میں آبپاشی اور پینے کے لیے بارش کا پانی ذخیرہ کرنے میں مدد کرتا ہے۔"
-  },
-  "kisan-mitra-urja": {
-    "name": "کسان متر اورجا یوجਨਾ",
-    "benefits": "1,000 روپے/مہینہ بجلی کی سبسڈی (12,000 روپے/سال)۔",
-    "description": "راجستھان کی اسکیم جو میٹر والے زرعی صارفین کو 1,000 روپے ماہانہ بجلی کی سبسڈی فراہم کرتی ہے۔ کسانوں کو آبپاشی کے پمپوں کے لیے استعمال ہونے والی بجلی کی لاگت کو کم کرنے میں مدد کرتی ہے۔"
-  },
-  "enam": {
-    "name": "نیشنل ایگریکلচার مارکیٹ (ای نام)",
-    "benefits": "آن لائن تجارتی پلیٹ فارم۔ بہتر قیمتیں۔ شفاف بولی۔ براہ راست ادائیگی۔",
-    "description": "ریاستوں میں اے پی ایم سی کو جوڑنے والا پین انڈیا الیکٹرانک ٹریڈنگ پورٹل۔ کسانوں کو ملک بھر کے خریداروں کو اپنی پیداوار آن لائن فروخت کرنے کی اجازت دیتا ہے، جس سے بہتر قیمت کی دریافت اور شفاف لین دین کو یقینی بنایا جاتا ہے۔"
-  },
-  "pm-kusum-solar": {
-    "name": "پی ایم کسم سولر پمپ یوجਨਾ",
-    "benefits": "سولر آبپاشی کے پمپوں پر 60% سبسڈی + صرف 10% کسان کا ابتدائی حصہ۔",
-    "description": "اسٹینڈ لون سولر زراعت کے پمپ (3 ہارس پاور سے 7.5 ہارس پاور) کی تنصیب یا بنجر زرعی زمین پر سولر پلانٹ لگانے کے لیے 60% تک سرکاری سبسڈی (30% مرکزی + 30% راجستھان اسٹیٹ) اور 30% بینک لون فراہم کرتا ہے۔"
-  },
-  "chiranjeevi-swasthya": {
-    "name": "مکھیہ منتری آیوش্মান آروگیہ (چرنجیوی) یوجਨਾ",
-    "benefits": "25 لاکھ روپے/سال تک کا کیش لیس علاج + 10 لاکھ روپے کا حادثاتی بیمہ۔",
-    "description": "فہرست زدہ سرکاری اور نجی اسپتالوں میں فی خاندان فی سال 25 لاکھ روپے تک کا کیش لیس طبی علاج اور 10 لاکھ روپے کا حادثاتی بیمہ کور فراہم کرنے والی راجستھان کی اہم صحت بیمہ اسکیم۔"
-  },
-  "pmay-gramin": {
-    "name": "پی ایم آواس یوجਨਾ - گرامین (پی ایم اے وائی-جی)",
-    "benefits": "1,20,000 روپے ہاؤسنگ گرانٹ + 12,000 روپے بیت الخلاء کی مدد + منریگا کی اجرت۔",
-    "description": "دیہی بے گھر خاندانوں اور کچے/خستہ حال مکانات میں رہنے والوں کو پکا گھر بنانے کے لیے 1,20,000 روپے (मैदानی علاقوں) سے 1,30,000 روپے (پہاڑی/مشکل علاقوں) کی مالی امداد، اس کے ساتھ منریگا کی 90 دن کی مزدوری اور بیت الخلاء کی تعمیر کے لیے 12,000 روپے فراہم کرتا ہے۔"
-  },
-  "rajasthan-pension": {
-    "name": "راجستھان سوشل سیکیورٹی پینشن یوجਨਾ",
-    "benefits": "براہ راست بینک اکاؤنٹ میں 1,150 روپے سے 1,500 روپے ماہانہ پینشن۔",
-    "description": "راجستھان کے بزرگ شہریوں (55+ خواتین، 58+ مرد)، بیواؤں/اکیلی خواتین، معذور افراد، اور چھوٹے/پسماندہ بزرگ کسانوں کے لیے ماہانہ 1,150 روپے سے 1,500 روپے کی ماہانہ ڈائرੈക്ٹ بینیفٹ پینشن۔"
-  },
-  "lado-protsahan": {
-    "name": "راجستھان لاڈو پروتساہن یوجਨਾ",
-    "benefits": "بیٹی کے لیے تعلیم اور زندگی کے 7 سنگِ میل پر 1,00,000 روپے کا مالیاتی بانڈ۔",
-    "description": "راجستھان میں کسی غریب/اہل خاندان میں پیدا ہونے والی ہر بچی کے لیے 1,00,000 روپے کا بچت بانڈ فراہم کرتا ہے، جو پیدائش سے لے کر چھٹی، نویں، دسویں، بارہویں، گریجویشن اور 21 سال کی عمر تک کے 7 مراحل میں تقسیم کیا جاتا ہے۔"
-  },
-  "jan-aadhaar-card": {
-    "name": "راجستھان جن آধার یوجਨਾ",
-    "benefits": "واحد فیملی کارڈ جو راجستھان کے تمام ڈی بی ٹی، سبسڈی اور ای م मित्रा خدمات کو کھولتا ہے۔",
-    "description": "راجستھان کے باشندوں کے لیے لازمی خاندانی شناختی کارڈ (\"ایک نمبر، ایک کارڈ، ایک شناخت\") جو ای-متر کے ذریعے ڈائرੈക്ট بینیفٹ ٹرانسفر (DBT)، ہیلتھ انشورنس، پنشن، راشن اور زرعی سبسڈی کو آسان بناتا ہے۔"
+  "bn": {
+    "pm-kisan": {
+      "name": "PM-KISAN সম্মান নিধি",
+      "benefits": "প্রতি বছর ₹৬,০০০ (₹২,০০০-এর ৩টি কিস্তিতে) সরাসরি ব্যাঙ্ক অ্যাকাউন্টে",
+      "description": "এই প্রকল্পের অধীনে, যোগ্য কৃষক পরিবারগুলি প্রতি বছর ₹৬,০০০ করে তিনটি সমান কিস্তিতে (প্রতিটি ₹২,০০০) সরাসরি তাদের ব্যাঙ্ক অ্যাকাউন্টে পায়। সমস্ত জমির মালিক কৃষক পরিবারগুলি এর জন্য যোগ্য।"
+    },
+    "pm-fasal-bima": {
+      "name": "PM ফসল বিমা যোজনা",
+      "benefits": "কম প্রিমিয়ামে শস্য বিমা (খরিফ ২%, রবি ১.৫%)। শস্যহানির ক্ষেত্রে সম্পূর্ণ দাবি পূরণ।",
+      "description": "প্রাকৃতিক দুর্যোগ, কীটপতঙ্গ এবং রোগের কারণে শস্যহানির বিরুদ্ধে সুরক্ষা প্রদানকারী একটি ব্যাপক শস্য বিমা প্রকল্প। কৃষকরা নামমাত্র প্রিমিয়াম প্রদান করেন — খরিফ ফসলের জন্য ২% এবং রবি ফসলের জন্য ১.৫%।"
+    },
+    "kisan-credit-card": {
+      "name": "কিষাণ ক্রেডিট কার্ড (KCC)",
+      "benefits": "৪% সুদে ₹৩ লক্ষ পর্যন্ত ঋণ। ₹১.৬ লক্ষ পর্যন্ত কোনো জামানত প্রয়োজন নেই।",
+      "description": "কৃষকদের ভর্তুকিযুক্ত সুদের হারে (সময়মতো পরিশোধ করলে বার্ষিক ৪%) স্বল্পমেয়াদী ঋণ প্রদান করে। শস্য উৎপাদন, ফসল কাটার পরবর্তী খরচ এবং খামার রক্ষণাবেক্ষণের জন্য ₹৩ লক্ষ পর্যন্ত ঋণের সীমা রয়েছে।"
+    },
+    "pm-krishi-sinchai": {
+      "name": "PM কৃষি সিঞ্চাই যোজনা",
+      "benefits": "ক্ষুদ্র সেচের জন্য ক্ষুদ্র/প্রান্তিক কৃষকদের ৫৫% এবং অন্যদের ৪৫% ভর্তুকি।",
+      "description": "ড্রিপ এবং স্প্রিংকলার সেচ সহ ক্ষুদ্র সেচ ব্যবস্থার জন্য ভর্তুকি প্রদান করে। \"হর খেত কো পানি\" (প্রতিটি ক্ষেতে জল) স্লোগানের অধীনে জলের ব্যবহারের দক্ষতা উন্নত করার লক্ষ্য রয়েছে।"
+    },
+    "soil-health-card": {
+      "name": "সয়েল হেলথ কার্ড স্কিম",
+      "benefits": "বিনামূল্যে মাটি পরীক্ষা এবং হেলথ কার্ড। কাস্টমাইজড সার ব্যবহারের পরামর্শ।",
+      "description": "প্রতিটি কৃষককে বিনামূল্যে মাটি পরীক্ষা এবং একটি সয়েল হেলথ কার্ড প্রদান করে। কার্ডটিতে উৎপাদনশীলতা বৃদ্ধি এবং ইনপুট খরচ কমানোর জন্য পুষ্টি ও সার সংক্রান্ত ফসল-ভিত্তিক পরামর্শ থাকে।"
+    },
+    "mukhyamantri-krishak-sathi": {
+      "name": "মুখ্যমন্ত্রী কৃষক সাথী যোজনা",
+      "benefits": "কৃষি দুর্ঘটনার জন্য ₹৫,০০০ থেকে ₹২,০০,০০০ পর্যন্ত ক্ষতিপূরণ।",
+      "description": "রাজস্থান সরকারের এই প্রকল্পটি কৃষি কাজ চলাকালীন দুর্ঘটনা, মৃত্যু বা স্থায়ী অক্ষমতার ক্ষেত্রে কৃষক এবং কৃষি শ্রমিকদের ₹৫,০০০ থেকে ₹২,০০,০০০ পর্যন্ত আর্থিক সহায়তা প্রদান করে।"
+    },
+    "vishwakarma-kamgar-kalyan": {
+      "name": "বিশ্বকর্মা কামগার কল্যাণ যোজনা",
+      "benefits": "টুলকিটের জন্য ₹৫,০০০ + দক্ষতা প্রশিক্ষণের জন্য ₹১০,০০০।",
+      "description": "রাজস্থানের এই প্রকল্পটি কারিগর, হস্তশিল্পী এবং ঐতিহ্যবাহী পেশার সাথে যুক্ত ছোট কৃষকদের টুলকিট কেনার জন্য ₹৫,০০০ এবং দক্ষতা প্রশিক্ষণের জন্য ₹১০,০০০ পর্যন্ত সহায়তা প্রদান করে।"
+    },
+    "free-boring-tubewell": {
+      "name": "ফ্রি বোরিং / টিউবওয়েল স্কিম",
+      "benefits": "ড্রিলিং, কেসিং এবং পাম্প সেট সহ বিনামূল্যে টিউবওয়েল স্থাপন।",
+      "description": "রাজস্থান সরকার এসসি/এসটি এবং ছোট/প্রান্তিক কৃষকদের বিনামূল্যে বোরিং এবং টিউবওয়েল স্থাপনের সুবিধা দেয়। এটি সেচের উদ্দেশ্যে ড্রিলিং, কেসিং পাইপ এবং পাম্প সেটের খরচ বহন করে।"
+    },
+    "agri-equipment-subsidy": {
+      "name": "কৃষি সরঞ্জাম ভর্তুকি প্রকল্প",
+      "benefits": "কৃষি যন্ত্রপাতি ও সরঞ্জামের ওপর ৪০-৫০% ভর্তুকি।",
+      "description": "রাজস্থান কৃষকদের চাষাবাদ আধুনিকীকরণে সাহায্য করার জন্য ট্রাক্টর, পাওয়ার টিলার, হারভেস্টার এবং অন্যান্য কৃষি সরঞ্জাম ক্রয়ের ওপর ৪০-৫০% ভর্তুকি প্রদান করে।"
+    },
+    "tanka-nirman-yojana": {
+      "name": "টাঙ্কা নির্মাণ যোজনা",
+      "benefits": "টাঙ্কা নির্মাণের জন্য সম্পূর্ণ আর্থিক সহায়তা (₹১,৪০,০০০ পর্যন্ত)।",
+      "description": "রাজস্থানের মরুভূমি অঞ্চলে ভূগর্ভস্থ জল সংগ্রহের ট্যাঙ্ক (টাঙ্কা) নির্মাণের জন্য আর্থিক সহায়তা প্রদান করে। এটি কৃষকদের শুষ্ক মৌসুমে সেচ এবং পানীয় জলের জন্য বৃষ্টির জল সঞ্চয় করতে সাহায্য করে।"
+    },
+    "kisan-mitra-urja": {
+      "name": "কিষাণ মিত্র উর্জা যোজনা",
+      "benefits": "প্রতি মাসে ₹১,০০০ বিদ্যুৎ ভর্তুকি (বছরে ₹১২,০০০)।",
+      "description": "রাজস্থানের এই প্রকল্পটি মিটারযুক্ত কৃষি গ্রাহকদের প্রতি মাসে ₹১,০০০ বিদ্যুৎ ভর্তুকি প্রদান করে। এটি কৃষকদের সেচ পাম্পের জন্য ব্যবহৃত বিদ্যুতের খরচ কমাতে সাহায্য করে।"
+    },
+    "enam": {
+      "name": "ন্যাশনাল এগ্রিকালচার মার্কেট (eNAM)",
+      "benefits": "অনলাইন ট্রেডিং প্ল্যাটফর্ম। ভালো দাম। স্বচ্ছ বিডিং। সরাসরি পেমেন্ট।",
+      "description": "বিভিন্ন রাজ্যের এপিএমসি (APMC)-গুলিকে সংযুক্তকারী সর্বভারতীয় ইলেকট্রনিক ট্রেডিং পোর্টাল। এটি কৃষকদের সারা দেশের ক্রেতাদের কাছে অনলাইনে তাদের পণ্য বিক্রি করার সুযোগ দেয়, যা ভালো দাম এবং স্বচ্ছ লেনদেন নিশ্চিত করে।"
+    },
+    "pm-kusum-solar": {
+      "name": "PM-KUSUM সোলার পাম্প যোজনা",
+      "benefits": "সোলার সেচ পাম্পে ৬০% ভর্তুকি + মাত্র ১০% অগ্রিম কৃষকের অবদান।",
+      "description": "স্ট্যান্ডঅ্যালোন সোলার এগ্রিকালচার পাম্প (৩ HP থেকে ৭.৫ HP) স্থাপন বা অনুর্বর জমিতে সোলার প্ল্যান্ট বসানোর জন্য ৬০% সরকারি ভর্তুকি (৩০% কেন্দ্রীয় + ৩০% রাজস্থান রাজ্য) এবং ৩০% ব্যাঙ্ক ঋণের সুবিধা প্রদান করে।"
+    },
+    "chiranjeevi-swasthya": {
+      "name": "মুখ্যমন্ত্রী আয়ুষ্মান আরোগ্য (চিরঞ্জীবী) যোজনা",
+      "benefits": "প্রতি বছর ₹২৫ লক্ষ পর্যন্ত ক্যাশলেস চিকিৎসা + ₹১০ লক্ষ দুর্ঘটনা বিমা।",
+      "description": "রাজস্থানের ফ্ল্যাগশিপ স্বাস্থ্য বিমা প্রকল্প, যা তালিকাভুক্ত সরকারি ও বেসরকারি হাসপাতালে প্রতি পরিবারকে বছরে ₹২৫ লক্ষ পর্যন্ত ক্যাশলেস চিকিৎসা এবং ₹১০ লক্ষ পর্যন্ত দুর্ঘটনা বিমা কভার প্রদান করে।"
+    },
+    "pmay-gramin": {
+      "name": "PM আবাস যোজনা - গ্রামীণ (PMAY-G)",
+      "benefits": "₹১,২০,০০০ আবাসন অনুদান + ₹১২,০০০ শৌচাগার সহায়তা + MGNREGA মজুরি।",
+      "description": "গ্রামীণ গৃহহীন পরিবার এবং কাঁচা/জরাজীর্ণ বাড়িতে বসবাসকারীদের পাকা বাড়ি তৈরির জন্য ₹১,২০,০০০ (সমতল এলাকা) থেকে ₹১,৩০,০০০ (পাহাড়ি/দুর্গম এলাকা) পর্যন্ত আর্থিক সহায়তা প্রদান করে, সাথে ৯০ দিনের MGNREGA শ্রম মজুরি এবং শৌচাগার নির্মাণের জন্য ₹১২,০০০ দেয়।"
+    },
+    "rajasthan-pension": {
+      "name": "রাজস্থান সামাজিক সুরক্ষা পেনশন যোজনা",
+      "benefits": "সরাসরি ব্যাঙ্ক অ্যাকাউন্টে মাসিক ₹১,১৫০ থেকে ₹১,৫০০ পেনশন।",
+      "description": "রাজস্থানের প্রবীণ নাগরিক (৫৫+ মহিলা, ৫৮+ পুরুষ), বিধবা/একক মহিলা, প্রতিবন্ধী ব্যক্তি এবং ছোট/প্রান্তিক বয়স্ক কৃষকদের জন্য প্রতি মাসে ₹১,১৫০ থেকে ₹১,৫০০ সরাসরি পেনশন প্রদান করা হয়।"
+    },
+    "lado-protsahan": {
+      "name": "রাজস্থান লাডো প্রোৎসাহন যোজনা",
+      "benefits": "কন্যা শিশুর জন্য শিক্ষা ও জীবনের ৭টি মাইলফলক জুড়ে ₹১,০০,০০০ আর্থিক বন্ড।",
+      "description": "রাজস্থানের দরিদ্র/যোগ্য পরিবারে জন্মগ্রহণকারী প্রতিটি কন্যা শিশুর জন্য ₹১,০০,০০০-এর সেভিংস বন্ড প্রদান করে, যা জন্ম থেকে ষষ্ঠ, নবম, দশম, দ্বাদশ শ্রেণি, স্নাতক এবং ২১ বছর বয়স পর্যন্ত ৭টি মাইলফলকে বিতরণ করা হয়।"
+    },
+    "jan-aadhaar-card": {
+      "name": "রাজস্থান জন আধার যোজনা",
+      "benefits": "একক পারিবারিক কার্ড যা সমস্ত রাজস্থান রাজ্য DBT, ভর্তুকি এবং ই-মিত্র পরিষেবা আনলক করে।",
+      "description": "রাজস্থানের বাসিন্দাদের জন্য বাধ্যতামূলক পারিবারিক পরিচয়পত্র (\"একটি নম্বর, একটি কার্ড, একটি পরিচয়\") যা ই-মিত্রের মাধ্যমে সরাসরি সুবিধা হস্তান্তর (DBT), স্বাস্থ্য বিমা, পেনশন, রেশন এবং কৃষি ভর্তুকি সহজতর করে।"
+    },
+    "gujarat-ikhedut-subsidy": {
+      "name": "গুজরাট iKhedut কৃষি যন্ত্রপাতি ও সেচ ভর্তুকি",
+      "benefits": "iKhedut-এর মাধ্যমে ট্রাক্টর, যন্ত্রপাতি এবং ক্ষুদ্র সেচের ওপর ৪০-৫০% ভর্তুকি।",
+      "description": "গুজরাটের নিবন্ধিত কৃষকদের জন্য ট্রাক্টর, পাওয়ার টিলার, রোটাভেটর, ড্রিপ/স্প্রিংকলার সেচ, গ্রিনহাউস এবং স্টোরেজ কাঠামোর ওপর ৪০-৫০% আর্থিক ভর্তুকি প্রদানকারী ফ্ল্যাগশিপ পোর্টাল।"
+    },
+    "gujarat-mukhyamantri-kisan-sahay": {
+      "name": "গুজরাট মুখ্যমন্ত্রী কিষাণ সহায় যোজনা",
+      "benefits": "শূন্য প্রিমিয়ামে প্রতি হেক্টরে ₹২৫,০০০ পর্যন্ত শস্য ত্রাণ (৪ হেক্টরের জন্য সর্বোচ্চ ₹১,০০,০০০)।",
+      "description": "খরা, অতিরিক্ত বৃষ্টি বা অকাল বৃষ্টির সম্মুখীন গুজরাটের খরিফ কৃষকদের জন্য শূন্য-প্রিমিয়াম রাজ্য শস্যহানি ক্ষতিপূরণ প্রকল্প। ৩৩-৬০% ক্ষতির জন্য প্রতি হেক্টরে ₹২০,০০০ এবং ৬০%-এর বেশি ক্ষতির জন্য প্রতি হেক্টরে ₹২৫,০০০ (৪ হেক্টর পর্যন্ত) প্রদান করে।"
+    },
+    "maharashtra-namo-shetkari": {
+      "name": "মহারাষ্ট্র নমো শেতকারী মহাসম্মান নিধি যোজনা",
+      "benefits": "অতিরিক্ত ₹৬,০০০/বছর রাজ্য DBT টপ-আপ (PM-KISAN সহ মোট ₹১২,০০০/বছর)।",
+      "description": "মহারাষ্ট্র সরকার PM-KISAN যোগ্য কৃষকদের সরাসরি প্রতি বছর অতিরিক্ত ₹৬,০০০ (₹২,০০০-এর ৩টি সমান কিস্তিতে) প্রদান করে, যা বার্ষিক মোট সরাসরি আয় সহায়তাকে ₹১২,০০০/বছরে উন্নীত করে।"
+    },
+    "maharashtra-mahadbt-krishi": {
+      "name": "মহারাষ্ট্র MahaDBT কৃষি ও খামার পুকুর ভর্তুকি",
+      "benefits": "ক্ষুদ্র সেচ, খামার পুকুর এবং যন্ত্রপাতির ওপর ৫০-৮০% DBT ভর্তুকি।",
+      "description": "মহারাষ্ট্রের একক-উইন্ডো কৃষি DBT পোর্টাল, যা ড্রিপ/স্প্রিংকলার সেচ, খামার পুকুর (শেত তালে), পলিহাউস, কৃষি যন্ত্রপাতি এবং সোলার পাম্পের ওপর ৫০-৮০% ভর্তুকি প্রদান করে।"
+    },
+    "karnataka-raitha-shakti": {
+      "name": "কর্ণাটক কৃষি ভাগ্য ও রাইথা শক্তি প্রকল্প",
+      "benefits": "খামার পুকুর, পলিথিন লাইনিং, পাম্প সেট এবং ক্ষুদ্র সেচের ওপর ৮০-৯০% ভর্তুকি।",
+      "description": "কর্ণাটকের শুষ্ক অঞ্চলের কৃষকদের জন্য সহায়তা, যা বৃষ্টির জলের খামার পুকুর (কৃষি হোন্ডা), ডিজেল পাম্প সেট এবং ক্ষুদ্র সেচের জন্য ৮০-৯০% ভর্তুকি প্রদান করে, সাথে FRUITS কৃষক পোর্টালে নিবন্ধিতদের জ্বালানি/যান্ত্রিকীকরণে সহায়তা দেয়।"
+    },
+    "karnataka-yashasvini-health": {
+      "name": "কর্ণাটক যশস্বিনী কো-অপারেটিভ ফার্মার হেলথ স্কিম",
+      "benefits": "প্রতি কৃষক পরিবারকে বছরে ₹৫,০০,০০০ পর্যন্ত ক্যাশলেস চিকিৎসা ও অস্ত্রোপচার কভারেজ।",
+      "description": "কর্ণাটকের গ্রামীণ সমবায় সমিতির কৃষক সদস্যদের জন্য নেটওয়ার্ক হাসপাতালগুলিতে প্রতি পরিবারকে বছরে ₹৫,০০,০০০ পর্যন্ত ক্যাশলেস স্বাস্থ্যসেবা এবং অস্ত্রোপচার বিমা কভারেজ।"
+    },
+    "mp-mukhyamantri-kisan-kalyan": {
+      "name": "MP মুখ্যমন্ত্রী কিষাণ কল্যাণ যোজনা",
+      "benefits": "অতিরিক্ত ₹৬,০০০/বছর রাজ্য DBT (PM-KISAN সহ মোট ₹১২,০০০/বছর)।",
+      "description": "মধ্যপ্রদেশ সরকার PM-KISAN সুবিধাভোগীদের সরাসরি প্রতি বছর ₹২,০০০-এর তিনটি কিস্তিতে ₹৬,০০০ প্রদান করে, যা কৃষকদের মোট ₹১২,০০০/বছরের সম্মিলিত আয় সহায়তা দেয়।"
+    },
+    "mp-krishi-yantra-anudan": {
+      "name": "MP ই-কৃষি যন্ত্র অনুদান যোজনা",
+      "benefits": "কৃষি যন্ত্রপাতি এবং সেচ সরঞ্জামের ওপর ৪০-৫০% ভর্তুকি।",
+      "description": "অনলাইন লটারির মাধ্যমে সিড ড্রিল, রোটাভেটর, থ্রেসার, পাওয়ার উইডার, স্প্রিংকলার এবং সেচ পাইপলাইনের ওপর ৪০-৫০% আর্থিক অনুদান প্রদানকারী মধ্যপ্রদেশ খামার যান্ত্রিকীকরণ ভর্তুকি প্রকল্প।"
+    },
+    "up-krishi-yantra-solar": {
+      "name": "UP কৃষি যন্ত্র ও সোলার পাম্প ভর্তুকি (UP এগ্রিকালচার)",
+      "benefits": "কৃষি যন্ত্রপাতির ওপর ৪০-৫০% ভর্তুকি + সোলার পাম্পে ৬০% ভর্তুকি।",
+      "description": "উত্তরপ্রদেশ DBT কৃষি পোর্টাল, যা ব্যক্তিগত কৃষি যন্ত্রপাতির ওপর ৪০-৫০% ভর্তুকি, ফার্ম মেশিনারি ব্যাঙ্ক/FPO-এর জন্য ৮০% পর্যন্ত এবং সোলার সেচ পাম্পের ওপর ৬০% ভর্তুকি প্রদান করে।"
+    },
+    "up-krishak-durghatna-kalyan": {
+      "name": "UP মুখ্যমন্ত্রী কৃষক দুর্ঘটনা কল্যাণ যোজনা",
+      "benefits": "কৃষক, ভাগচাষী ও শ্রমিকদের জন্য ₹৫,০০,০০০ পর্যন্ত দুর্ঘটনা ক্ষতিপূরণ।",
+      "description": "সামাজিক সুরক্ষা দুর্ঘটনা কভার, যা ১৮-৭০ বছর বয়সী উত্তরপ্রদেশের কৃষক, ভাগচাষী (বাটাইদার) এবং কৃষি শ্রমিকদের পরিবারকে দুর্ঘটনাজনিত মৃত্যু বা স্থায়ী অক্ষমতার ক্ষেত্রে ₹৫,০০,০০০ পর্যন্ত আর্থিক ক্ষতিপূরণ প্রদান করে।"
+    },
+    "punjab-crm-machinery": {
+      "name": "পাঞ্জাব ক্রপ রেসিডিউ ম্যানেজমেন্ট (CRM) যন্ত্রপাতি ভর্তুকি",
+      "benefits": "খড় ব্যবস্থাপনা যন্ত্রপাতির ওপর ৫০% ব্যক্তিগত / ৮০% সমবায় ভর্তুকি।",
+      "description": "পাঞ্জাবের কৃষকদের ব্যক্তিগতভাবে ৫০% এবং সমবায় সমিতি/FPO/পঞ্চায়েতগুলিকে ৮০% ভর্তুকি প্রদান করে হ্যাপি সিডার, সুপার SMS, স্মার্ট সিডার, মালচার এবং বেলার কেনার জন্য, যাতে খড় না পুড়িয়ে ব্যবস্থাপনা করা যায়।"
+    },
+    "punjab-free-power-tubewell": {
+      "name": "পাঞ্জাব বিনামূল্যে কৃষি টিউবওয়েল বিদ্যুৎ ও ক্ষুদ্র সেচ",
+      "benefits": "বিনামূল্যে কৃষি টিউবওয়েল বিদ্যুৎ + ৮০% পর্যন্ত ক্ষুদ্র সেচ ভর্তুকি।",
+      "description": "পাঞ্জাবে কৃষি সেচ টিউবওয়েল সংযোগের জন্য ১০০% রাজ্য-ভর্তুকিযুক্ত বিদ্যুৎ প্রদান করে, সাথে ড্রিপ/স্প্রিংকলার জল-সাশ্রয়ী ব্যবস্থার ওপর ৮০% পর্যন্ত ভর্তুকি দেয়।"
+    },
+    "tn-uzhavar-free-power": {
+      "name": "তামিলনাড়ু বিনামূল্যে খামার বিদ্যুৎ ও ১০০% ক্ষুদ্র সেচ ভর্তুকি",
+      "benefits": "বিনামূল্যে খামার বিদ্যুৎ + ক্ষুদ্র/প্রান্তিক কৃষকদের জন্য ১০০% ড্রিপ/স্প্রিংকলার ভর্তুকি।",
+      "description": "তামিলনাড়ু উজভান/TNAgrisnet পোর্টালের মাধ্যমে বিনামূল্যে কৃষি বিদ্যুৎ সংযোগ (TANGEDCO) এবং ক্ষুদ্র ও প্রান্তিক কৃষকদের জন্য ড্রিপ/স্প্রিংকলার ক্ষুদ্র সেচের ওপর ১০০% ভর্তুকি (অন্যান্য কৃষকদের জন্য ৭৫%) প্রদান করে।"
+    },
+    "tn-kalaignar-agri-dev": {
+      "name": "তামিলনাড়ু কালাইঞ্জর অল ভিলেজ ইন্টিগ্রেটেড এগ্রি ডেভেলপমেন্ট (KAVIADP)",
+      "benefits": "জমি পুনরুজ্জীবন, উদ্যানপালন কিট, খামার পুকুর ও ভর্তুকিযুক্ত কৃষি সরঞ্জাম।",
+      "description": "তামিলনাড়ুর সমন্বিত গ্রাম কৃষি সহায়তা, যা পতিত জমি পুনরুদ্ধার, বিনামূল্যে নারকেল ও উদ্যানপালন চারা, খামার পুকুর, সোলার পাম্প এবং ভর্তুকিযুক্ত পাওয়ার টিলার প্রদান করে।"
+    },
+    "ap-annadata-sukhibhava": {
+      "name": "অন্ধ্রপ্রদেশ অন্নদাতা সুখিভাব (কৃষক বিনিয়োগ সহায়তা)",
+      "benefits": "DBT-এর মাধ্যমে বছরে ₹২০,০০০ পর্যন্ত সম্মিলিত বিনিয়োগ সহায়তা (রাজ্য + PM-KISAN)।",
+      "description": "অন্ধ্রপ্রদেশের যোগ্য জমির মালিক এবং ভাগচাষী পরিবারগুলিকে বীজ, সার এবং ফসলের ইনপুট খরচের জন্য প্রতি বছর ₹২০,০০০ পর্যন্ত (PM-KISAN অংশ সহ) সরাসরি আর্থিক বিনিয়োগ সহায়তা প্রদান করে।"
+    },
+    "ap-free-crop-insurance": {
+      "name": "অন্ধ্রপ্রদেশ শস্য বিমা ও শূন্য-সুদ শস্য ঋণ",
+      "benefits": "e-Crop লিঙ্কড বিমা সুরক্ষা + ₹১ লক্ষ পর্যন্ত সময়মতো ঋণে ০% সুদ।",
+      "description": "রাইথু ভরসা কেন্দ্র (RBKs)-এর মাধ্যমে অন্ধ্রপ্রদেশের কৃষকদের জন্য e-Crop লিঙ্কড শস্য বিমা কভারেজ এবং সময়মতো পরিশোধ করা ₹১,০০,০০০ পর্যন্ত শস্য ঋণের ওপর শূন্য-সুদ পরিশোধের সুবিধা প্রদান করে।"
+    },
+    "wb-krishak-bandhu": {
+      "name": "পশ্চিমবঙ্গ কৃষক বন্ধু (নতুন) প্রকল্প",
+      "benefits": "₹৪,০০০–₹১০,০০০/বছর সরাসরি নগদ সহায়তা + ₹২,০০,০০০ জীবন বিমা কভার।",
+      "description": "পশ্চিমবঙ্গের ফ্ল্যাগশিপ প্রকল্প, যা নিবন্ধিত ১৮-৬০ বছর বয়সী কৃষকদের খরিফ ও রবি মরসুমে ₹১০,০০০/বছর (>=১ একরের জন্য) বা ₹৪,০০০/বছর (<১ একরের জন্য) প্রদান করে, সাথে ₹২,০০,০০০ মৃত্যু সুবিধা দেয়।"
+    },
+    "wb-bangla-shasya-bima": {
+      "name": "পশ্চিমবঙ্গ বাংলা শস্য বিমা (BSB) বিনামূল্যে শস্য বিমা",
+      "benefits": "শূন্য কৃষক প্রিমিয়াম — খরিফ ও রবি ফসলের জন্য ১০০% রাজ্য-প্রদত্ত শস্য বিমা।",
+      "description": "১০০% রাজ্য-অর্থায়িত শস্য বিমা প্রকল্প, যেখানে পশ্চিমবঙ্গ সরকার ধান, আলু, সরিষা এবং ডাল সহ বিজ্ঞাপিত খরিফ ও রবি ফসলের জন্য কৃষকের সম্পূর্ণ প্রিমিয়াম প্রদান করে।"
+    }
   }
 };

@@ -189,12 +189,24 @@
     <!-- TAB 3: e-Mitra / KVK Centers, Helplines & WhatsApp Bot -->
     @if (activeTab() === 'centers') {
       <div class="hub__centers-layout">
-        <!-- District e-Mitra & KVK Directory -->
+        <!-- State & District CSC / e-Mitra & KVK Directory -->
         <div class="card hub__center-card">
           <h2>
             <span class="material-icons-round">storefront</span>
-            {{ lang.translate('Rajasthan e-Mitra & Krishi Vigyan Kendra Locator', 'राजस्थान ई-मित्र और कृषि विज्ञान केंद्र') }}
+            {{ lang.translate('State CSC / e-Mitra & Krishi Vigyan Kendra Locator', 'राज्य सीएससी / ई-मित्र और कृषि विज्ञान केंद्र') }}
           </h2>
+          <div class="form-group">
+            <label>{{ lang.translate('Select Your State', 'अपना राज्य चुनें') }}</label>
+            <select
+              class="form-control"
+              [value]="selectedState()"
+              (change)="onStateSelect($any($event.target).value)"
+            >
+              @for (st of states; track st) {
+                <option [value]="st">{{ lang.translate(st, st) }}</option>
+              }
+            </select>
+          </div>
           <div class="form-group">
             <label>{{ lang.translate('Select Your District', 'अपना जिला चुनें') }}</label>
             <select
@@ -202,7 +214,7 @@
               [value]="selectedDistrict()"
               (change)="selectedDistrict.set($any($event.target).value)"
             >
-              @for (c of centers; track c.district) {
+              @for (c of stateCenters(); track c.district) {
                 <option [value]="c.district">{{ c.district }} / {{ c.districtHi }}</option>
               }
             </select>
@@ -226,7 +238,7 @@
                 class="btn btn-primary btn-sm"
               >
                 <span class="material-icons-round">directions</span>
-                {{ lang.translate('Find Nearest e-Mitra', 'नज़दीकी ई-मित्र खोजें') }}
+                {{ lang.translate('Find Nearest Kiosk', 'नज़दीकी केंद्र खोजें') }} ({{ center.kioskBrand }})
               </a>
               <a
                 [href]="getMapsUrl(center.mapsQueryKvk)"
@@ -238,13 +250,13 @@
                 {{ lang.translate('KVK Directions', 'कृषि केंद्र लोकेशन') }}
               </a>
               <a
-                href="https://emitra.rajasthan.gov.in"
+                [href]="center.portalUrl"
                 target="_blank"
                 rel="noopener"
                 class="btn btn-secondary btn-sm"
               >
                 <span class="material-icons-round">open_in_new</span>
-                {{ lang.translate('e-Mitra Portal', 'ई-मित्र पोर्टल') }}
+                {{ lang.translate('State Portal', 'राज्य पोर्टल') }}
               </a>
             </div>
           </div>

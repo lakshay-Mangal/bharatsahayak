@@ -1,6 +1,7 @@
 import { Component, inject, signal, computed } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
+import { INDIAN_STATES } from '../../core/models/scheme.model';
 import { LanguageService } from '../../core/services/language.service';
 import { SchemeService } from '../../core/services/scheme.service';
 import { EligibilityService } from '../../core/services/eligibility.service';
@@ -26,14 +27,20 @@ export class Tracker {
   protected readonly tracker = inject(ApplicationTrackerService);
   private readonly eligibility = inject(EligibilityService);
 
+  protected readonly states = INDIAN_STATES;
   protected readonly activeTab = signal<'applications' | 'deadlines' | 'centers'>('applications');
   protected readonly selectedAddSchemeId = signal<string>('');
+  protected readonly selectedState = signal<string>(
+    this.matchInitialState(this.eligibility.profile()?.state)
+  );
   protected readonly selectedDistrict = signal<string>(
-    this.matchInitialDistrict(this.eligibility.profile()?.district)
+    this.matchInitialDistrict(
+      this.matchInitialState(this.eligibility.profile()?.state),
+      this.eligibility.profile()?.district
+    )
   );
   protected readonly webhookCopied = signal<boolean>(false);
 
-  protected readonly centers = RAJASTHAN_CENTERS;
   protected readonly helplines = RAJASTHAN_HELPLINES;
   protected readonly deadlines = SEASONAL_DEADLINES;
   protected readonly whatsappWebhookUrl =
@@ -46,9 +53,16 @@ export class Tracker {
     { value: 'approved', en: 'Approved / Receiving Benefit', hi: 'स्वीकृत / लाभ मिल रहा' },
   ];
 
+  protected readonly stateCenters = computed(() => {
+    const st = this.selectedState();
+    const list = RAJASTHAN_CENTERS.filter(c => c.state === st);
+    return list.length > 0 ? list : RAJASTHAN_CENTERS;
+  });
+
   protected readonly activeCenter = computed(() => {
+    const list = this.stateCenters();
     const dist = this.selectedDistrict();
-    return this.centers.find(c => c.district === dist) || this.centers[0];
+    return list.find(c => c.district === dist) || list[0];
   });
 
   protected readonly untrackedSchemes = computed(() => {
@@ -58,6 +72,14 @@ export class Tracker {
 
   setTab(tab: 'applications' | 'deadlines' | 'centers'): void {
     this.activeTab.set(tab);
+  }
+
+  onStateSelect(newState: string): void {
+    this.selectedState.set(newState);
+    const first = RAJASTHAN_CENTERS.find(c => c.state === newState);
+    if (first) {
+      this.selectedDistrict.set(first.district);
+    }
   }
 
   addSelectedScheme(): void {
@@ -94,12 +116,21 @@ export class Tracker {
     }
   }
 
-  private matchInitialDistrict(profileDistrict?: string): string {
-    if (!profileDistrict) return 'Jaipur';
-    const lower = profileDistrict.toLowerCase();
-    const match = RAJASTHAN_CENTERS.find(
-      c => c.district.toLowerCase() === lower || lower.includes(c.district.toLowerCase())
-    );
-    return match ? match.district : 'Jaipur';
+  private matchInitialState(profileState?: string): string {
+    if (!profileState) return 'Rajasthan';
+    const match = INDIAN_STATES.find(s => s.toLowerCase() === profileState.toLowerCase());
+    return match || 'Rajasthan';
+  }
+
+  private matchInitialDistrict(state: string, profileDistrict?: string): string {
+    const inState = RAJASTHAN_CENTERS.filter(c => c.state === state);
+    if (profileDistrict) {
+      const lower = profileDistrict.toLowerCase();
+      const match = inState.find(
+        c => c.district.toLowerCase() === lower || lower.includes(c.district.toLowerCase())
+      );
+      if (match) return match.district;
+    }
+    return inState[0]?.district || RAJASTHAN_CENTERS[0].district;
   }
 }

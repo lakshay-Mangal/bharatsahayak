@@ -524,11 +524,31 @@ export class Chat implements OnDestroy {
         break;
       case 'ur':
         welcome =
-          'السلام علیکم / نمستے! 🙏 میں بھارت سہائک ہوں۔ آپ اردو میں لکھ کر، بول کر یا دستاویز/تصویر بھیج کر PM-KISAN، فصل بیمہ، KCC اور راجستھان کی اسکیموں کے بارے میں پوچھ سکتے ہیں۔';
+          'السلام علیکم / نمستے! 🙏 میں بھارت سہائک ہوں۔ آپ اردو میں لکھ کر، بول کر یا دستاویز/تصویر بھیج کر PM-KISAN، فصل بیمہ، KCC اور ریاستی اسکیموں کے بارے میں پوچھ سکتے ہیں۔';
+        break;
+      case 'mr':
+        welcome =
+          'नमस्कार! 🙏 मी भारत सहायक आहे. तुम्ही मराठीत लिहून, बोलून किंवा ७/१२ उतारा/फोटो पाठवून PM-KISAN, नमो शेतकरी, महाडीबीटी आणि सरकारी योजनांविषयी विचारू शकता.';
+        break;
+      case 'kn':
+        welcome =
+          'ನಮಸ್ಕಾರ! 🙏 ನಾನು ಭಾರತ ಸಹಾಯಕ. ನೀವು ಕನ್ನಡದಲ್ಲಿ ಟೈಪ್ ಮಾಡಿ, ಮಾತನಾಡಿ ಅಥವಾ ಪಹಣಿ/ದಾಖಲೆ ಫೋಟೋ ಕಳುಹಿಸಿ PM-KISAN, ಕೃಷಿ ಭಾಗ್ಯ, ಯಶಸ್ವಿನಿ ಮತ್ತು ಸರ್ಕಾರಿ ಯೋಜನೆಗಳ ಬಗ್ಗೆ ಕೇಳಬಹುದು.';
+        break;
+      case 'ta':
+        welcome =
+          'வணக்கம்! 🙏 நான் பாரத் சஹாயக். நீங்கள் தமிழில் எழுதி, பேசி அல்லது பட்டா/ஆவணப் புகைப்படம் அனுப்பி PM-KISAN, இலவச விவசாய மின்சாரம், நுண்ணீர் பாசனம் மற்றும் அரசு திட்டங்கள் பற்றி கேட்கலாம்.';
+        break;
+      case 'te':
+        welcome =
+          'నమస్కారం! 🙏 నేను భారత్ సహాయక్. మీరు తెలుగులో టైప్ చేసి, మాట్లాడి లేదా పట్టాదారు పాస్‌బుక్/ఫోటో పంపి PM-KISAN, అన్నదాత సుఖీభవ, పంటల బీమా మరియు ప్రభుత్వ పథకాల గురించి అడగవచ్చు.';
+        break;
+      case 'bn':
+        welcome =
+          'নমস্কার! 🙏 আমি ভারত সহায়ক। আপনি বাংলায় লিখে, বলে বা পর্চা/নথির ছবি পাঠিয়ে PM-KISAN, কৃষক বন্ধু, বাংলা শস্য বীমা এবং সরকারি প্রকল্প সম্পর্কে জানতে পারেন।';
         break;
       default:
         welcome =
-          "Namaste! 🙏 I'm BharatSahayak, your government scheme assistant. Type, tap the mic, or attach a document/photo (Khatauni, certificate, or crop photo) to ask about PM-KISAN, Fasal Bima, KCC, PM-KUSUM, Chiranjeevi, or your eligibility.";
+          "Namaste! 🙏 I'm BharatSahayak, your pan-India government scheme assistant across 10 states. Type, tap the mic, or attach a document/photo (Jamabandi, 7/12, RTC, Patta, Parcha, or crop photo) to ask about schemes or farming.";
         break;
     }
 
@@ -547,12 +567,18 @@ export class Chat implements OnDestroy {
   }
 
   private detectSpeechLanguage(text: string): Language {
+    if (/[\u0C80-\u0CFF]/.test(text)) return 'kn';
+    if (/[\u0B80-\u0BFF]/.test(text)) return 'ta';
+    if (/[\u0C00-\u0C7F]/.test(text)) return 'te';
+    if (/[\u0980-\u09FF]/.test(text)) return 'bn';
     if (/[\u0A80-\u0AFF]/.test(text)) return 'gu';
     if (/[\u0A00-\u0A7F]/.test(text)) return 'pa';
     if (/[\u0600-\u06FF]/.test(text)) return 'ur';
     if (/[\u0900-\u097F]/.test(text)) {
       const cur = this.lang.currentLanguage();
-      return cur === 'mwr' || cur === 'raj' || cur === 'mew' || cur === 'hdti' ? cur : 'hi';
+      return cur === 'mwr' || cur === 'raj' || cur === 'mew' || cur === 'hdti' || cur === 'mr'
+        ? cur
+        : 'hi';
     }
     return this.lang.currentLanguage();
   }

@@ -17,7 +17,22 @@ import { FirebaseService } from './firebase.service';
 import { GovernmentScheme, Language } from '../models/scheme.model';
 import { ChatAttachment, ChatMessage, UserProfile } from '../models/user-profile.model';
 
-const VALID_LANGUAGES: Language[] = ['en', 'hi', 'mwr', 'raj', 'gu', 'mew', 'hdti', 'pa', 'ur'];
+const VALID_LANGUAGES: Language[] = [
+  'en',
+  'hi',
+  'mwr',
+  'raj',
+  'gu',
+  'mew',
+  'hdti',
+  'pa',
+  'ur',
+  'mr',
+  'kn',
+  'ta',
+  'te',
+  'bn',
+];
 
 export type ApplicationStatus = 'interested' | 'documents_ready' | 'applied' | 'approved';
 

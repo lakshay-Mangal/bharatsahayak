@@ -1,6 +1,7 @@
 import { Component, inject, signal, computed, effect, untracked } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
+import { INDIAN_STATES } from '../../core/models/scheme.model';
 import { LanguageService } from '../../core/services/language.service';
 import { SchemeService, EligibilityResult } from '../../core/services/scheme.service';
 import { EligibilityService } from '../../core/services/eligibility.service';
@@ -20,6 +21,7 @@ export class Eligibility {
   private readonly schemeService = inject(SchemeService);
   private readonly eligibilityService = inject(EligibilityService);
 
+  protected readonly states = INDIAN_STATES;
   protected readonly currentStep = signal(1);
   protected readonly showResults = signal(false);
   protected readonly results = signal<EligibilityResult[]>([]);
@@ -29,6 +31,7 @@ export class Eligibility {
   protected readonly age = signal<number | null>(null);
   protected readonly gender = signal('');
   protected readonly category = signal('');
+  protected readonly state = signal<string>('Rajasthan');
   protected readonly district = signal('');
   protected readonly occupation = signal('Farmer');
   protected readonly annualIncome = signal<number | null>(null);
@@ -51,6 +54,9 @@ export class Eligibility {
         if (p.age !== undefined && this.age() === null) this.age.set(p.age);
         if (p.gender && !this.gender()) this.gender.set(p.gender);
         if (p.category && !this.category()) this.category.set(p.category);
+        if (p.state && this.state() === 'Rajasthan' && p.state !== 'Rajasthan') {
+          this.state.set(p.state);
+        }
         if (p.district && !this.district()) this.district.set(p.district);
         if (p.occupation && this.occupation() === 'Farmer') this.occupation.set(p.occupation);
         if (p.annualIncome !== undefined && this.annualIncome() === null) {
@@ -84,7 +90,7 @@ export class Eligibility {
       name: this.name(),
       age: this.age() ?? undefined,
       gender: this.gender() as UserProfile['gender'],
-      state: 'Rajasthan',
+      state: this.state() || 'Rajasthan',
       district: this.district(),
       category: this.category() as UserProfile['category'],
       occupation: this.occupation(),
@@ -97,7 +103,11 @@ export class Eligibility {
     };
 
     this.eligibilityService.setProfile(profile);
-    const results = this.schemeService.getEligibleSchemes(profile);
+    // Show Central schemes + schemes for the user's selected state so results are focused and relevant
+    const relevantSchemes = this.schemeService
+      .getAllSchemes()
+      .filter(s => s.level === 'Central' || s.state === profile.state);
+    const results = relevantSchemes.map(s => this.schemeService.checkEligibility(profile, s));
     this.results.set(results.sort((a, b) => (b.eligible ? 1 : 0) - (a.eligible ? 1 : 0)));
     this.showResults.set(true);
   }
@@ -111,7 +121,7 @@ export class Eligibility {
   getWhatsAppReportUrl(): string {
     const eligible = this.results().filter(r => r.eligible);
     const lines = [
-      `🌾 *BharatSahayak Eligibility Report* (${this.name() || 'Farmer'}, ${this.district() || 'Rajasthan'})`,
+      `🌾 *BharatSahayak Eligibility Report* (${this.name() || 'Farmer'}, ${this.district() ? this.district() + ', ' : ''}${this.state()})`,
       `✅ Eligible for ${eligible.length}/${this.results().length} schemes:`,
       '',
       ...eligible.slice(0, 8).map(r => `• ${this.lang.schemeName(r.scheme)} — ${r.scheme.applicationUrl}`),
@@ -129,6 +139,7 @@ export class Eligibility {
     this.age.set(null);
     this.gender.set('');
     this.category.set('');
+    this.state.set('Rajasthan');
     this.district.set('');
     this.occupation.set('Farmer');
     this.annualIncome.set(null);

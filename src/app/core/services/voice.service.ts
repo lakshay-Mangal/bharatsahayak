@@ -67,6 +67,11 @@ export class VoiceService {
     if (language === 'gu') return 'gu-IN';
     if (language === 'pa') return 'pa-IN';
     if (language === 'ur') return 'ur-IN';
+    if (language === 'mr') return 'mr-IN';
+    if (language === 'kn') return 'kn-IN';
+    if (language === 'ta') return 'ta-IN';
+    if (language === 'te') return 'te-IN';
+    if (language === 'bn') return 'bn-IN';
     if (
       language === 'hi' ||
       language === 'mwr' ||

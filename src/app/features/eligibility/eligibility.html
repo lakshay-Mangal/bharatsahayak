@@ -65,7 +65,12 @@
             <h3>{{ lang.translate('Location Details', 'स्थान विवरण') }}</h3>
             <div class="form-group">
               <label>{{ lang.translate('State', 'राज्य') }}</label>
-              <input class="form-control" [value]="lang.translate('Rajasthan', 'राजस्थान')" disabled />
+              <select class="form-control" [(ngModel)]="state">
+                @for (st of states; track st) {
+                  <option [value]="st">{{ lang.translate(st, st) }}</option>
+                }
+                <option value="Other">{{ lang.translate('Other State (Central Schemes)', 'अन्य राज्य (केंद्रीय योजनाएं)') }}</option>
+              </select>
             </div>
             <div class="form-group">
               <label>{{ lang.translate('District', 'जिला') }}</label>

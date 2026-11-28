@@ -3,7 +3,7 @@
     <!-- Page Header -->
     <div class="schemes__header animate-fade-in">
       <h1>{{ lang.translate('Government Schemes', 'सरकारी योजनाएं') }}</h1>
-      <p>{{ lang.translate('Browse Central and Rajasthan state schemes for farmers', 'किसानों के लिए केंद्र और राजस्थान राज्य की योजनाएं ब्राउज़ करें') }}</p>
+      <p>{{ lang.translate('Browse Central and State schemes across 10 major Indian states', 'भारत के 10 प्रमुख राज्यों और केंद्र सरकार की किसान योजनाएं देखें') }}</p>
     </div>
 
     <!-- Search Bar -->
@@ -17,7 +17,7 @@
       />
     </div>
 
-    <!-- Filter Tabs -->
+    <!-- Filter Tabs & State Selector -->
     <div class="schemes__filters">
       <button class="schemes__filter-btn" [class.active]="selectedLevel() === 'all'" (click)="setFilter('all')">
         {{ lang.translate('All', 'सभी') }} ({{ filteredSchemes().length }})
@@ -26,8 +26,19 @@
         🏛️ {{ lang.translate('Central', 'केंद्र') }}
       </button>
       <button class="schemes__filter-btn" [class.active]="selectedLevel() === 'State'" (click)="setFilter('State')">
-        🏰 {{ lang.translate('Rajasthan', 'राजस्थान') }}
+        🗺️ {{ lang.translate('State Schemes', 'राज्य योजनाएं') }}
       </button>
+      <select
+        class="schemes__state-select"
+        [value]="selectedState()"
+        (change)="onStateChange($event)"
+        aria-label="Filter by State"
+      >
+        <option value="all">{{ lang.translate('All 10 States', 'सभी 10 राज्य') }}</option>
+        @for (st of states; track st) {
+          <option [value]="st">{{ lang.translate(st, st) }}</option>
+        }
+      </select>
     </div>
 
     <!-- Scheme Cards -->
@@ -36,7 +47,7 @@
         <div class="schemes__card card animate-slide-up">
           <div class="schemes__card-header">
             <span class="badge" [class.badge-central]="scheme.level === 'Central'" [class.badge-state]="scheme.level === 'State'">
-              {{ scheme.level === 'Central' ? lang.translate('Central', 'केंद्र') : lang.translate('Rajasthan', 'राजस्थान') }}
+              {{ scheme.level === 'Central' ? lang.translate('Central', 'केंद्र') : lang.translate(scheme.state || 'State', scheme.state || 'राज्य') }}
             </span>
           </div>
           <h3 class="schemes__card-title">

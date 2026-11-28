@@ -48,8 +48,11 @@ export class Roadmap {
   });
 
   protected readonly emitraMapsUrl = computed(() => {
-    const district = this.eligibility.profile()?.district || 'Rajasthan';
-    return buildGoogleMapsSearchUrl(`e-Mitra center near ${district} Rajasthan`);
+    const profile = this.eligibility.profile();
+    const state = this.selectedScheme()?.state || profile?.state || 'India';
+    const district = profile?.district ? `${profile.district} ` : '';
+    const kiosk = state === 'Rajasthan' ? 'e-Mitra' : 'CSC citizen service center';
+    return buildGoogleMapsSearchUrl(`${kiosk} near ${district}${state}`);
   });
 
   constructor() {

@@ -34,4 +34,33 @@ export interface GovernmentScheme {
   tags: string[];
 }
 
-export type Language = 'en' | 'hi' | 'mwr' | 'raj' | 'gu' | 'mew' | 'hdti' | 'pa' | 'ur';
+export type Language =
+  | 'en'
+  | 'hi'
+  | 'mwr'
+  | 'raj'
+  | 'gu'
+  | 'mew'
+  | 'hdti'
+  | 'pa'
+  | 'ur'
+  | 'mr'
+  | 'kn'
+  | 'ta'
+  | 'te'
+  | 'bn';
+
+export const INDIAN_STATES = [
+  'Rajasthan',
+  'Gujarat',
+  'Maharashtra',
+  'Karnataka',
+  'Madhya Pradesh',
+  'Uttar Pradesh',
+  'Punjab',
+  'Tamil Nadu',
+  'Andhra Pradesh',
+  'West Bengal',
+] as const;
+
+export type SupportedState = (typeof INDIAN_STATES)[number];

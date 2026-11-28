@@ -49,8 +49,8 @@ function checkScheme(profile: UserProfile, schemeId: string): { eligible: boolea
 }
 
 describe('Rajasthan Farmer Eligibility Dataset & Rules', () => {
-  it('should load all 18 bilingual schemes with valid URLs and documents', () => {
-    expect(RAJASTHAN_SCHEMES.length).toBe(18);
+  it('should load all 36 schemes across 10 states + Central with valid URLs and documents', () => {
+    expect(RAJASTHAN_SCHEMES.length).toBe(36);
     for (const s of RAJASTHAN_SCHEMES) {
       expect(s.id).toBeTruthy();
       expect(s.nameHi).toBeTruthy();

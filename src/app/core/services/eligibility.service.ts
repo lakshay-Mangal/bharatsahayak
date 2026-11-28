@@ -69,9 +69,9 @@ export class EligibilityService {
   updateProfile(partial: Partial<UserProfile>): void {
     const current = this.profile();
     const updated: UserProfile = current
-      ? { ...current, ...partial }
+      ? { ...current, ...partial, state: partial.state || current.state || 'Rajasthan' }
       : {
-          state: 'Rajasthan',
+          state: partial.state || 'Rajasthan',
           occupation: '',
           hasAadhaar: false,
           hasBankAccount: false,
